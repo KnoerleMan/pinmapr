@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../contracts/codegen-1.schema.json
+# Code generation for the sensor board. Run `pinmapr generate`; CI runs `pinmapr generate --check`.
+schema: pinmapr/codegen-1
+board: sensorboard.pinmap.yaml
+generators:
+  - template: cpp-header
+    output: generated/pins.hpp
+  - template: c-defines
+    output: generated/pins.h
+  - template: markdown-pinout
+    output: generated/pinout.md

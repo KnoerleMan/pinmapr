@@ -21,6 +21,11 @@ jobs:
           node-version-file: .nvmrc
       - name: Enable Corepack (pnpm version from package.json)
         run: corepack enable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Example generator requirements (Python + Jinja2; cmake and g++ are preinstalled)
+        run: pip install -r examples/generators/python/requirements.txt
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm test

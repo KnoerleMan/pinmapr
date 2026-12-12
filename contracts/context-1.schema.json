@@ -6,6 +6,7 @@
   "properties": {
     "board": {
       "additionalProperties": false,
+      "description": "Board metadata from the board file.",
       "properties": {
         "description": {
           "anyOf": [
@@ -34,6 +35,7 @@
           "type": "string"
         },
         "name": {
+          "description": "Board name (`board.name`).",
           "type": "string"
         },
         "revision": {
@@ -59,20 +61,26 @@
     },
     "device": {
       "additionalProperties": false,
+      "description": "The device the board uses.",
       "properties": {
         "family": {
+          "description": "Device family, e.g. `STM32H7`.",
           "type": "string"
         },
         "pack": {
+          "description": "Data pack and version from the board file, e.g. `stm32h7@2026.12.0`.",
           "type": "string"
         },
         "package": {
+          "description": "Package, e.g. `LQFP144`.",
           "type": "string"
         },
         "part": {
+          "description": "Device part number, e.g. `STM32H743ZITx`.",
           "type": "string"
         },
         "vendor": {
+          "description": "Vendor id, e.g. `st`.",
           "type": "string"
         }
       },
@@ -397,6 +405,7 @@
             "description": "Bit index within the port."
           },
           "name": {
+            "description": "Pin name, e.g. `PA9` or `VDD`.",
             "type": "string"
           },
           "port": {
@@ -411,6 +420,7 @@
             "description": "GPIO port letter."
           },
           "position": {
+            "description": "Package position (pin number or ball).",
             "type": "string"
           },
           "reserved": {
@@ -488,9 +498,11 @@
         "additionalProperties": false,
         "properties": {
           "pin": {
+            "description": "Reserved pin.",
             "type": "string"
           },
           "reason": {
+            "description": "Why the pin is reserved.",
             "type": "string"
           }
         },
@@ -504,6 +516,7 @@
     },
     "schema": {
       "const": "pinmapr-context/1",
+      "description": "Context format identifier.",
       "type": "string"
     },
     "signals": {

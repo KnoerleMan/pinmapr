@@ -5,6 +5,7 @@ import { registerValidate } from './commands/validate';
 import { registerPack } from './commands/pack';
 import { registerSchema } from './commands/schema';
 import { registerExport } from './commands/export';
+import { registerGenerate } from './commands/generate';
 
 /** Run the CLI and return the exit code. Never calls process.exit. */
 export async function run(argv: string[], io: CliIO): Promise<number> {
@@ -22,6 +23,7 @@ export async function run(argv: string[], io: CliIO): Promise<number> {
   registerPack(program, io, setExit);
   registerSchema(program, io, setExit);
   registerExport(program, io, setExit);
+  registerGenerate(program, io, setExit);
   for (const cmd of program.commands) {
     cmd.exitOverride();
     cmd.configureOutput({ writeOut: io.stdout, writeErr: io.stderr });

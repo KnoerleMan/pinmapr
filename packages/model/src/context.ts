@@ -61,8 +61,8 @@ export type ContextGroup = Static<typeof ContextGroup>;
 
 export const ContextPin = Type.Object(
   {
-    name: Type.String(),
-    position: Type.String(),
+    name: Type.String({ description: 'Pin name, e.g. `PA9` or `VDD`.' }),
+    position: Type.String({ description: 'Package position (pin number or ball).' }),
     type: PinType,
     port: Nullable(Type.String(), 'GPIO port letter.'),
     index: Nullable(Type.Integer(), 'Bit index within the port.'),
@@ -75,36 +75,44 @@ export type ContextPin = Static<typeof ContextPin>;
 
 export const Context = Type.Object(
   {
-    schema: Type.Literal(CONTEXT_SCHEMA_ID),
+    schema: Type.Literal(CONTEXT_SCHEMA_ID, { description: 'Context format identifier.' }),
     hash: Type.String({
       description:
         'sha256 over all generator inputs (board, device, template); written into generated headers.',
     }),
     board: Type.Object(
       {
-        name: Type.String(),
+        name: Type.String({ description: 'Board name (`board.name`).' }),
         revision: Nullable(Type.String(), 'Board revision.'),
         designator: Nullable(Type.String(), 'Schematic designator of the MCU.'),
         description: Nullable(Type.String(), 'Board description.'),
         file: Type.String({ description: 'Board file name (without directory).' }),
       },
-      { additionalProperties: false },
+      { additionalProperties: false, description: 'Board metadata from the board file.' },
     ),
     device: Type.Object(
       {
-        part: Type.String(),
-        package: Type.String(),
-        vendor: Type.String(),
-        family: Type.String(),
-        pack: Type.String(),
+        part: Type.String({ description: 'Device part number, e.g. `STM32H743ZITx`.' }),
+        package: Type.String({ description: 'Package, e.g. `LQFP144`.' }),
+        vendor: Type.String({ description: 'Vendor id, e.g. `st`.' }),
+        family: Type.String({ description: 'Device family, e.g. `STM32H7`.' }),
+        pack: Type.String({
+          description: 'Data pack and version from the board file, e.g. `stm32h7@2026.12.0`.',
+        }),
       },
-      { additionalProperties: false },
+      { additionalProperties: false, description: 'The device the board uses.' },
     ),
     groups: Type.Array(ContextGroup, { description: 'Groups in board file order.' }),
     signals: Type.Array(ContextSignal, { description: 'All signals in board file order.' }),
     pins: Type.Array(ContextPin, { description: 'All package pins in device file order.' }),
     reserved: Type.Array(
-      Type.Object({ pin: Type.String(), reason: Type.String() }, { additionalProperties: false }),
+      Type.Object(
+        {
+          pin: Type.String({ description: 'Reserved pin.' }),
+          reason: Type.String({ description: 'Why the pin is reserved.' }),
+        },
+        { additionalProperties: false },
+      ),
       { description: 'Reserved pins in board file order.' },
     ),
   },

@@ -9,7 +9,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M2 – STM32 importer | done |
 | M3 – Core | done |
 | M4 – CLI basics | done |
-| M5 – Code generation | open |
+| M5 – Code generation | done |
 | M6 – Migration | open |
 | M7 – Reports | open |
 | M8 – Standalone executables and release | open |
@@ -39,6 +39,11 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - M4: `pinmapr validate` (text, json, junit, sarif; `--strict`), `pack add|verify`, `schema`
   (device-specific JSON Schema), `export` (context as JSON/YAML). Bundled to `packages/cli/dist/pinmapr.cjs`;
   the CLI test suite also passes against the bundle (`PINMAPR_BIN=...`).
+- M5: `pinmapr generate [--check]` with built-in templates (`cpp-header`, `c-defines`,
+  `markdown-pinout`), user Liquid templates and external commands; `pinmapr codegen eject`. Strict
+  LiquidJS with `pascal`, `snake`, `upper`, `hex`, `pad`. Hash-only headers. The C++ header compiles
+  with `g++ -std=c++20 -fsyntax-only` against the stub MCAL. Example generators in Python/Jinja2 and
+  CMake. `docs/context.md` and `docs/board-file.md` are generated from the schemas.
 
 ## Known gaps
 

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../contracts/codegen-1.schema.json
+# Example external generators. Needs Python 3 with Jinja2 and CMake >= 3.19:
+#   pinmapr generate --config pinmapr.codegen.external.yaml
+schema: pinmapr/codegen-1
+board: sensorboard.pinmap.yaml
+generators:
+  - name: python-jinja2
+    command: python3 ../generators/python/generate.py {context} {output}
+    output: generated/external/pins_table.h
+  - name: cmake
+    command: cmake -DCONTEXT={context} -DOUTPUT={output} -P ../generators/cmake/generate.cmake
+    output: generated/external/pins.cmake

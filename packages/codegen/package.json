@@ -9,6 +9,9 @@
   },
   "dependencies": {
     "@pinmapr/core": "workspace:*",
-    "@pinmapr/model": "workspace:*"
+    "@pinmapr/model": "workspace:*",
+    "@sinclair/typebox": "^0.34.52",
+    "liquidjs": "^10.31.0",
+    "yaml": "^2.9.1"
   }
 }

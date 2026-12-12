@@ -20,7 +20,11 @@ export async function cli(args: string[], cwd: string, env: Record<string, strin
   if (bin) {
     const cmd = bin.endsWith('.cjs') ? process.execPath : bin;
     const argv = bin.endsWith('.cjs') ? [bin, ...args] : args;
-    const r = spawnSync(cmd, argv, { cwd, encoding: 'utf8', env: { ...process.env, ...env } });
+    const r = spawnSync(cmd, argv, {
+      cwd,
+      encoding: 'utf8',
+      env: { ...process.env, PINMAPR_DATA: '', ...env },
+    });
     if (r.error) throw r.error;
     return {
       code: r.status ?? -1,
@@ -32,7 +36,7 @@ export async function cli(args: string[], cwd: string, env: Record<string, strin
   let stderr = '';
   const code = await run(args, {
     cwd,
-    env: { ...env },
+    env: { ...(process.env as Record<string, string>), PINMAPR_DATA: '', ...env },
     stdout: (t) => (stdout += t),
     stderr: (t) => (stderr += t),
   });
@@ -49,12 +53,15 @@ export function tempProject(): {
   read: (p: string) => string;
   write: (p: string, t: string) => void;
 } {
-  const dir = mkdtempSync(join(tmpdir(), 'pinmapr-'));
+  // Same layout as examples/: <tmp>/sensorboard next to <tmp>/generators.
+  const base = mkdtempSync(join(tmpdir(), 'pinmapr-'));
+  const dir = join(base, 'sensorboard');
   cpSync(exampleDir, dir, { recursive: true });
+  cpSync(join(exampleDir, '..', 'generators'), join(base, 'generators'), { recursive: true });
   cpSync(join(fixtures, 'cli', 'broken.pinmap.yaml'), join(dir, 'broken.pinmap.yaml'));
   return {
     dir,
-    cleanup: () => rmSync(dir, { recursive: true, force: true }),
+    cleanup: () => rmSync(base, { recursive: true, force: true }),
     read: (p) => readFileSync(join(dir, p), 'utf8'),
     write: (p, t) => writeFileSync(join(dir, p), t),
   };
