@@ -1,0 +1,55 @@
+{
+  "$id": "urn:pinmapr:schema:config-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Project configuration `pinmapr.config.yaml`.",
+  "properties": {
+    "naming": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Regular expression for group names.",
+          "type": "string"
+        },
+        "signal": {
+          "description": "Regular expression for signal names.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rules": {
+      "description": "Severity override per rule id.",
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(-[a-z0-9]+)*$": {
+          "anyOf": [
+            {
+              "const": "error",
+              "type": "string"
+            },
+            {
+              "const": "warning",
+              "type": "string"
+            },
+            {
+              "const": "info",
+              "type": "string"
+            },
+            {
+              "const": "off",
+              "type": "string"
+            }
+          ],
+          "description": "Diagnostic severity; `off` disables the rule."
+        }
+      },
+      "type": "object"
+    },
+    "schema": {
+      "const": "pinmapr/config-1",
+      "type": "string"
+    }
+  },
+  "title": "PinmapR config-1",
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../contracts/board-1.schema.json
+# Sensor board, rev B: pin plan for the STM32H743 in LQFP144.
+schema: pinmapr/board-1
+
+board:
+  name: sensorboard
+  revision: B
+  designator: U1
+  description: Example board for PinmapR
+
+device:
+  part: STM32H743ZITx
+  pack: stm32h7@2026.12.0
+
+defaults:
+  pull: none
+  speed: low
+  output: push-pull
+
+reserved:
+  PA13: SWD debug (SWDIO)
+  PA14: SWD debug (SWCLK)
+  PH0: HSE crystal
+  PH1: HSE crystal
+
+groups:
+  debug_uart:
+    peripheral: USART1
+    signals:
+      tx: { pin: PA9, function: USART1_TX }
+      rx: { pin: PA10, function: USART1_RX, pull: up }
+
+  sensor_i2c:
+    peripheral: I2C1
+    note: External 2k2 pull-ups on the board
+    signals:
+      scl: { pin: PB8, function: I2C1_SCL, output: open-drain }
+      sda: { pin: PB9, function: I2C1_SDA, output: open-drain }
+
+  imu_spi:
+    peripheral: SPI1
+    signals:
+      sck: { pin: PA5, function: SPI1_SCK, speed: high }
+      miso: { pin: PA6, function: SPI1_MISO, speed: high }
+      mosi: { pin: PD7, function: SPI1_MOSI, speed: high }
+      cs:
+        pin: PD14
+        function: GPIO_Output
+        init: high # chip select is active low
+        speed: medium
+
+  can:
+    peripheral: FDCAN1
+    signals:
+      rx: { pin: PD0, function: FDCAN1_RX }
+      tx: { pin: PD1, function: FDCAN1_TX }
+
+  analog:
+    signals:
+      vbat_sense: { pin: PC0, function: ADC1_INP10, note: Divider 1:4 }
+      dac_out: { pin: PA4, function: DAC1_OUT1 }
+
+  ui:
+    signals:
+      led_status: { pin: PE1, function: GPIO_Output, init: low }
+      led_error: { pin: PE2, function: GPIO_Output, init: low }
+      button: { pin: PC13, function: GPIO_Input, pull: up }
+      sensor_irq: { pin: PE3, function: GPIO_EXTI, pull: up }

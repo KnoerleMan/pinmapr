@@ -1,0 +1,291 @@
+{
+  "$id": "urn:pinmapr:schema:device-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Normalized device data: one device + package.",
+  "properties": {
+    "family": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "mux": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "stm32-af",
+          "type": "string"
+        },
+        "version": {
+          "description": "Vendor GPIO IP version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "type": "object"
+    },
+    "package": {
+      "type": "string"
+    },
+    "part": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "peripherals": {
+      "patternProperties": {
+        "^(.*)$": {
+          "additionalProperties": false,
+          "properties": {
+            "requires": {
+              "description": "Routing rule: every inner list names signal suffixes of which at least one must be assigned, e.g. `[[\"SCL\"],[\"SDA\"]]`.",
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": {
+              "description": "Peripheral type, e.g. `USART`, `SPI`, `I2C`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "pins": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "description": "Bit index within the port.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "label": {
+            "description": "Original vendor name if it differs, e.g. `PC14-OSC32_IN (OSC32_IN)`.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Normalized pin name, e.g. `PC14`, `PC2_C`, `VDD`.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "port": {
+            "description": "GPIO port letter, e.g. `A`.",
+            "type": "string"
+          },
+          "position": {
+            "description": "Package position: pin number or ball, e.g. `101`, `A3`.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "signals": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "af": {
+                  "description": "Alternate function number (kind `af` only).",
+                  "maximum": 15,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "kind": {
+                  "anyOf": [
+                    {
+                      "const": "af",
+                      "type": "string"
+                    },
+                    {
+                      "const": "analog",
+                      "type": "string"
+                    },
+                    {
+                      "const": "system",
+                      "type": "string"
+                    },
+                    {
+                      "const": "gpio",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "`af`: selected through the alternate function mux (has an AF number). `analog`: additional analog function (ADC, DAC, COMP, OPAMP, VREFBUF). `system`: other dedicated function selected outside the AF mux (oscillator, debug default, wake-up, tamper, EXTI trigger, VBUS sensing). `gpio`: plain general purpose I/O."
+                },
+                "modes": {
+                  "description": "GPIO modes (kind `gpio` only).",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "const": "input",
+                        "type": "string"
+                      },
+                      {
+                        "const": "output",
+                        "type": "string"
+                      },
+                      {
+                        "const": "analog",
+                        "type": "string"
+                      },
+                      {
+                        "const": "exti",
+                        "type": "string"
+                      },
+                      {
+                        "const": "eventout",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "description": "Vendor signal name, e.g. `USART1_TX` or `GPIO`.",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "peripheral": {
+                  "description": "Peripheral instance this signal belongs to, e.g. `USART1`.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "traits": {
+            "additionalProperties": false,
+            "description": "Curated electrical traits (from reviewed patches).",
+            "properties": {
+              "fiveVoltTolerant": {
+                "type": "boolean"
+              },
+              "ioStructure": {
+                "description": "I/O structure as in the datasheet, e.g. `FT_h`, `TT_a`.",
+                "type": "string"
+              },
+              "notes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "const": "io",
+                "type": "string"
+              },
+              {
+                "const": "power",
+                "type": "string"
+              },
+              {
+                "const": "reset",
+                "type": "string"
+              },
+              {
+                "const": "boot",
+                "type": "string"
+              },
+              {
+                "const": "analog",
+                "type": "string"
+              },
+              {
+                "const": "nc",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "type": "string"
+              }
+            ],
+            "description": "Electrical pin type."
+          }
+        },
+        "required": [
+          "name",
+          "position",
+          "type",
+          "signals"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "pinmapr/device-1",
+      "type": "string"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "license": {
+          "type": "string"
+        },
+        "patches": {
+          "description": "Applied reviewed patches.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset",
+        "commit",
+        "files",
+        "license",
+        "patches"
+      ],
+      "type": "object"
+    },
+    "vendor": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "part",
+    "vendor",
+    "family",
+    "package",
+    "mux",
+    "source",
+    "pins",
+    "peripherals"
+  ],
+  "title": "PinmapR device-1",
+  "type": "object"
+}

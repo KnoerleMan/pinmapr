@@ -1,0 +1,60 @@
+{
+  "$id": "urn:pinmapr:schema:codegen-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Code generation configuration `pinmapr.codegen.yaml`.",
+  "properties": {
+    "board": {
+      "description": "Board file, relative to the codegen file.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "generators": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "description": "External generator command. `{context}` is replaced by the path of a JSON context file, `{output}` by the output path.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name; defaults to the output path.",
+            "type": "string"
+          },
+          "options": {
+            "description": "Free options passed to templates as `options`.",
+            "patternProperties": {
+              "^(.*)$": {}
+            },
+            "type": "object"
+          },
+          "output": {
+            "description": "Output path, relative to the codegen file.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "template": {
+            "description": "Built-in template name (e.g. `cpp-header`) or path to a Liquid template file.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "output"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "pinmapr/codegen-1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "board",
+    "generators"
+  ],
+  "title": "PinmapR codegen-1",
+  "type": "object"
+}

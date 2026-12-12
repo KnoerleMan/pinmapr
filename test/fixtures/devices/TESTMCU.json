@@ -1,0 +1,76 @@
+{
+  "family": "TEST",
+  "line": "TEST",
+  "mux": { "model": "stm32-af", "version": "test_gpio_v1" },
+  "package": "LQFP8",
+  "part": "TESTMCU",
+  "peripherals": {
+    "I2C1": { "requires": [["SCL"], ["SDA"]], "type": "I2C" },
+    "USART1": { "requires": [["TX", "RX"]], "type": "USART" },
+    "USART2": { "requires": [["TX", "RX"]], "type": "USART" }
+  },
+  "pins": [
+    {
+      "index": 0, "name": "PA0", "port": "A", "position": "1", "type": "io",
+      "traits": { "fiveVoltTolerant": false, "ioStructure": "TT_a" },
+      "signals": [
+        { "kind": "analog", "name": "ADC1_INP0", "peripheral": "ADC1" },
+        { "af": 7, "kind": "af", "name": "USART2_TX", "peripheral": "USART2" },
+        { "kind": "gpio", "modes": ["input", "output", "analog", "exti"], "name": "GPIO" }
+      ]
+    },
+    {
+      "index": 1, "name": "PA1", "port": "A", "position": "2", "type": "io",
+      "traits": { "fiveVoltTolerant": true, "ioStructure": "FT" },
+      "signals": [
+        { "af": 7, "kind": "af", "name": "USART2_RX", "peripheral": "USART2" },
+        { "kind": "gpio", "modes": ["input", "output", "analog", "exti"], "name": "GPIO" }
+      ]
+    },
+    {
+      "index": 9, "name": "PA9", "port": "A", "position": "3", "type": "io",
+      "traits": { "fiveVoltTolerant": true, "ioStructure": "FT" },
+      "signals": [
+        { "af": 4, "kind": "af", "name": "I2C1_SCL", "peripheral": "I2C1" },
+        { "af": 7, "kind": "af", "name": "USART1_TX", "peripheral": "USART1" },
+        { "kind": "gpio", "modes": ["input", "output", "analog", "exti"], "name": "GPIO" }
+      ]
+    },
+    {
+      "index": 10, "name": "PA10", "port": "A", "position": "4", "type": "io",
+      "traits": { "fiveVoltTolerant": true, "ioStructure": "FT" },
+      "signals": [
+        { "af": 4, "kind": "af", "name": "I2C1_SDA", "peripheral": "I2C1" },
+        { "af": 7, "kind": "af", "name": "USART1_RX", "peripheral": "USART1" },
+        { "kind": "gpio", "modes": ["input", "output", "analog", "exti"], "name": "GPIO" }
+      ]
+    },
+    {
+      "index": 13, "label": "PA13 (JTMS/SWDIO)", "name": "PA13", "port": "A", "position": "5", "type": "io",
+      "traits": { "fiveVoltTolerant": true, "ioStructure": "FT" },
+      "signals": [
+        { "kind": "system", "name": "DEBUG_JTMS-SWDIO", "peripheral": "DEBUG" },
+        { "kind": "gpio", "modes": ["input", "output", "analog", "exti"], "name": "GPIO" }
+      ]
+    },
+    {
+      "index": 2, "name": "PB2", "port": "B", "position": "6", "type": "io",
+      "traits": { "fiveVoltTolerant": true, "ioStructure": "FT" },
+      "signals": [
+        { "af": 7, "kind": "af", "name": "USART1_TX", "peripheral": "USART1" },
+        { "kind": "gpio", "modes": ["input", "output", "analog", "exti"], "name": "GPIO" }
+      ]
+    },
+    { "name": "VDD", "position": "7", "signals": [], "type": "power" },
+    { "name": "NRST", "position": "8", "signals": [], "type": "reset" }
+  ],
+  "schema": "pinmapr/device-1",
+  "source": {
+    "commit": "0000000000000000000000000000000000000000",
+    "dataset": "handcrafted test fixture",
+    "files": [],
+    "license": "MIT",
+    "patches": []
+  },
+  "vendor": "st"
+}

@@ -1,0 +1,264 @@
+{
+  "$id": "urn:pinmapr:schema:board-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "PinmapR board file (`*.pinmap.yaml`).",
+  "properties": {
+    "board": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "designator": {
+          "description": "Schematic reference designator of the MCU, e.g. `U1`.",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "defaults": {
+      "additionalProperties": false,
+      "description": "Electrical settings applied to every signal unless overridden.",
+      "properties": {
+        "output": {
+          "anyOf": [
+            {
+              "const": "push-pull",
+              "type": "string"
+            },
+            {
+              "const": "open-drain",
+              "type": "string"
+            }
+          ],
+          "description": "Output driver type."
+        },
+        "pull": {
+          "anyOf": [
+            {
+              "const": "none",
+              "type": "string"
+            },
+            {
+              "const": "up",
+              "type": "string"
+            },
+            {
+              "const": "down",
+              "type": "string"
+            }
+          ],
+          "description": "Internal pull resistor."
+        },
+        "speed": {
+          "anyOf": [
+            {
+              "const": "low",
+              "type": "string"
+            },
+            {
+              "const": "medium",
+              "type": "string"
+            },
+            {
+              "const": "high",
+              "type": "string"
+            },
+            {
+              "const": "very-high",
+              "type": "string"
+            }
+          ],
+          "description": "Output slew rate / speed class."
+        }
+      },
+      "type": "object"
+    },
+    "device": {
+      "additionalProperties": false,
+      "properties": {
+        "integrity": {
+          "description": "sha256 of the vendored device file (`.pinmapr/devices/<part>.json`).",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "pack": {
+          "description": "Data pack and version, e.g. `stm32h7@2026.12.0`.",
+          "pattern": "^[a-z0-9][a-z0-9-]*@\\d{4}\\.\\d{2}\\.\\d+$",
+          "type": "string"
+        },
+        "part": {
+          "description": "Device part number, e.g. `STM32H743ZITx`.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "pack"
+      ],
+      "type": "object"
+    },
+    "groups": {
+      "description": "Signal groups by logical name.",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_]*$": {
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "peripheral": {
+              "description": "Peripheral instance (e.g. `USART1`). Enables the `peripheral-split` and `peripheral-incomplete` rules.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "signals": {
+              "description": "Signals of this group by logical name.",
+              "patternProperties": {
+                "^[A-Za-z][A-Za-z0-9_]*$": {
+                  "additionalProperties": false,
+                  "description": "One logical signal and its pin.",
+                  "properties": {
+                    "function": {
+                      "description": "Vendor signal (e.g. `USART1_TX`, `ADC1_INP3`) or one of `GPIO_Input`, `GPIO_Output`, `GPIO_Analog`, `GPIO_EXTI`. `TODO` marks an open decision.",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "ignore": {
+                      "description": "Suppress a rule for this signal. Key: rule id, value: the reason (required).",
+                      "patternProperties": {
+                        "^[a-z][a-z0-9]*(-[a-z0-9]+)*$": {
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "init": {
+                      "anyOf": [
+                        {
+                          "const": "low",
+                          "type": "string"
+                        },
+                        {
+                          "const": "high",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "Initial output level. Required for `GPIO_Output`."
+                    },
+                    "note": {
+                      "description": "Free text, shown in reports and generated code.",
+                      "type": "string"
+                    },
+                    "output": {
+                      "anyOf": [
+                        {
+                          "const": "push-pull",
+                          "type": "string"
+                        },
+                        {
+                          "const": "open-drain",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "Output driver type."
+                    },
+                    "pin": {
+                      "description": "Pin name as in the device file, e.g. `PA9`. `TODO` marks an open decision.",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "pull": {
+                      "anyOf": [
+                        {
+                          "const": "none",
+                          "type": "string"
+                        },
+                        {
+                          "const": "up",
+                          "type": "string"
+                        },
+                        {
+                          "const": "down",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "Internal pull resistor."
+                    },
+                    "speed": {
+                      "anyOf": [
+                        {
+                          "const": "low",
+                          "type": "string"
+                        },
+                        {
+                          "const": "medium",
+                          "type": "string"
+                        },
+                        {
+                          "const": "high",
+                          "type": "string"
+                        },
+                        {
+                          "const": "very-high",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "Output slew rate / speed class."
+                    }
+                  },
+                  "required": [
+                    "pin",
+                    "function"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "required": [
+            "signals"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "reserved": {
+      "description": "Pins that must not be used. Key: pin, value: reason.",
+      "patternProperties": {
+        "^(.*)$": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "schema": {
+      "const": "pinmapr/board-1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "board",
+    "device",
+    "groups"
+  ],
+  "title": "PinmapR board-1",
+  "type": "object"
+}

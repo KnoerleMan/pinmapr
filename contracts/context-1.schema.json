@@ -1,0 +1,771 @@
+{
+  "$id": "urn:pinmapr:schema:context-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Generator context `pinmapr-context/1`.",
+  "properties": {
+    "board": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Board description."
+        },
+        "designator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Schematic designator of the MCU."
+        },
+        "file": {
+          "description": "Board file name (without directory).",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Board revision."
+        }
+      },
+      "required": [
+        "name",
+        "revision",
+        "designator",
+        "description",
+        "file"
+      ],
+      "type": "object"
+    },
+    "device": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "pack": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "part": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "package",
+        "vendor",
+        "family",
+        "pack"
+      ],
+      "type": "object"
+    },
+    "groups": {
+      "description": "Groups in board file order.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Logical group name.",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Note from the board file."
+          },
+          "peripheral": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Declared peripheral instance."
+          },
+          "signals": {
+            "description": "Signals of the group in board file order.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "af": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Alternate function number; null unless `mode` is `alternate`."
+                },
+                "function": {
+                  "description": "Function as in the board file, e.g. `USART1_TX`, `GPIO_Output`.",
+                  "type": "string"
+                },
+                "group": {
+                  "description": "Logical group name as in the board file.",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Qualified name `<group>.<name>`, unique in the board.",
+                  "type": "string"
+                },
+                "index": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Bit index within the port; null if the pin is not a GPIO."
+                },
+                "init": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "const": "low",
+                          "type": "string"
+                        },
+                        {
+                          "const": "high",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "Logic level."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Initial level for outputs; null otherwise."
+                },
+                "kind": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "const": "af",
+                          "type": "string"
+                        },
+                        {
+                          "const": "analog",
+                          "type": "string"
+                        },
+                        {
+                          "const": "system",
+                          "type": "string"
+                        },
+                        {
+                          "const": "gpio",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "`af`: selected through the alternate function mux (has an AF number). `analog`: additional analog function (ADC, DAC, COMP, OPAMP, VREFBUF). `system`: other dedicated function selected outside the AF mux (oscillator, debug default, wake-up, tamper, EXTI trigger, VBUS sensing). `gpio`: plain general purpose I/O."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Signal kind from the device file; null if unresolved."
+                },
+                "mode": {
+                  "anyOf": [
+                    {
+                      "const": "alternate",
+                      "type": "string"
+                    },
+                    {
+                      "const": "output",
+                      "type": "string"
+                    },
+                    {
+                      "const": "input",
+                      "type": "string"
+                    },
+                    {
+                      "const": "analog",
+                      "type": "string"
+                    },
+                    {
+                      "const": "exti",
+                      "type": "string"
+                    },
+                    {
+                      "const": "system",
+                      "type": "string"
+                    },
+                    {
+                      "const": "unresolved",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "How the pin is configured: `alternate` (AF mux), `output`/`input`/`exti` (GPIO), `analog` (GPIO analog or additional analog function), `system` (dedicated function), `unresolved` (validation errors, e.g. a `TODO`)."
+                },
+                "name": {
+                  "description": "Logical signal name as in the board file.",
+                  "type": "string"
+                },
+                "note": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Note from the board file."
+                },
+                "output": {
+                  "anyOf": [
+                    {
+                      "const": "push-pull",
+                      "type": "string"
+                    },
+                    {
+                      "const": "open-drain",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "Output driver type."
+                },
+                "peripheral": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Peripheral instance, e.g. `USART1`; null for GPIO."
+                },
+                "pin": {
+                  "description": "Pin name, e.g. `PA9`.",
+                  "type": "string"
+                },
+                "port": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "GPIO port letter, e.g. `A`; null if the pin is not a GPIO."
+                },
+                "position": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Package position (pin number or ball); null if the pin is unknown."
+                },
+                "pull": {
+                  "anyOf": [
+                    {
+                      "const": "none",
+                      "type": "string"
+                    },
+                    {
+                      "const": "up",
+                      "type": "string"
+                    },
+                    {
+                      "const": "down",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "Internal pull resistor."
+                },
+                "speed": {
+                  "anyOf": [
+                    {
+                      "const": "low",
+                      "type": "string"
+                    },
+                    {
+                      "const": "medium",
+                      "type": "string"
+                    },
+                    {
+                      "const": "high",
+                      "type": "string"
+                    },
+                    {
+                      "const": "very-high",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "Output slew rate / speed class."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "group",
+                "pin",
+                "port",
+                "index",
+                "position",
+                "function",
+                "kind",
+                "mode",
+                "af",
+                "peripheral",
+                "pull",
+                "speed",
+                "output",
+                "init",
+                "note"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "peripheral",
+          "note",
+          "signals"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "hash": {
+      "description": "sha256 over all generator inputs (board, device, template); written into generated headers.",
+      "type": "string"
+    },
+    "pins": {
+      "description": "All package pins in device file order.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Bit index within the port."
+          },
+          "name": {
+            "type": "string"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "GPIO port letter."
+          },
+          "position": {
+            "type": "string"
+          },
+          "reserved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Reason if the pin is reserved."
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Id of the signal assigned to this pin."
+          },
+          "type": {
+            "anyOf": [
+              {
+                "const": "io",
+                "type": "string"
+              },
+              {
+                "const": "power",
+                "type": "string"
+              },
+              {
+                "const": "reset",
+                "type": "string"
+              },
+              {
+                "const": "boot",
+                "type": "string"
+              },
+              {
+                "const": "analog",
+                "type": "string"
+              },
+              {
+                "const": "nc",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "type": "string"
+              }
+            ],
+            "description": "Electrical pin type."
+          }
+        },
+        "required": [
+          "name",
+          "position",
+          "type",
+          "port",
+          "index",
+          "signal",
+          "reserved"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "reserved": {
+      "description": "Reserved pins in board file order.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "pin": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pin",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "pinmapr-context/1",
+      "type": "string"
+    },
+    "signals": {
+      "description": "All signals in board file order.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "af": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Alternate function number; null unless `mode` is `alternate`."
+          },
+          "function": {
+            "description": "Function as in the board file, e.g. `USART1_TX`, `GPIO_Output`.",
+            "type": "string"
+          },
+          "group": {
+            "description": "Logical group name as in the board file.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Qualified name `<group>.<name>`, unique in the board.",
+            "type": "string"
+          },
+          "index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Bit index within the port; null if the pin is not a GPIO."
+          },
+          "init": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "const": "low",
+                    "type": "string"
+                  },
+                  {
+                    "const": "high",
+                    "type": "string"
+                  }
+                ],
+                "description": "Logic level."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Initial level for outputs; null otherwise."
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "const": "af",
+                    "type": "string"
+                  },
+                  {
+                    "const": "analog",
+                    "type": "string"
+                  },
+                  {
+                    "const": "system",
+                    "type": "string"
+                  },
+                  {
+                    "const": "gpio",
+                    "type": "string"
+                  }
+                ],
+                "description": "`af`: selected through the alternate function mux (has an AF number). `analog`: additional analog function (ADC, DAC, COMP, OPAMP, VREFBUF). `system`: other dedicated function selected outside the AF mux (oscillator, debug default, wake-up, tamper, EXTI trigger, VBUS sensing). `gpio`: plain general purpose I/O."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Signal kind from the device file; null if unresolved."
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "const": "alternate",
+                "type": "string"
+              },
+              {
+                "const": "output",
+                "type": "string"
+              },
+              {
+                "const": "input",
+                "type": "string"
+              },
+              {
+                "const": "analog",
+                "type": "string"
+              },
+              {
+                "const": "exti",
+                "type": "string"
+              },
+              {
+                "const": "system",
+                "type": "string"
+              },
+              {
+                "const": "unresolved",
+                "type": "string"
+              }
+            ],
+            "description": "How the pin is configured: `alternate` (AF mux), `output`/`input`/`exti` (GPIO), `analog` (GPIO analog or additional analog function), `system` (dedicated function), `unresolved` (validation errors, e.g. a `TODO`)."
+          },
+          "name": {
+            "description": "Logical signal name as in the board file.",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Note from the board file."
+          },
+          "output": {
+            "anyOf": [
+              {
+                "const": "push-pull",
+                "type": "string"
+              },
+              {
+                "const": "open-drain",
+                "type": "string"
+              }
+            ],
+            "description": "Output driver type."
+          },
+          "peripheral": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Peripheral instance, e.g. `USART1`; null for GPIO."
+          },
+          "pin": {
+            "description": "Pin name, e.g. `PA9`.",
+            "type": "string"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "GPIO port letter, e.g. `A`; null if the pin is not a GPIO."
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Package position (pin number or ball); null if the pin is unknown."
+          },
+          "pull": {
+            "anyOf": [
+              {
+                "const": "none",
+                "type": "string"
+              },
+              {
+                "const": "up",
+                "type": "string"
+              },
+              {
+                "const": "down",
+                "type": "string"
+              }
+            ],
+            "description": "Internal pull resistor."
+          },
+          "speed": {
+            "anyOf": [
+              {
+                "const": "low",
+                "type": "string"
+              },
+              {
+                "const": "medium",
+                "type": "string"
+              },
+              {
+                "const": "high",
+                "type": "string"
+              },
+              {
+                "const": "very-high",
+                "type": "string"
+              }
+            ],
+            "description": "Output slew rate / speed class."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "group",
+          "pin",
+          "port",
+          "index",
+          "position",
+          "function",
+          "kind",
+          "mode",
+          "af",
+          "peripheral",
+          "pull",
+          "speed",
+          "output",
+          "init",
+          "note"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "hash",
+    "board",
+    "device",
+    "groups",
+    "signals",
+    "pins",
+    "reserved"
+  ],
+  "title": "PinmapR context-1",
+  "type": "object"
+}
