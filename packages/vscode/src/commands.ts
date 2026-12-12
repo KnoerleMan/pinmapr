@@ -1,7 +1,3 @@
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { basename, join } from 'node:path';
 import * as vscode from 'vscode';
 import { parse } from 'yaml';
 import {
@@ -16,15 +12,8 @@ import {
   readPackDevice,
   type PackDeviceHit,
 } from '@pinmapr/core';
-import {
-  CodegenConfigError,
-  generateAll,
-  GenerateError,
-  generatorName,
-  parseCodegenConfig,
-} from '@pinmapr/codegen';
 import { BOARD_PATTERN, isBoard, type Analyzer } from './analysis';
-import { exists, findProjectRoot, readText, relativePath, writeText } from './files';
+import { exists, findProjectRoot, readText, writeText } from './files';
 import { dataPathSetting, findPacks } from './packs';
 
 export const VIEW_TYPE = 'pinmapr.boardEditor';
@@ -35,7 +24,7 @@ export function output(): vscode.OutputChannel {
 let outputChannel: vscode.OutputChannel | undefined;
 
 /** The board of the active editor (text or visual), or one picked from the workspace. */
-export async function activeBoard(): Promise<vscode.Uri | undefined> {
+export async function activeBoard(ask = true): Promise<vscode.Uri | undefined> {
   const editorUri = vscode.window.activeTextEditor?.document.uri;
   if (editorUri && isBoard(editorUri)) return editorUri;
   const tab = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
@@ -43,6 +32,7 @@ export async function activeBoard(): Promise<vscode.Uri | undefined> {
   if (tab instanceof vscode.TabInputText && isBoard(tab.uri)) return tab.uri;
   const boards = await vscode.workspace.findFiles(BOARD_PATTERN, '**/node_modules/**');
   if (boards.length === 1) return boards[0];
+  if (!ask) return undefined;
   const pick = await vscode.window.showQuickPick(
     boards.map((uri) => ({ label: vscode.workspace.asRelativePath(uri), uri })),
     { placeHolder: 'Board file' },
@@ -66,106 +56,6 @@ export async function validateWorkspace(analyzer: Analyzer): Promise<ValidateSum
     summary.warnings += result.diagnostics.filter((d) => d.severity === 'warning').length;
   }
   return summary;
-}
-
-export interface GenerateSummary {
-  written: string[];
-  unchanged: string[];
-  skipped: string[];
-}
-
-/**
- * Run the generators of the codegen config next to the board's project root (`pinmapr.codegenConfig`).
- * External commands run only when `runCommands` is true.
- */
-export async function generate(
-  analyzer: Analyzer,
-  board: vscode.Uri,
-  runCommands = true,
-): Promise<GenerateSummary> {
-  const root = await findProjectRoot(board);
-  const setting = vscode.workspace
-    .getConfiguration('pinmapr', board)
-    .get<string>('codegenConfig', 'pinmapr.codegen.yaml');
-  const configUri = vscode.Uri.joinPath(root, setting);
-  const configText = await readText(configUri);
-  if (configText === undefined)
-    throw new Error(`${relativePath(root, configUri)} not found (setting pinmapr.codegenConfig).`);
-  let config;
-  try {
-    config = parseCodegenConfig(configText, relativePath(root, configUri));
-  } catch (e) {
-    if (e instanceof CodegenConfigError) throw new Error(e.message, { cause: e });
-    throw e;
-  }
-  const baseDir = vscode.Uri.joinPath(configUri, '..');
-  const boardUri = vscode.Uri.joinPath(baseDir, config.board);
-  const document = await vscode.workspace.openTextDocument(boardUri);
-  const analysis = await analyzer.analyze(document);
-  if (analysis.result.diagnostics.some((d) => d.severity === 'error')) {
-    throw new Error(`${vscode.workspace.asRelativePath(boardUri)} has errors; nothing generated.`);
-  }
-  const templates = new Map<string, string>();
-  for (const g of config.generators) {
-    if (g.template === undefined) continue;
-    const text = await readText(vscode.Uri.joinPath(baseDir, g.template));
-    if (text !== undefined) templates.set(g.template, text);
-  }
-  const scratch = mkdtempSync(join(tmpdir(), 'pinmapr-gen-'));
-  let count = 0;
-  try {
-    const { files, skipped } = generateAll(
-      config,
-      {
-        result: analysis.result,
-        boardFile: basename(boardUri.path),
-        boardText: analysis.text,
-        deviceText: analysis.deviceText ?? '',
-      },
-      {
-        readTemplate: (path) => templates.get(path),
-        runCommand: runCommands
-          ? (generator, command, contextJson) => {
-              const contextPath = join(scratch, 'context.json');
-              writeFileSync(contextPath, contextJson);
-              const target = join(scratch, `${count++}-${basename(generator.output)}`);
-              const cmd = command
-                .replaceAll('{context}', `"${contextPath}"`)
-                .replaceAll('{output}', `"${target}"`);
-              const r = spawnSync(cmd, { cwd: baseDir.fsPath, shell: true, encoding: 'utf8' });
-              if (r.error) throw new GenerateError(`${generatorName(generator)}: ${r.error.message}`);
-              if (r.status !== 0) {
-                throw new GenerateError(
-                  `${generatorName(generator)}: command failed (exit ${r.status}):\n${r.stderr || r.stdout}`,
-                );
-              }
-              try {
-                return readFileSync(target, 'utf8');
-              } catch {
-                throw new GenerateError(`${generatorName(generator)}: the command did not write {output}.`);
-              }
-            }
-          : undefined,
-      },
-    );
-    const summary: GenerateSummary = { written: [], unchanged: [], skipped: skipped.map((g) => g.output) };
-    for (const f of files) {
-      const uri = vscode.Uri.joinPath(baseDir, f.output);
-      const existing = await readText(uri);
-      const shown = vscode.workspace.asRelativePath(uri);
-      if (existing === f.content) summary.unchanged.push(shown);
-      else {
-        await writeText(uri, f.content);
-        summary.written.push(shown);
-      }
-    }
-    return summary;
-  } catch (e) {
-    if (e instanceof GenerateError) throw new Error(e.message, { cause: e });
-    throw e;
-  } finally {
-    rmSync(scratch, { recursive: true, force: true });
-  }
 }
 
 interface DeviceChoice extends vscode.QuickPickItem {

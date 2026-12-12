@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import { Analyzer, BOARD_SELECTOR, isBoard } from './analysis';
-import { activeBoard, generate, newBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
+import { activeBoard, newBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
+import { generate } from './generation';
+import { Preview } from './preview';
 import { BoardEditorProvider } from './editor/provider';
 import { CodeActionProvider, CompletionProvider, HoverProvider } from './providers';
 
@@ -8,6 +10,7 @@ import { CodeActionProvider, CompletionProvider, HoverProvider } from './provide
 export interface PinmaprApi {
   analyzer: Analyzer;
   boardEditor: BoardEditorProvider;
+  preview: Preview;
 }
 
 export function activate(context: vscode.ExtensionContext): PinmaprApi {
@@ -15,6 +18,9 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
   const subs = context.subscriptions;
   subs.push(analyzer);
   const boardEditor = BoardEditorProvider.register(context, analyzer);
+  void vscode.commands.executeCommand('setContext', 'pinmapr.active', true);
+  const preview = new Preview(analyzer);
+  preview.register(context);
 
   subs.push(
     vscode.languages.registerCompletionItemProvider(
@@ -112,7 +118,7 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
       },
     ),
   );
-  return { analyzer, boardEditor };
+  return { analyzer, boardEditor, preview };
 }
 
 export function deactivate(): void {}

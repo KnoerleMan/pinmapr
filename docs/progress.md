@@ -15,7 +15,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M8 – Standalone executables and release | done |
 | M9 – Extension skeleton and text editor support | done |
 | M10 – Visual editor | done |
-| M11 – Code preview | open |
+| M11 – Code preview | done |
 | M12 – Data packs from the extension | open |
 | M13 – Package view | open |
 | M14 – Packaging and review | open |
@@ -65,6 +65,9 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   diagnostics; all edits are minimal `WorkspaceEdit`s on the TextDocument (undo, save, split view and git
   work natively). Integration tests edit the example board through webview messages (only the expected
   lines change, comments stay) and rebuild the example board from an empty one.
+- M11: live code preview: "PinmapR Generated Files" view with per-generator status, read-only preview
+  documents updated from unsaved edits, diff against the committed files, external generators on
+  demand (trusted workspaces). **PinmapR: Show Code Preview**. 16 integration tests in total.
 
 ## Known gaps
 
