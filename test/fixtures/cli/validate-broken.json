@@ -1,0 +1,226 @@
+{
+  "errors": 7,
+  "files": [
+    {
+      "diagnostics": [
+        {
+          "data": {
+            "pin": "PA9"
+          },
+          "file": "broken.pinmap.yaml",
+          "message": "PA9 is also used by debug_uart.rx.",
+          "range": {
+            "end": {
+              "column": 21,
+              "line": 19,
+              "offset": 357
+            },
+            "start": {
+              "column": 18,
+              "line": 19,
+              "offset": 354
+            }
+          },
+          "rule": "pin-conflict",
+          "severity": "error",
+          "signal": "debug_uart.tx"
+        },
+        {
+          "data": {
+            "pin": "PA9"
+          },
+          "file": "broken.pinmap.yaml",
+          "message": "PA9 is also used by debug_uart.tx.",
+          "range": {
+            "end": {
+              "column": 21,
+              "line": 20,
+              "offset": 401
+            },
+            "start": {
+              "column": 18,
+              "line": 20,
+              "offset": 398
+            }
+          },
+          "rule": "pin-conflict",
+          "severity": "error",
+          "signal": "debug_uart.rx"
+        },
+        {
+          "data": {
+            "function": "USART1_RX",
+            "pin": "PA9",
+            "suggestions": [
+              "PB15",
+              "PA10",
+              "PB7"
+            ]
+          },
+          "file": "broken.pinmap.yaml",
+          "message": "USART1_RX is not available on PA9. Available on: PB15, PA10, PB7 (free: PB15, PA10, PB7).",
+          "range": {
+            "end": {
+              "column": 42,
+              "line": 20,
+              "offset": 422
+            },
+            "start": {
+              "column": 33,
+              "line": 20,
+              "offset": 413
+            }
+          },
+          "rule": "signal-unavailable",
+          "severity": "error",
+          "signal": "debug_uart.rx"
+        },
+        {
+          "file": "broken.pinmap.yaml",
+          "message": "leds.led_status is an output and must declare init: low or init: high.",
+          "range": {
+            "end": {
+              "column": 17,
+              "line": 23,
+              "offset": 502
+            },
+            "start": {
+              "column": 7,
+              "line": 23,
+              "offset": 492
+            }
+          },
+          "rule": "output-init-missing",
+          "severity": "error",
+          "signal": "leds.led_status"
+        },
+        {
+          "data": {
+            "pin": "PA13"
+          },
+          "file": "broken.pinmap.yaml",
+          "message": "PA13 is reserved: SWD debug (SWDIO).",
+          "range": {
+            "end": {
+              "column": 29,
+              "line": 24,
+              "offset": 583
+            },
+            "start": {
+              "column": 25,
+              "line": 24,
+              "offset": 579
+            }
+          },
+          "rule": "reserved-used",
+          "severity": "error",
+          "signal": "leds.led_debug"
+        },
+        {
+          "data": {
+            "pin": "PA13"
+          },
+          "file": "broken.pinmap.yaml",
+          "message": "PA13 is JTMS/SWDIO after reset; using it for GPIO_Output disables that function.",
+          "range": {
+            "end": {
+              "column": 29,
+              "line": 24,
+              "offset": 583
+            },
+            "start": {
+              "column": 25,
+              "line": 24,
+              "offset": 579
+            }
+          },
+          "rule": "system-pin",
+          "severity": "warning",
+          "signal": "leds.led_debug"
+        },
+        {
+          "data": {
+            "pin": "PZ1"
+          },
+          "file": "broken.pinmap.yaml",
+          "message": "Pin PZ1 does not exist on STM32H743ZITx (LQFP144).",
+          "range": {
+            "end": {
+              "column": 28,
+              "line": 25,
+              "offset": 658
+            },
+            "start": {
+              "column": 25,
+              "line": 25,
+              "offset": 655
+            }
+          },
+          "rule": "pin-unknown",
+          "severity": "error",
+          "signal": "leds.led_extra"
+        },
+        {
+          "file": "broken.pinmap.yaml",
+          "message": "Invalid value for 'init': expected one of low, high.",
+          "range": {
+            "end": {
+              "column": 60,
+              "line": 26,
+              "offset": 768
+            },
+            "start": {
+              "column": 58,
+              "line": 26,
+              "offset": 766
+            }
+          },
+          "rule": "schema",
+          "severity": "error"
+        },
+        {
+          "file": "broken.pinmap.yaml",
+          "message": "todo.later: pin is TODO.",
+          "range": {
+            "end": {
+              "column": 25,
+              "line": 29,
+              "offset": 816
+            },
+            "start": {
+              "column": 21,
+              "line": 29,
+              "offset": 812
+            }
+          },
+          "rule": "todo",
+          "severity": "warning",
+          "signal": "todo.later"
+        },
+        {
+          "file": "broken.pinmap.yaml",
+          "message": "todo.later: function is TODO.",
+          "range": {
+            "end": {
+              "column": 41,
+              "line": 29,
+              "offset": 832
+            },
+            "start": {
+              "column": 37,
+              "line": 29,
+              "offset": 828
+            }
+          },
+          "rule": "todo",
+          "severity": "warning",
+          "signal": "todo.later"
+        }
+      ],
+      "file": "broken.pinmap.yaml",
+      "suppressed": 0
+    }
+  ],
+  "version": 1,
+  "warnings": 3
+}

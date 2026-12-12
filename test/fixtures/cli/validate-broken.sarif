@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pinmapr",
+          "version": "<version>",
+          "informationUri": "https://github.com/KnoerleMan/pinmapr",
+          "rules": [
+            {
+              "id": "yaml-syntax",
+              "shortDescription": {
+                "text": "The file is not valid YAML."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "schema",
+              "shortDescription": {
+                "text": "The file does not match the board-1 schema."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "device-missing",
+              "shortDescription": {
+                "text": "The vendored device file is missing or invalid."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "pack-integrity",
+              "shortDescription": {
+                "text": "The vendored device file does not match `device.integrity` or the board."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "pin-unknown",
+              "shortDescription": {
+                "text": "The pin does not exist on the device."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "pin-conflict",
+              "shortDescription": {
+                "text": "Several signals use the same pin."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "signal-unavailable",
+              "shortDescription": {
+                "text": "The function is not available on the pin."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "peripheral-unknown",
+              "shortDescription": {
+                "text": "The declared peripheral does not exist on the device."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "peripheral-split",
+              "shortDescription": {
+                "text": "A signal belongs to another peripheral than its group declares."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "peripheral-incomplete",
+              "shortDescription": {
+                "text": "A declared peripheral lacks signals its routing rules require."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "reserved-used",
+              "shortDescription": {
+                "text": "A signal uses a reserved pin."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "system-pin",
+              "shortDescription": {
+                "text": "The pin has a system function after reset (debug, oscillator) that the assignment disables."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "not-5v-tolerant",
+              "shortDescription": {
+                "text": "A 5 V signal (`fiveVolt: true`) is on a pin that is not 5 V tolerant."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "output-init-missing",
+              "shortDescription": {
+                "text": "A GPIO output does not declare `init: low` or `init: high`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "naming",
+              "shortDescription": {
+                "text": "Group or signal names violate the naming convention or collide in generated code."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "todo",
+              "shortDescription": {
+                "text": "A value is still `TODO`."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "ignore-invalid",
+              "shortDescription": {
+                "text": "An `ignore` entry names an unknown rule."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pin-conflict",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "PA9 is also used by debug_uart.rx."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 18,
+                  "endLine": 19,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "pin-conflict",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "PA9 is also used by debug_uart.tx."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 18,
+                  "endLine": 20,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "signal-unavailable",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "USART1_RX is not available on PA9. Available on: PB15, PA10, PB7 (free: PB15, PA10, PB7)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 33,
+                  "endLine": 20,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "output-init-missing",
+          "ruleIndex": 13,
+          "level": "error",
+          "message": {
+            "text": "leds.led_status is an output and must declare init: low or init: high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 7,
+                  "endLine": 23,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "reserved-used",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "PA13 is reserved: SWD debug (SWDIO)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 25,
+                  "endLine": 24,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "system-pin",
+          "ruleIndex": 11,
+          "level": "warning",
+          "message": {
+            "text": "PA13 is JTMS/SWDIO after reset; using it for GPIO_Output disables that function."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 25,
+                  "endLine": 24,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "pin-unknown",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Pin PZ1 does not exist on STM32H743ZITx (LQFP144)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 25,
+                  "endLine": 25,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "schema",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Invalid value for 'init': expected one of low, high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 58,
+                  "endLine": 26,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "todo",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "todo.later: pin is TODO."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 21,
+                  "endLine": 29,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "todo",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "todo.later: function is TODO."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken.pinmap.yaml"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 37,
+                  "endLine": 29,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

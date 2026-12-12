@@ -53,9 +53,39 @@ importers:
 
   packages/cad: {}
 
-  packages/cli: {}
+  packages/cli:
+    dependencies:
+      '@pinmapr/codegen':
+        specifier: workspace:*
+        version: link:../codegen
+      '@pinmapr/core':
+        specifier: workspace:*
+        version: link:../core
+      '@pinmapr/model':
+        specifier: workspace:*
+        version: link:../model
+      commander:
+        specifier: ^15.1.0
+        version: 15.1.0
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
+    devDependencies:
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
 
-  packages/codegen: {}
+  packages/codegen:
+    dependencies:
+      '@pinmapr/core':
+        specifier: workspace:*
+        version: link:../core
+      '@pinmapr/model':
+        specifier: workspace:*
+        version: link:../model
 
   packages/core:
     dependencies:
@@ -596,6 +626,10 @@ packages:
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
+
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -1513,6 +1547,8 @@ snapshots:
       qified: 0.10.1
 
   chai@6.3.0: {}
+
+  commander@15.1.0: {}
 
   cross-spawn@7.1.2:
     dependencies:

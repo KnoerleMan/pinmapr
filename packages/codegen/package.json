@@ -6,5 +6,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pinmapr/core": "workspace:*",
+    "@pinmapr/model": "workspace:*"
   }
 }

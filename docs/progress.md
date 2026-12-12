@@ -8,7 +8,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M1 – Model and contracts | done |
 | M2 – STM32 importer | done |
 | M3 – Core | done |
-| M4 – CLI basics | open |
+| M4 – CLI basics | done |
 | M5 – Code generation | open |
 | M6 – Migration | open |
 | M7 – Reports | open |
@@ -36,6 +36,9 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   (port, index, AF, effective electrical settings), runs all rules (configurable severities,
   per-signal `ignore`) and computes minimal text edits for `assignSignal`, `moveSignal`,
   `removeSignal`, `changePeripheral`, `setProperty`, `setIgnore`, `setReserved`, `setDevice`.
+- M4: `pinmapr validate` (text, json, junit, sarif; `--strict`), `pack add|verify`, `schema`
+  (device-specific JSON Schema), `export` (context as JSON/YAML). Bundled to `packages/cli/dist/pinmapr.cjs`;
+  the CLI test suite also passes against the bundle (`PINMAPR_BIN=...`).
 
 ## Known gaps
 

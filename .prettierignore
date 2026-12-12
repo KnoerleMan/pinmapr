@@ -12,3 +12,4 @@ dist/
 *.md
 .devcontainer/devcontainer-lock.json
 .cache/
+**/.pinmapr/

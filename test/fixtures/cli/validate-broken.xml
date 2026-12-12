@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="pinmapr validate" tests="7" failures="7">
+  <testsuite name="broken.pinmap.yaml" tests="7" failures="7">
+    <testcase classname="broken.pinmap.yaml" name="pin-conflict broken.pinmap.yaml:19:18">
+      <failure type="pin-conflict" message="PA9 is also used by debug_uart.rx.">broken.pinmap.yaml:19:18: PA9 is also used by debug_uart.rx.</failure>
+    </testcase>
+    <testcase classname="broken.pinmap.yaml" name="pin-conflict broken.pinmap.yaml:20:18">
+      <failure type="pin-conflict" message="PA9 is also used by debug_uart.tx.">broken.pinmap.yaml:20:18: PA9 is also used by debug_uart.tx.</failure>
+    </testcase>
+    <testcase classname="broken.pinmap.yaml" name="signal-unavailable broken.pinmap.yaml:20:33">
+      <failure type="signal-unavailable" message="USART1_RX is not available on PA9. Available on: PB15, PA10, PB7 (free: PB15, PA10, PB7).">broken.pinmap.yaml:20:33: USART1_RX is not available on PA9. Available on: PB15, PA10, PB7 (free: PB15, PA10, PB7).</failure>
+    </testcase>
+    <testcase classname="broken.pinmap.yaml" name="output-init-missing broken.pinmap.yaml:23:7">
+      <failure type="output-init-missing" message="leds.led_status is an output and must declare init: low or init: high.">broken.pinmap.yaml:23:7: leds.led_status is an output and must declare init: low or init: high.</failure>
+    </testcase>
+    <testcase classname="broken.pinmap.yaml" name="reserved-used broken.pinmap.yaml:24:25">
+      <failure type="reserved-used" message="PA13 is reserved: SWD debug (SWDIO).">broken.pinmap.yaml:24:25: PA13 is reserved: SWD debug (SWDIO).</failure>
+    </testcase>
+    <testcase classname="broken.pinmap.yaml" name="pin-unknown broken.pinmap.yaml:25:25">
+      <failure type="pin-unknown" message="Pin PZ1 does not exist on STM32H743ZITx (LQFP144).">broken.pinmap.yaml:25:25: Pin PZ1 does not exist on STM32H743ZITx (LQFP144).</failure>
+    </testcase>
+    <testcase classname="broken.pinmap.yaml" name="schema broken.pinmap.yaml:26:58">
+      <failure type="schema" message="Invalid value for 'init': expected one of low, high.">broken.pinmap.yaml:26:58: Invalid value for 'init': expected one of low, high.</failure>
+    </testcase>
+    <system-out>broken.pinmap.yaml:24:25: warning [system-pin] PA13 is JTMS/SWDIO after reset; using it for GPIO_Output disables that function.
+broken.pinmap.yaml:29:21: warning [todo] todo.later: pin is TODO.
+broken.pinmap.yaml:29:37: warning [todo] todo.later: function is TODO.</system-out>
+  </testsuite>
+</testsuites>

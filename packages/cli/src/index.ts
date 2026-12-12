@@ -1,1 +1,2 @@
-export const packageName = '@pinmapr/cli';
+export { run } from './main';
+export type { CliIO } from './io';

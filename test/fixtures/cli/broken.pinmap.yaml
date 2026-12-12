@@ -1,0 +1,29 @@
+# A copy of the sensor board with typical mistakes.
+schema: pinmapr/board-1
+
+board:
+  name: broken
+
+device:
+  part: STM32H743ZITx
+  pack: stm32h7@2026.12.0
+  integrity: sha256:c3c55db6bd760f1ab9ed7513520649c4bd5f31c3489767ef2df3375506740efc
+
+reserved:
+  PA13: SWD debug (SWDIO)
+
+groups:
+  debug_uart:
+    peripheral: USART1
+    signals:
+      tx: { pin: PA9, function: USART1_TX }
+      rx: { pin: PA9, function: USART1_RX } # conflict, and USART1_RX is not on PA9
+  leds:
+    signals:
+      led_status: { pin: PE1, function: GPIO_Output } # init missing
+      led_debug: { pin: PA13, function: GPIO_Output, init: low } # reserved
+      led_extra: { pin: PZ1, function: GPIO_Output, init: low } # unknown pin
+      led_typo: { pin: PE4, function: GPIO_Output, init: lo }
+  todo:
+    signals:
+      later: { pin: TODO, function: TODO }

@@ -1,1 +1,1 @@
-export const packageName = '@pinmapr/codegen';
+export * from './context';

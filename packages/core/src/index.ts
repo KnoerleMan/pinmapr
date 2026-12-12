@@ -7,3 +7,4 @@ export * from './resolve';
 export * from './rules';
 export * from './validate';
 export * from './edit';
+export * from './schema';

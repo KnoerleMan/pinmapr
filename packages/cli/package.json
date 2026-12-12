@@ -1,10 +1,27 @@
 {
   "name": "@pinmapr/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pinmapr/codegen": "workspace:*",
+    "@pinmapr/core": "workspace:*",
+    "@pinmapr/model": "workspace:*",
+    "commander": "^15.1.0",
+    "yaml": "^2.9.1"
+  },
+  "bin": {
+    "pinmapr": "dist/pinmapr.cjs"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15"
   }
 }
