@@ -19,7 +19,8 @@ Work through the milestones in order. Each milestone ends with green `pnpm lint`
 - `LICENSE` (MIT, Copyright (c) 2026 Manuel Knörle), `README.md`, `CONTRIBUTING.md` (development
   happens in the dev container), `docs/progress.md`, `docs/decisions/`.
 - CI: `.github/workflows/ci.yml` and `azure-pipelines.yml` both call the same npm scripts with the
-  same Node and pnpm versions as the dev container.
+  same Node and pnpm versions as the dev container. Build and unit tests run on Linux; the job that
+  tests the compiled CLI executables (from M8 on) runs on both Windows and Linux.
 
 Acceptance: the dev container builds from scratch; an empty package in each workspace folder builds and
 tests inside the container and in both CI definitions.
@@ -61,6 +62,8 @@ Acceptance: unit tests per rule; edit operations keep comments and ordering (gol
 
 ## M4 – CLI basics
 
+- The CLI entry point uses only APIs that work in both Node.js and Bun (no native modules, no
+  Node-only internals), so it can be compiled to a standalone executable in M8.
 - `pinmapr validate <board>` with `--format text|json|junit|sarif`, non-zero exit on errors.
 - `pinmapr pack add|verify` (vendor device file into `.pinmapr/devices/` with sha256; verify hash).
 - `pinmapr schema <board>`: device-specific JSON Schema (enums of valid pins per signal and signals per pin).
@@ -94,8 +97,19 @@ Acceptance: a sample CSV from the old workflow imports into a valid board file; 
 
 - `pinmapr report --format md|html|csv`: pin table (pin, position, signal, function, AF, electrical settings, note).
 
-## M8 – Release
+## M8 – Standalone executables and release
 
-- esbuild bundle `pinmapr.cjs` (single file, Node 22).
-- Release workflow on tags: `pinmapr.cjs`, data pack zips with sha256 as GitHub Release assets.
-- README: quick start for GitHub Actions and Azure Pipelines (vendored CLI under `tools/`).
+Users have no Node.js, so the standalone executables are the primary CLI artifact.
+
+- Compile the CLI with `bun build --compile` for `bun-windows-x64`, `bun-linux-x64` and
+  `bun-linux-arm64` from one Linux build (cross-compilation); use the options that reduce binary size
+  where Bun supports them. Output names: `pinmapr-windows-x64.exe`, `pinmapr-linux-x64`, `pinmapr-linux-arm64`.
+- Keep the esbuild bundle `pinmapr.cjs` as a secondary artifact.
+- CI runs the CLI test suite against the compiled executables on Windows and Linux runners
+  (GitHub: `windows-latest`, `ubuntu-latest`; Azure: Microsoft-hosted Windows and Ubuntu agents).
+- Release workflow on tags: executables, `pinmapr.cjs`, data pack zips and a `SHA256SUMS` file as GitHub Release assets.
+- README quick start without Node.js: download the executable (or vendor it under `tools/` in the
+  firmware repo) and call it from GitHub Actions and Azure Pipelines; examples for both.
+
+Acceptance: on a Windows and a Linux machine without Node.js, the downloaded executable validates the
+example board and runs `generate --check` successfully.
