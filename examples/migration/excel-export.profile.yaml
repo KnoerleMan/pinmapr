@@ -1,0 +1,48 @@
+# CSV mapping profile guessed by `pinmapr import csv sensorboard-old.cp1252.csv --init-profile`.
+#   encoding: windows-1252 (not valid UTF-8)
+#   delimiter: ";"
+#   header row: 4
+#   column A (Pin) -> pin
+#   column B (Block) -> group
+#   column C (Signal name) -> signal
+#   column D (Function) -> function
+#   column E (Pull) -> pull
+#   column F (Speed) -> speed
+#   column G (Init) -> init
+#   column H (Comment) -> note
+#   pin names like PA.9 / PA09 are normalized to PA9
+#   value maps for: init, pull, function
+# Reviewed: added the SWD mapping and the supply-pin filter.
+schema: pinmapr/csv-profile-1
+delimiter: ;
+encoding: windows-1252
+headerRow: 4
+columns:
+  pin: Pin
+  group: Block
+  signal: Signal name
+  function: Function
+  pull: Pull
+  speed: Speed
+  init: Init
+  note: Comment
+transforms:
+  pin:
+    - pattern: ^[Pp]([A-Za-z])[ ._-]?0*(\d+)$
+      replace: P$1$2
+values:
+  init:
+    '0': low
+    '1': high
+  pull:
+    '-': none
+    PU: up
+  function:
+    Output: GPIO_Output
+    Input: GPIO_Input
+    Interrupt: GPIO_EXTI
+    SWD: DEBUG_JTMS-SWDIO
+filters:
+  # Supply pins have no signal; they would be reported as skipped anyway.
+  - field: pin
+    exclude: ^(VDD|VSS|VBAT|VCAP)

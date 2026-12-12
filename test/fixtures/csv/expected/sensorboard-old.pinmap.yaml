@@ -1,0 +1,56 @@
+# Imported from sensorboard-old.cp1252.csv by `pinmapr import csv`.
+# Review every TODO and sensorboard-old.import-report.md before using this board.
+schema: pinmapr/board-1
+
+board:
+  name: sensorboard
+
+device:
+  part: STM32H743ZITx
+  pack: stm32h7@2026.12.0
+  integrity: sha256:c3c55db6bd760f1ab9ed7513520649c4bd5f31c3489767ef2df3375506740efc
+
+groups:
+  debug_uart:
+    peripheral: USART1
+    signals:
+      tx: { pin: PA9, function: USART1_TX, pull: none, speed: low, note: Stecker X3 }
+      rx: { pin: PA10, function: USART1_RX, pull: up, speed: low }
+
+  sensor_i2c:
+    peripheral: I2C1
+    signals:
+      scl: { pin: PB8, function: I2C1_SCL, pull: none, speed: low, note: "OD, ext. 2k2" }
+      sda: { pin: PB9, function: I2C1_SDA, pull: none, speed: low, note: "OD, ext. 2k2" }
+
+  imu_spi:
+    peripheral: SPI1
+    signals:
+      sck: { pin: PA5, function: SPI1_SCK, pull: none, speed: high }
+      miso: { pin: PA6, function: SPI1_MISO, pull: none, speed: high }
+      mosi: { pin: PD7, function: SPI1_MOSI, pull: none, speed: high }
+      cs: { pin: PD14, function: GPIO_Output, pull: none, speed: medium, init: high, note: aktiv low; Ø 10k }
+
+  can:
+    peripheral: FDCAN1
+    signals:
+      rx: { pin: PD0, function: FDCAN1_RX, pull: none, speed: low }
+      tx: { pin: PD1, function: FDCAN1_TX, pull: none, speed: low }
+
+  analog:
+    signals:
+      vbat_sense: { pin: PC0, function: ADC1_INP10, pull: none, speed: low, note: "Teiler 1:4, max 40 °C" }
+      dac_out: { pin: PA4, function: DAC1_OUT1, pull: none, speed: low }
+
+  ui:
+    signals:
+      led_status: { pin: PE1, function: GPIO_Output, pull: none, speed: low, init: low }
+      led_error: { pin: PE2, function: GPIO_Output, pull: none, speed: low, init: low }
+      button: { pin: PC13, function: GPIO_Input, pull: up, speed: low }
+      sensor_irq: { pin: PE3, function: GPIO_EXTI, pull: up, speed: low }
+      buzzer: { pin: PF7, function: TODO, pull: none, speed: low, note: "klären; original function: PWM?" }
+      old_testpoint: { pin: TODO, function: GPIO_Output, pull: none, speed: low, init: low, note: "entfällt?; original pin: PQ.1" }
+
+  debug:
+    signals:
+      swdio: { pin: PA13, function: DEBUG_JTMS-SWDIO, note: reserviert }

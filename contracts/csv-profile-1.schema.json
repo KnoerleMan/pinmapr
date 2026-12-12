@@ -1,0 +1,442 @@
+{
+  "$id": "urn:pinmapr:schema:csv-profile-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Mapping profile for `pinmapr import csv`.",
+  "properties": {
+    "columns": {
+      "additionalProperties": false,
+      "description": "Board field → CSV column (header text or letter such as `C`).",
+      "properties": {
+        "function": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "group": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "init": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "note": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "output": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "pin": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "pull": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "signal": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        },
+        "speed": {
+          "description": "Header text or column letter.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pin"
+      ],
+      "type": "object"
+    },
+    "defaults": {
+      "additionalProperties": false,
+      "description": "Values for empty cells.",
+      "properties": {
+        "function": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "init": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "pull": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "speed": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "delimiter": {
+      "description": "Cell delimiter, e.g. `;`.",
+      "maxLength": 1,
+      "minLength": 1,
+      "type": "string"
+    },
+    "encoding": {
+      "anyOf": [
+        {
+          "const": "utf-8",
+          "type": "string"
+        },
+        {
+          "const": "windows-1252",
+          "type": "string"
+        }
+      ],
+      "description": "Text encoding of the file."
+    },
+    "filters": {
+      "description": "Row filters on transformed values. Skipped rows are listed in the import report.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "exclude": {
+            "description": "Skip rows whose value matches.",
+            "type": "string"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "const": "pin",
+                "type": "string"
+              },
+              {
+                "const": "group",
+                "type": "string"
+              },
+              {
+                "const": "signal",
+                "type": "string"
+              },
+              {
+                "const": "function",
+                "type": "string"
+              },
+              {
+                "const": "pull",
+                "type": "string"
+              },
+              {
+                "const": "speed",
+                "type": "string"
+              },
+              {
+                "const": "output",
+                "type": "string"
+              },
+              {
+                "const": "init",
+                "type": "string"
+              },
+              {
+                "const": "note",
+                "type": "string"
+              }
+            ]
+          },
+          "include": {
+            "description": "Keep only rows whose value matches.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "headerRow": {
+      "description": "1-based row number of the header row.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema": {
+      "const": "pinmapr/csv-profile-1",
+      "type": "string"
+    },
+    "transforms": {
+      "additionalProperties": false,
+      "description": "Regular expression replacements per field, applied in order (JavaScript syntax, `$1` for groups).",
+      "properties": {
+        "function": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "group": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "init": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "note": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "output": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pin": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pull": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "signal": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "speed": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "replace": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "values": {
+      "additionalProperties": false,
+      "description": "Value maps per field, applied after the transforms (exact match, e.g. `\"1\": high`).",
+      "properties": {
+        "function": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "group": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "init": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "note": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "pin": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "pull": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "signal": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "speed": {
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "delimiter",
+    "encoding",
+    "headerRow",
+    "columns"
+  ],
+  "title": "PinmapR csv-profile-1",
+  "type": "object"
+}

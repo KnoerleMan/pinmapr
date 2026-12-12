@@ -64,6 +64,9 @@ importers:
       '@pinmapr/model':
         specifier: workspace:*
         version: link:../model
+      '@pinmapr/tabular':
+        specifier: workspace:*
+        version: link:../tabular
       commander:
         specifier: ^15.1.0
         version: 15.1.0
@@ -119,7 +122,20 @@ importers:
 
   packages/reports: {}
 
-  packages/tabular: {}
+  packages/tabular:
+    dependencies:
+      '@pinmapr/core':
+        specifier: workspace:*
+        version: link:../core
+      '@pinmapr/model':
+        specifier: workspace:*
+        version: link:../model
+      '@sinclair/typebox':
+        specifier: ^0.34.52
+        version: 0.34.52
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
   packages/vendors:
     dependencies:

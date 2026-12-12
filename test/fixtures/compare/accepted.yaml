@@ -1,0 +1,3 @@
+accepted:
+  PD14: chip select must start high (the old sheet had it low, which selected the IMU at reset)
+  PF7: buzzer was dropped in rev B

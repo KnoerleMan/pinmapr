@@ -1,0 +1,25 @@
+Pin assignment sensor board;;;;;;;
+Rev B, Stand 03/2026 - µC STM32H743ZIT6;;;;;;;
+;;;;;;;
+Pin;Block;Signal name;Function;Pull;Speed;Init;Comment
+PA.9;Debug UART;TX;USART1_TX;-;low;;Stecker X3
+PA.10;Debug UART;RX;USART1_RX;PU;low;;
+PB.8;Sensor I²C;SCL;I2C1_SCL;-;low;;OD, ext. 2k2
+PB.9;Sensor I²C;SDA;I2C1_SDA;-;low;;OD, ext. 2k2
+PA.5;IMU SPI;SCK;SPI1_SCK;-;high;;
+PA.6;IMU SPI;MISO;SPI1_MISO;-;high;;
+PD.7;IMU SPI;MOSI;SPI1_MOSI;-;high;;
+PD.14;IMU SPI;CS;Output;-;medium;1;"aktiv low; Ø 10k"
+PD.0;CAN;RX;FDCAN1_RX;-;low;;
+PD.1;CAN;TX;FDCAN1_TX;-;low;;
+PC.0;Analog;VBAT_SENSE;ADC1_INP10;-;low;;Teiler 1:4, max 40 °C
+PA.4;Analog;DAC_OUT;DAC1_OUT1;-;low;;
+PE.1;UI;LED_STATUS;Output;-;low;0;
+PE.2;UI;LED_ERROR;Output;-;low;0;
+PC.13;UI;BUTTON;Input;PU;low;;
+PE.3;UI;SENSOR_IRQ;Interrupt;PU;low;;
+PF.7;UI;BUZZER;PWM?;-;low;;klären
+PQ.1;UI;OLD_TESTPOINT;Output;-;low;0;entfällt?
+VDD;Power;;;;;;
+;;;;;;;
+PA.13;Debug;SWDIO;SWD;;;;reserviert

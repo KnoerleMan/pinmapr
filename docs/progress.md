@@ -10,7 +10,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M3 – Core | done |
 | M4 – CLI basics | done |
 | M5 – Code generation | done |
-| M6 – Migration | open |
+| M6 – Migration | done |
 | M7 – Reports | open |
 | M8 – Standalone executables and release | open |
 | M9 – Extension skeleton and text editor support | open |
@@ -44,6 +44,10 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   LiquidJS with `pascal`, `snake`, `upper`, `hex`, `pad`. Hash-only headers. The C++ header compiles
   with `g++ -std=c++20 -fsyntax-only` against the stub MCAL. Example generators in Python/Jinja2 and
   CMake. `docs/context.md` and `docs/board-file.md` are generated from the schemas.
+- M6: `pinmapr import csv` with mapping profiles (`--init-profile` guesses encoding, delimiter,
+  header row, columns, pin style and value maps) and a per-row import report; `pinmapr compare-header`
+  with `--accept` for reviewed differences. Interim phase 1 gate met: the generated H743 header passes
+  the g++ syntax check and `compare-header` works on a synthetic old header.
 
 ## Known gaps
 
@@ -53,3 +57,4 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - CI definitions have not run on GitHub or Azure yet (no push from the development session).
 - `pnpm crosscheck:zephyr` needs network access, so it is not part of `pnpm test`; its report is committed.
 - Only STM32H743 parts are imported (ADR 0005).
+- The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
