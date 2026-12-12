@@ -1,0 +1,9 @@
+@@ line 29
+-    peripheral: USART1
+-    signals:
+-      tx: { pin: PA9, function: USART1_TX }
+-      rx: { pin: PA10, function: USART1_RX, pull: up }
++    peripheral: USART2
++    signals:
++      tx: { pin: PA9, function: USART2_TX }
++      rx: { pin: PA10, function: USART2_RX, pull: up }

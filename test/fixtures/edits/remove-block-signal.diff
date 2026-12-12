@@ -1,0 +1,6 @@
+@@ line 47
+-      cs:
+-        pin: PD14
+-        function: GPIO_Output
+-        init: high # chip select is active low
+-        speed: medium

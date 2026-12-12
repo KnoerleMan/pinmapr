@@ -7,7 +7,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M0 – Repository bootstrap | done |
 | M1 – Model and contracts | done |
 | M2 – STM32 importer | done |
-| M3 – Core | open |
+| M3 – Core | done |
 | M4 – CLI basics | open |
 | M5 – Code generation | open |
 | M6 – Migration | open |
@@ -32,6 +32,10 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   into `data/stm32h7/` (device files + `pack.yaml` with ST notice), applies reviewed patches (I/O
   structure from DS12110 for every GPIO, peripheral routing rules). Re-import is byte-identical
   (`pnpm import:check`, also a test). `pnpm crosscheck:zephyr`: 0 differences against Zephyr hal_stm32.
+- M3: `packages/core` loads boards with source ranges, resolves them against the device file
+  (port, index, AF, effective electrical settings), runs all rules (configurable severities,
+  per-signal `ignore`) and computes minimal text edits for `assignSignal`, `moveSignal`,
+  `removeSignal`, `changePeripheral`, `setProperty`, `setIgnore`, `setReserved`, `setDevice`.
 
 ## Known gaps
 

@@ -1,0 +1,3 @@
+@@ line 32
+-      rx: { pin: PA10, function: USART1_RX, pull: up }
++      rx: { pin: PA10, pull: up }

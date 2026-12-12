@@ -1,0 +1,3 @@
+@@ line 56
+-      rx: { pin: PD0, function: FDCAN1_RX }
++      rx: { pin: PB8, function: FDCAN1_RX }

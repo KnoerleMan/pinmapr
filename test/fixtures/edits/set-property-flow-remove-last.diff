@@ -1,0 +1,3 @@
+@@ line 61
+-      vbat_sense: { pin: PC0, function: ADC1_INP10, note: Divider 1:4 }
++      vbat_sense: { pin: PC0, function: ADC1_INP10 }

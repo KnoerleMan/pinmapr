@@ -1,0 +1,3 @@
+@@ line 50
+-        init: high # chip select is active low
++        init: low # chip select is active low

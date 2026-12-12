@@ -1,0 +1,3 @@
+@@ line 68
+-      button: { pin: PC13, function: GPIO_Input, pull: up }
++      button: { pin: PC13, function: GPIO_Input, pull: up, note: "yes, active low: {pressed}" }

@@ -111,6 +111,7 @@
       "type": "object"
     },
     "groups": {
+      "additionalProperties": false,
       "description": "Signal groups by logical name.",
       "patternProperties": {
         "^[A-Za-z][A-Za-z0-9_]*$": {
@@ -125,12 +126,17 @@
               "type": "string"
             },
             "signals": {
+              "additionalProperties": false,
               "description": "Signals of this group by logical name.",
               "patternProperties": {
                 "^[A-Za-z][A-Za-z0-9_]*$": {
                   "additionalProperties": false,
                   "description": "One logical signal and its pin.",
                   "properties": {
+                    "fiveVolt": {
+                      "description": "The signal is connected to a 5 V level. Enables the `not-5v-tolerant` rule for its pin.",
+                      "type": "boolean"
+                    },
                     "function": {
                       "description": "Vendor signal (e.g. `USART1_TX`, `ADC1_INP3`) or one of `GPIO_Input`, `GPIO_Output`, `GPIO_Analog`, `GPIO_EXTI`. `TODO` marks an open decision.",
                       "minLength": 1,

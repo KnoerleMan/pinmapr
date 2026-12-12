@@ -34,6 +34,12 @@ export const BoardSignal = Type.Object(
     speed: Type.Optional(Speed),
     output: Type.Optional(OutputType),
     init: Type.Optional(level('Initial output level. Required for `GPIO_Output`.')),
+    fiveVolt: Type.Optional(
+      Type.Boolean({
+        description:
+          'The signal is connected to a 5 V level. Enables the `not-5v-tolerant` rule for its pin.',
+      }),
+    ),
     note: Type.Optional(Type.String({ description: 'Free text, shown in reports and generated code.' })),
     ignore: Type.Optional(Ignore),
   },
@@ -51,7 +57,10 @@ export const BoardGroup = Type.Object(
       }),
     ),
     note: Type.Optional(Type.String()),
-    signals: Type.Record(LogicalName, BoardSignal, { description: 'Signals of this group by logical name.' }),
+    signals: Type.Record(LogicalName, BoardSignal, {
+      additionalProperties: false,
+      description: 'Signals of this group by logical name.',
+    }),
   },
   { additionalProperties: false },
 );
@@ -106,7 +115,10 @@ export const Board = Type.Object(
         description: 'Pins that must not be used. Key: pin, value: reason.',
       }),
     ),
-    groups: Type.Record(LogicalName, BoardGroup, { description: 'Signal groups by logical name.' }),
+    groups: Type.Record(LogicalName, BoardGroup, {
+      additionalProperties: false,
+      description: 'Signal groups by logical name.',
+    }),
   },
   { additionalProperties: false, description: 'PinmapR board file (`*.pinmap.yaml`).' },
 );

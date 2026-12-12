@@ -11,6 +11,7 @@ board:
 device:
   part: STM32H743ZITx
   pack: stm32h7@2026.12.0
+  integrity: sha256:c3c55db6bd760f1ab9ed7513520649c4bd5f31c3489767ef2df3375506740efc
 
 defaults:
   pull: none

@@ -1,0 +1,5 @@
+@@ line 71
++  debug_swo:
++    signals:
++      swo: { pin: PB3, function: DEBUG_JTDO-SWO }
++
