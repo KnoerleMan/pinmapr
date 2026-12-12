@@ -22,7 +22,12 @@ export function parseDevice(text: string, file = 'device file'): Device {
   return raw as Device;
 }
 
-export const integrityOf = (deviceText: string) => `sha256:${sha256Hex(deviceText)}`;
+/**
+ * sha256 of a device file with line endings normalized to LF, so that a CRLF checkout on Windows
+ * (git `autocrlf`) does not break the integrity check. Device files are written with LF.
+ */
+export const deviceSha256 = (deviceText: string) => sha256Hex(deviceText.replace(/\r\n/g, '\n'));
+export const integrityOf = (deviceText: string) => `sha256:${deviceSha256(deviceText)}`;
 
 /** Lookup tables over a device. */
 export class DeviceIndex {

@@ -12,7 +12,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M5 – Code generation | done |
 | M6 – Migration | done |
 | M7 – Reports | done |
-| M8 – Standalone executables and release | open |
+| M8 – Standalone executables and release | done |
 | M9 – Extension skeleton and text editor support | open |
 | M10 – Visual editor | open |
 | M11 – Code preview | open |
@@ -50,6 +50,10 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   the g++ syntax check and `compare-header` works on a synthetic old header.
 - M7: `pinmapr report --format md|html|csv` (all package pins with status; `--assigned-only`,
   `--delimiter`).
+- M8: standalone executables (`pnpm compile`, Bun cross-compile for windows-x64, linux-x64,
+  linux-arm64), the CLI suite passes against `pinmapr-linux-x64` and `pinmapr.cjs` locally and runs
+  without Node on `PATH`; zipped data packs usable directly with `pack add --from`; release assets
+  with `SHA256SUMS` (`pnpm release:assets`), draft-release workflow; README quick start.
 
 ## Known gaps
 
@@ -60,3 +64,4 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - `pnpm crosscheck:zephyr` needs network access, so it is not part of `pnpm test`; its report is committed.
 - Only STM32H743 parts are imported (ADR 0005).
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
+- The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.

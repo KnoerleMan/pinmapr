@@ -14,13 +14,15 @@
     "@pinmapr/reports": "workspace:*",
     "@pinmapr/tabular": "workspace:*",
     "commander": "^15.1.0",
+    "fflate": "^0.8.4",
     "yaml": "^2.9.1"
   },
   "bin": {
     "pinmapr": "dist/pinmapr.cjs"
   },
   "scripts": {
-    "build": "tsx scripts/build.ts"
+    "build": "tsx scripts/build.ts",
+    "compile": "pnpm run build && tsx scripts/compile.ts"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

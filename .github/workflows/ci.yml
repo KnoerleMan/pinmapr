@@ -30,3 +30,60 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: Compile standalone executables (bun build --compile, cross-compiled)
+        run: pnpm compile
+      - name: CLI tests against the Linux x64 executable
+        run: pnpm test:exe
+        env:
+          PINMAPR_BIN: ${{ github.workspace }}/packages/cli/dist/bin/pinmapr-linux-x64
+      - name: CLI tests against pinmapr.cjs
+        run: pnpm test:exe
+        env:
+          PINMAPR_BIN: ${{ github.workspace }}/packages/cli/dist/pinmapr.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinmapr-executables
+          path: |
+            packages/cli/dist/bin/
+            packages/cli/dist/pinmapr.cjs
+          retention-days: 7
+
+  exe:
+    # Users run the compiled binary, not Node.js: run the CLI suite against it on each OS.
+    name: CLI executable (${{ matrix.os }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bin: pinmapr-windows-x64.exe
+          - os: ubuntu-24.04-arm
+            bin: pinmapr-linux-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: pinmapr-executables
+          path: packages/cli/dist
+      - name: Make executable
+        if: runner.os != 'Windows'
+        run: chmod +x packages/cli/dist/bin/*
+      - name: Smoke test without Node.js on PATH
+        shell: bash
+        working-directory: examples/sensorboard
+        run: |
+          BIN="$GITHUB_WORKSPACE/packages/cli/dist/bin/${{ matrix.bin }}"
+          env -i PATH=/usr/bin:/bin "$BIN" --version
+          env -i PATH=/usr/bin:/bin "$BIN" validate sensorboard.pinmap.yaml
+          env -i PATH=/usr/bin:/bin "$BIN" generate --check
+      - name: CLI tests against the executable
+        run: pnpm test:exe
+        env:
+          PINMAPR_BIN: ${{ github.workspace }}/packages/cli/dist/bin/${{ matrix.bin }}

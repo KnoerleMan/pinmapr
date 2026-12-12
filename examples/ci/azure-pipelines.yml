@@ -1,0 +1,35 @@
+# Example pipeline for a firmware repository (Azure Repos) that vendors the PinmapR executables
+# under tools/pinmapr/. No Node.js and no network access to data packs are needed.
+trigger: [main]
+pr: [main]
+
+jobs:
+  - job: pinmap_linux
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - checkout: self
+      - script: |
+          chmod +x tools/pinmapr/pinmapr-linux-x64
+          tools/pinmapr/pinmapr-linux-x64 validate --format junit > $(Build.ArtifactStagingDirectory)/pinmapr.xml
+        displayName: Validate board file
+      - script: tools/pinmapr/pinmapr-linux-x64 pack verify
+        displayName: Verify vendored device data
+      - script: tools/pinmapr/pinmapr-linux-x64 generate --check
+        displayName: Generated files are up to date
+      - task: PublishTestResults@2
+        condition: always()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: $(Build.ArtifactStagingDirectory)/pinmapr.xml
+          testRunTitle: PinmapR
+
+  - job: pinmap_windows
+    pool:
+      vmImage: windows-latest
+    steps:
+      - checkout: self
+      - script: tools\pinmapr\pinmapr-windows-x64.exe validate
+        displayName: Validate board file
+      - script: tools\pinmapr\pinmapr-windows-x64.exe generate --check
+        displayName: Generated files are up to date

@@ -19,16 +19,21 @@
     "contracts:check": "tsx scripts/generate-contracts.ts --check",
     "import:stm32": "tsx packages/vendors/scripts/import-stm32.ts",
     "import:check": "tsx packages/vendors/scripts/import-stm32.ts --check",
-    "crosscheck:zephyr": "tsx packages/vendors/scripts/crosscheck-zephyr.ts data/stm32h7"
+    "crosscheck:zephyr": "tsx packages/vendors/scripts/crosscheck-zephyr.ts data/stm32h7",
+    "compile": "pnpm --filter @pinmapr/cli run compile",
+    "test:exe": "vitest run packages/cli",
+    "release:assets": "tsx scripts/release-assets.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@pinmapr/model": "workspace:*",
     "@types/node": "^22.20.8",
     "ajv": "^8.20.0",
+    "bun": "1.4.5",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "fflate": "^0.8.4",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",

@@ -1,0 +1,32 @@
+# Example workflow for a firmware repository that vendors the PinmapR executables under tools/pinmapr/
+# (pinmapr-linux-x64 and pinmapr-windows-x64.exe from a release, committed with Git LFS or plainly).
+# No Node.js and no network access to data packs are needed: device files live in .pinmapr/devices/.
+name: pinmap
+
+on: [push, pull_request]
+
+jobs:
+  pinmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the board file and vendored device data
+        run: |
+          chmod +x tools/pinmapr/pinmapr-linux-x64
+          tools/pinmapr/pinmapr-linux-x64 validate --format junit > pinmapr-results.xml
+          tools/pinmapr/pinmapr-linux-x64 pack verify
+      - name: Generated files are up to date
+        run: tools/pinmapr/pinmapr-linux-x64 generate --check
+      - name: Annotations in the pull request
+        if: always()
+        run: tools/pinmapr/pinmapr-linux-x64 validate --format sarif > pinmapr.sarif || true
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: pinmapr.sarif
+
+  # Alternative without vendoring: download a pinned release asset and check its sha256.
+  # - run: |
+  #     curl -fsSLo pinmapr https://github.com/<owner>/pinmapr/releases/download/v0.1.0/pinmapr-linux-x64
+  #     echo "<sha256 from SHA256SUMS>  pinmapr" | sha256sum -c -
+  #     chmod +x pinmapr && ./pinmapr validate

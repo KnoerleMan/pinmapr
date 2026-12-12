@@ -78,6 +78,10 @@ describe('validateBoard', () => {
     expect(noIntegrity.diagnostics[0]).toMatchObject({ rule: 'pack-integrity', data: { integrity } });
   });
 
+  it('pack-integrity ignores CRLF line endings of the device file', () => {
+    expect(run(board(uart), { device: deviceText.replace(/\n/g, '\r\n') }).diagnostics).toEqual([]);
+  });
+
   it('pin-unknown', () => {
     const r = run(board(`  g:\n    signals:\n      s: { pin: PZ9, function: GPIO_Input }\n`));
     expect(r.diagnostics).toMatchObject([

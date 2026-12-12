@@ -1,0 +1,47 @@
+# Builds the release assets for a version tag (v*) and attaches them to a DRAFT GitHub release.
+# Publishing the draft is a manual decision of the owner (see CLAUDE.md).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm compile
+      - name: CLI tests against the Linux x64 executable
+        run: pnpm test:exe
+        env:
+          PINMAPR_BIN: ${{ github.workspace }}/packages/cli/dist/bin/pinmapr-linux-x64
+      - name: Build the VSIX (if the extension package provides it)
+        run: pnpm --filter @pinmapr/vscode --if-present run package
+      - run: pnpm release:assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: dist/release/
+      - name: Attach to a draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "Draft created by the release workflow. Review the assets and SHA256SUMS before publishing." \
+            dist/release/*

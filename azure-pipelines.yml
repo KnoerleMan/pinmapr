@@ -3,6 +3,8 @@
 trigger:
   branches:
     include: [main]
+  tags:
+    include: ['v*']
 pr:
   branches:
     include: [main]
@@ -39,3 +41,64 @@ stages:
             displayName: Test
           - script: pnpm build
             displayName: Build
+          - script: pnpm compile
+            displayName: Compile standalone executables
+          - script: pnpm test:exe
+            displayName: CLI tests against the Linux x64 executable
+            env:
+              PINMAPR_BIN: $(Build.SourcesDirectory)/packages/cli/dist/bin/pinmapr-linux-x64
+          - script: pnpm test:exe
+            displayName: CLI tests against pinmapr.cjs
+            env:
+              PINMAPR_BIN: $(Build.SourcesDirectory)/packages/cli/dist/pinmapr.cjs
+          - publish: packages/cli/dist
+            artifact: pinmapr-executables
+
+      - job: windows
+        displayName: CLI executable (windows)
+        dependsOn: linux
+        pool:
+          vmImage: windows-latest
+        steps:
+          - checkout: self
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+          - script: corepack enable
+            displayName: Enable Corepack
+          - script: pnpm install --frozen-lockfile
+            displayName: Install
+          - download: current
+            artifact: pinmapr-executables
+          - pwsh: |
+              New-Item -ItemType Directory -Force packages/cli/dist | Out-Null
+              Copy-Item -Recurse -Force "$(Pipeline.Workspace)/pinmapr-executables/*" packages/cli/dist/
+            displayName: Place executables
+          - script: pnpm test:exe
+            displayName: CLI tests against the Windows executable
+            env:
+              PINMAPR_BIN: $(Build.SourcesDirectory)/packages/cli/dist/bin/pinmapr-windows-x64.exe
+
+  - stage: release
+    displayName: release assets
+    dependsOn: build
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+    jobs:
+      - job: assets
+        displayName: collect release assets (not published)
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+            submodules: recursive
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+          - script: corepack enable
+          - script: pnpm install --frozen-lockfile
+          - script: pnpm build && pnpm compile
+          - script: pnpm --filter @pinmapr/vscode --if-present run package
+          - script: pnpm release:assets
+          # Assets are kept as a pipeline artifact; publishing them is a manual decision of the owner.
+          - publish: dist/release
+            artifact: release-assets
