@@ -45,8 +45,8 @@ stages:
             displayName: Test
           - script: sudo apt-get install -y xvfb
             displayName: Install xvfb
-          - script: pnpm test:integration
-            displayName: VS Code extension integration tests (xvfb)
+          - script: pnpm test:vsix
+            displayName: Package the VSIX and run the VS Code integration tests against it (xvfb)
           - script: pnpm compile
             displayName: Compile standalone executables
           - script: pnpm test:exe
@@ -59,6 +59,10 @@ stages:
               PINMAPR_BIN: $(Build.SourcesDirectory)/packages/cli/dist/pinmapr.cjs
           - publish: packages/cli/dist
             artifact: pinmapr-executables
+          - script: mkdir -p $(Build.ArtifactStagingDirectory)/vsix && cp packages/vscode/dist/*.vsix $(Build.ArtifactStagingDirectory)/vsix/
+            displayName: Stage the VSIX
+          - publish: $(Build.ArtifactStagingDirectory)/vsix
+            artifact: pinmapr-vscode
 
       - job: windows
         displayName: CLI executable (windows)
@@ -103,7 +107,7 @@ stages:
           - script: corepack enable
           - script: pnpm install --frozen-lockfile
           - script: pnpm build && pnpm compile
-          - script: pnpm --filter pinmapr-vscode --if-present run package
+          - script: pnpm --filter pinmapr-vscode run package
           - script: pnpm release:assets
           # Assets are kept as a pipeline artifact; publishing them is a manual decision of the owner.
           - publish: dist/release

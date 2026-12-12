@@ -1,10 +1,14 @@
 // Runs the integration tests in a real VS Code (@vscode/test-electron), under xvfb on headless Linux.
 // The workspace is a temporary copy of examples/sensorboard; pinmapr.dataPath points at data/.
+// `--vsix [file]` (default: the one `pnpm package` writes) runs the same tests against the packaged extension (unpacked from the VSIX) instead of
+// the development build. The VSIX is unpacked rather than installed with `code --install-extension`:
+// inside the dev container that command is forwarded to the developer's own VS Code.
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { build } from 'esbuild';
+import { unzipSync } from 'fflate';
 import { runTests } from '@vscode/test-electron';
 
 export const VSCODE_VERSION = '1.100.0';
@@ -43,12 +47,31 @@ writeFileSync(
   JSON.stringify({ 'pinmapr.dataPath': join(repoRoot, 'data') }, null, 2),
 );
 
+let extensionPath = pkgDir;
+const vsixArg = process.argv.indexOf('--vsix');
+if (vsixArg >= 0) {
+  const manifest = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8')) as {
+    name: string;
+    version: string;
+  };
+  const given = process.argv[vsixArg + 1];
+  const vsix = given ? resolve(given) : join(pkgDir, 'dist', `${manifest.name}-${manifest.version}.vsix`);
+  for (const [name, data] of Object.entries(unzipSync(readFileSync(vsix)))) {
+    if (name.endsWith('/')) continue;
+    const target = join(tmp, 'vsix', name);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, data);
+  }
+  extensionPath = join(tmp, 'vsix', 'extension');
+  console.log(`testing the packaged extension from ${vsix}`);
+}
+
 let code = 0;
 try {
   await runTests({
     version: process.env['PINMAPR_VSCODE_VERSION'] ?? VSCODE_VERSION,
     cachePath: join(repoRoot, '.vscode-test'),
-    extensionDevelopmentPath: pkgDir,
+    extensionDevelopmentPath: extensionPath,
     extensionTestsPath: join(pkgDir, 'dist-test', 'suite.cjs'),
     launchArgs: [
       workspace,

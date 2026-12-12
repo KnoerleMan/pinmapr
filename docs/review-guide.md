@@ -1,0 +1,103 @@
+# Review guide
+
+A walk through everything phases 1 and 2 built, in about 15 minutes. Status, known gaps and the
+decision log: [progress.md](progress.md), [decisions/](decisions/).
+
+## 1. Open the dev container (3 min, mostly waiting)
+
+1. Clone the repository, open it in VS Code and run **Dev Containers: Reopen in Container**. The first
+   build installs Node.js, pnpm, Python, g++, xvfb and the headless browser for the webview tests, and
+   runs `pnpm install`.
+2. In the container terminal, build everything once and run the checks every milestone ends with:
+
+   ```sh
+   pnpm build && pnpm lint && pnpm test
+   ```
+
+   Optional (slower): `pnpm test:vsix` packages the extension and runs the VS Code integration tests
+   against the VSIX in a headless VS Code; `pnpm compile && pnpm test:exe` builds the standalone CLI
+   executables and runs the CLI suite against the Linux one.
+
+## 2. Board file and editor support (4 min)
+
+Press **F5** (*Run PinmapR extension*). A second VS Code window (Extension Development Host) opens the
+`examples/` folder. Open `sensorboard/sensorboard.pinmap.yaml`.
+
+- **Hover** over `PA9`: pin position, status (used by `debug_uart.tx`), the functions it offers.
+- **Completion**: in `rx: { pin: PA10, … }` replace `PA10` and press Ctrl+Space: pins come with their
+  status (free, used by …, reserved). Do the same on `function:` to see the functions of the pin with
+  their AF number.
+- **Problems**: change `rx` to `pin: PA9`. Both signals get a pin-conflict error, in the editor and in
+  the Problems view, while you type.
+- **Quick fixes**: on the error, press Ctrl+. → *Move debug_uart.rx to PB7 (free)* (or another free pin
+  with `USART1_RX`). Only that value changes; comments and layout stay as they were.
+- Delete `init: low` from `led_status`: *missing init* error, quick fix *Add init: low/high*. Other
+  rules offer *Ignore … (with reason)*, which writes an `ignore:` entry with a `TODO` reason.
+
+## 3. Visual editor (4 min)
+
+With the board file open, click the **PinmapR: Open Visual Editor** button in the editor title (or
+*Open With… → PinmapR Board Editor*). The text editor stays the default; both views edit the same
+document, so try split view: changes appear in the YAML immediately, and Ctrl+Z works in either.
+
+![Signal table](images/editor-table.png)
+
+- **Signal table**: signals grouped by peripheral group. Filter at the top, click a column header to
+  sort (sorting removes the grouping). Click a cell to edit: pin, function, pull, speed, output, init,
+  note; the peripheral dropdown on the group row changes the instance (`SPI1` → `SPI2`) and moves the
+  signals to valid pins. The icons on the right jump to the YAML or remove the signal.
+- **Signal search** (right): type `usart2 tx` → candidate pins with status and AF. *Assign* proposes
+  a group and name (`usart2.tx`) and writes the signal. Select a row in the table first and the search
+  shows where that signal can move instead (*Move here*).
+
+![Signal search with a selected signal](images/editor-search.png)
+
+- **Package view** (*Package* tab): the LQFP144 with each pin coloured (assigned, conflict, reserved,
+  free, power). Click a pin to select its signal; drag an assigned pin: valid targets light up (green
+  free, yellow used), dropping moves the signal. A BGA device is drawn as a ball grid.
+
+![Package view](images/editor-package.png)
+
+## 4. Code preview and generation (2 min)
+
+- In the Explorer, the **PinmapR Generated Files** view lists the outputs of
+  `sensorboard/pinmapr.codegen.yaml` (`pins.hpp`, `pins.h`, `pinout.md`), each marked *up to date* or
+  *out of date*. They are rendered live from the open, unsaved board file.
+- Change a pin in the board file: the entries turn *out of date*. Click one for the preview,
+  *Compare with Committed File* for the diff.
+- **PinmapR: Generate** writes the files. External generators (`pinmapr.codegen.external.yaml`, Python
+  and CMake in `examples/generators/`) only run in a trusted workspace.
+- **PinmapR: New Board** (family → device → name) and **PinmapR: Upgrade Pack** work against the local
+  data in `data/` here (`examples/.vscode/settings.json`); `pinmapr.dataRepo` points them at the
+  release assets or tags of a repository instead.
+
+## 5. CLI basics (2 min)
+
+In the container terminal (`pnpm build` writes `packages/cli/dist/pinmapr.cjs`; the standalone
+executables behave the same):
+
+```sh
+alias pinmapr="node $PWD/packages/cli/dist/pinmapr.cjs"
+cd examples/sensorboard
+pinmapr validate                       # every *.pinmap.yaml below here; also --format json|junit|sarif
+pinmapr pack verify                    # vendored device file matches its sha256
+pinmapr generate --check               # generated files are up to date (what CI runs)
+pinmapr report sensorboard.pinmap.yaml --format md
+pinmapr compare-header ../../test/fixtures/compare/old-pins.hpp generated/pins.hpp
+pinmapr --help
+```
+
+Migrating from the Excel pin list (CSV import with a mapping profile): [examples/migration](../examples/migration).
+Using PinmapR in a firmware repository's CI: [examples/ci](../examples/ci).
+
+## 6. Decisions for the owner
+
+These were left open on purpose (see CLAUDE.md):
+
+- **Publishing a release.** The release workflow only creates a *draft* GitHub release for a `v*` tag
+  (CLI executables, `pinmapr.cjs`, data pack zips, the VSIX, `SHA256SUMS`). Nothing has been pushed.
+- **Making the repository public** and the employment-contract check before it.
+- **MCAL template signature.** The C++ header uses the assumed signature from CLAUDE.md (built-in
+  template and stub header only); confirm or correct it.
+- **Phase 1 gate with the real old header.** `compare-header` is verified against a synthetic old
+  header; run it against the real one once available.

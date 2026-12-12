@@ -18,7 +18,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M11 – Code preview | done |
 | M12 – Data packs from the extension | done |
 | M13 – Package view | done |
-| M14 – Packaging and review | open |
+| M14 – Packaging and review | done |
 
 ## What works
 
@@ -75,12 +75,22 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   device data, pins coloured by state, click selects, drag moves a signal (valid targets highlighted).
   The webview is tested in headless Chromium (Playwright): rendering, filter/sort, remove, assign and
   move via search, drag in the package view. Screenshots in `docs/images/` (`pnpm screenshots`).
+- M14: reproducible VSIX (own packager, ADR 0017), integration tests run against the packaged VSIX in
+  CI and the release workflow, VSIX attached to the draft release. `docs/review-guide.md` walks through
+  the dev container, F5, editor support, visual editor, code preview and CLI in ~15 minutes;
+  screenshots in the README. `pinmapr validate` without arguments validates every board below the
+  current directory (as the README promised).
+
+**Phase 2 complete: ready for the owner review** ([review guide](review-guide.md)).
 
 ## Known gaps
 
 - The dev container was not rebuilt from scratch in this session (the work ran inside an already
   running container); all required tools (`node`, `pnpm`, `python3`, `g++`, `xvfb-run`, `gh`,
   `claude`) were verified to be present.
+- This container has a display (`DISPLAY=:0`), so `xvfb-run` was not exercised locally; `xauth`, which
+  it needs, was missing and is now in the Dockerfile. The Playwright headless Chromium is installed by
+  `postCreateCommand` (without `--with-deps`; the Dockerfile's GUI libraries cover it here).
 - CI definitions have not run on GitHub or Azure yet (no push from the development session).
 - `pnpm crosscheck:zephyr` needs network access, so it is not part of `pnpm test`; its report is committed.
 - Only STM32H743 parts are imported (ADR 0005).

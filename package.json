@@ -24,7 +24,9 @@
     "test:exe": "vitest run packages/cli",
     "release:assets": "tsx scripts/release-assets.ts",
     "test:integration": "pnpm --filter pinmapr-vscode run test:integration",
-    "screenshots": "pnpm --filter @pinmapr/webview run screenshots"
+    "screenshots": "pnpm --filter @pinmapr/webview run screenshots",
+    "test:vsix": "pnpm --filter pinmapr-vscode run test:vsix",
+    "package:vsix": "pnpm --filter pinmapr-vscode run package"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -57,6 +57,23 @@ check failed, 2 usage error, 3 internal error.
 `pinmapr.cjs` in the release is the same CLI as one JavaScript file for machines that have Node.js 22:
 `node pinmapr.cjs validate`.
 
+## VS Code extension
+
+`pinmapr-vscode-<version>.vsix` from the release: in VS Code run **Extensions: Install from VSIX…**.
+It brings its own copy of PinmapR; no CLI or Node.js is needed.
+
+- Problems, completion, hover and quick fixes in `*.pinmap.yaml` while you type.
+- A visual editor (*Open With… → PinmapR Board Editor*): signal table, signal search ("where can
+  USART2_TX go?") and a package view with drag and drop. Every change is a minimal edit of the YAML
+  text, so comments, undo and git diffs stay clean. The text editor stays the default.
+- Live preview of the generated files with a diff against the committed ones; **PinmapR: Generate**.
+- **PinmapR: New Board** and **PinmapR: Upgrade Pack** from local data packs or the release assets of a
+  repository (`pinmapr.dataPath`, `pinmapr.dataRepo`).
+
+![Signal table and search](docs/images/editor-search.png)
+
+![Package view](docs/images/editor-package.png)
+
 ## Ownership of your files
 
 PinmapR is MIT licensed (see [LICENSE](LICENSE)). Board files you write and code PinmapR generates
@@ -64,4 +81,5 @@ for you belong to you; PinmapR places no license terms on them.
 
 ## Development
 
-All development happens in the dev container. See [CONTRIBUTING.md](CONTRIBUTING.md).
+All development happens in the dev container. See [CONTRIBUTING.md](CONTRIBUTING.md); a guided tour
+of the features is in [docs/review-guide.md](docs/review-guide.md).

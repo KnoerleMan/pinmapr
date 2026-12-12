@@ -237,7 +237,9 @@
   },
   "scripts": {
     "build": "tsx scripts/build.ts",
-    "test:integration": "tsx scripts/build.ts && tsx scripts/test-integration.ts"
+    "test:integration": "tsx scripts/build.ts && tsx scripts/test-integration.ts",
+    "package": "tsx scripts/package.ts",
+    "test:vsix": "tsx scripts/package.ts && tsx scripts/test-integration.ts --vsix"
   },
   "dependencies": {
     "@pinmapr/codegen": "workspace:*",

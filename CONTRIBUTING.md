@@ -23,6 +23,19 @@ a dev container feature or `devDependencies`.
 | `pnpm test` | Unit and golden tests (Vitest) |
 | `pnpm build` | Type-check, bundle all deliverables, verify `contracts/` is up to date |
 | `pnpm contracts:generate` | Regenerate the JSON Schemas in `contracts/` from `packages/model` |
+| `pnpm test:integration` | VS Code extension integration tests in a headless VS Code (xvfb) |
+| `pnpm test:vsix` | Package the VSIX and run the integration tests against it |
+| `pnpm package:vsix` | Only package `packages/vscode/dist/pinmapr-vscode-<version>.vsix` |
+| `pnpm compile` | Standalone CLI executables (`bun build --compile`) |
+| `pnpm test:exe` | CLI suite against an executable (`PINMAPR_BIN`) |
+| `pnpm screenshots` | Re-take the editor screenshots in `docs/images/` |
+| `pnpm release:assets` | Collect release assets and `SHA256SUMS` in `dist/release/` |
+
+The webview browser tests (part of `pnpm test`) run against the built webview, so run `pnpm build`
+first. F5 starts the extension in an Extension Development Host on `examples/`.
+
+Inside the dev container, the `code` command (including the one in `.vscode-test/`) talks to your own
+VS Code window: `code --install-extension` installs into your session, not into a test instance.
 
 Every change must keep `pnpm lint`, `pnpm test` and `pnpm build` green.
 

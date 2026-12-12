@@ -52,6 +52,24 @@ describe('pinmapr validate', () => {
     expect(report.errors).toBe(7);
   });
 
+  it('without arguments validates every board below the current directory', async () => {
+    mkdirSync(join(project.dir, 'sub'), { recursive: true });
+    project.write('sub/second.pinmap.yaml', project.read('sensorboard.pinmap.yaml'));
+    mkdirSync(join(project.dir, 'node_modules', 'x'), { recursive: true });
+    project.write('node_modules/x/skip.pinmap.yaml', 'not: a board');
+    const r = await cli(['validate', '-f', 'json'], project.dir);
+    const report = JSON.parse(r.stdout) as { files: { file: string }[] };
+    expect(report.files.map((f) => f.file)).toEqual([
+      'broken.pinmap.yaml',
+      'sensorboard.pinmap.yaml',
+      'sub/second.pinmap.yaml',
+    ]);
+    mkdirSync(join(project.dir, 'empty'));
+    const empty = await cli(['validate'], join(project.dir, 'empty'));
+    expect(empty.code).toBe(2);
+    expect(empty.stderr).toContain('No *.pinmap.yaml');
+  });
+
   it('--strict fails on warnings', async () => {
     project.write(
       'warn.pinmap.yaml',
