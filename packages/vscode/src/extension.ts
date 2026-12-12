@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import { Analyzer, BOARD_SELECTOR, isBoard } from './analysis';
-import { activeBoard, newBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
+import { activeBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
+import { newBoard, upgradePackCommand } from './pack-commands';
+import { PackSources } from './remote';
 import { generate } from './generation';
 import { Preview } from './preview';
 import { BoardEditorProvider } from './editor/provider';
@@ -19,6 +21,7 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
   subs.push(analyzer);
   const boardEditor = BoardEditorProvider.register(context, analyzer);
   void vscode.commands.executeCommand('setContext', 'pinmapr.active', true);
+  const sources = new PackSources(context.globalStorageUri);
   const preview = new Preview(analyzer);
   preview.register(context);
 
@@ -108,7 +111,7 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
       'pinmapr.newBoard',
       async (input?: { folder?: vscode.Uri; part?: string; name?: string }) => {
         try {
-          const uri = await newBoard(input);
+          const uri = await newBoard(sources, input);
           if (uri) await vscode.window.showTextDocument(uri);
           return uri;
         } catch (e) {
@@ -117,6 +120,16 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
         }
       },
     ),
+  );
+  subs.push(
+    vscode.commands.registerCommand('pinmapr.upgradePack', async (options?: { apply?: boolean }) => {
+      try {
+        return await upgradePackCommand(sources, options);
+      } catch (e) {
+        report(e);
+        return undefined;
+      }
+    }),
   );
   return { analyzer, boardEditor, preview };
 }

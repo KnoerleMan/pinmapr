@@ -208,6 +208,9 @@ importers:
       '@vscode/test-electron':
         specifier: 3.1.0
         version: 3.1.0
+      fflate:
+        specifier: ^0.8.4
+        version: 0.8.4
       mocha:
         specifier: 11.8.0
         version: 11.8.0

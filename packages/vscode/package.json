@@ -67,6 +67,11 @@
         "category": "PinmapR"
       },
       {
+        "command": "pinmapr.upgradePack",
+        "title": "Upgrade Pack",
+        "category": "PinmapR"
+      },
+      {
         "command": "pinmapr.showCodePreview",
         "title": "Show Code Preview",
         "category": "PinmapR",
@@ -208,13 +213,18 @@
         "pinmapr.dataRepo": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Repository with the data packs as release assets, e.g. `owner/pinmapr` (GitHub) or a git URL (Azure Repos). Used when a device is not in `#pinmapr.dataPath#`."
+          "markdownDescription": "Repository with the data packs, used when a device is not in `#pinmapr.dataPath#` and by **PinmapR: Upgrade Pack**: `owner/repo` or a GitHub URL (release assets of the newest release; private repositories use your VS Code GitHub sign-in), or any git URL such as Azure Repos (sparse checkout of `data/` at the newest version tag, with your git credentials)."
         },
         "pinmapr.codegenConfig": {
           "type": "string",
           "default": "pinmapr.codegen.yaml",
           "scope": "resource",
           "markdownDescription": "Code generation configuration, relative to the project root (the folder with `.pinmapr/`)."
+        },
+        "pinmapr.githubApiUrl": {
+          "type": "string",
+          "default": "https://api.github.com",
+          "markdownDescription": "GitHub API base URL (change it for GitHub Enterprise Server)."
         }
       }
     },
@@ -237,10 +247,11 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@pinmapr/webview": "workspace:*",
     "@types/mocha": "10.0.10",
     "@types/vscode": "1.100.0",
     "@vscode/test-electron": "3.1.0",
-    "mocha": "11.8.0",
-    "@pinmapr/webview": "workspace:*"
+    "fflate": "^0.8.4",
+    "mocha": "11.8.0"
   }
 }

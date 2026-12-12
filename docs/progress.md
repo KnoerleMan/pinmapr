@@ -16,7 +16,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M9 – Extension skeleton and text editor support | done |
 | M10 – Visual editor | done |
 | M11 – Code preview | done |
-| M12 – Data packs from the extension | open |
+| M12 – Data packs from the extension | done |
 | M13 – Package view | open |
 | M14 – Packaging and review | open |
 
@@ -68,6 +68,9 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - M11: live code preview: "PinmapR Generated Files" view with per-generator status, read-only preview
   documents updated from unsaved edits, diff against the committed files, external generators on
   demand (trusted workspaces). **PinmapR: Show Code Preview**. 16 integration tests in total.
+- M12: data packs in the extension: New Board wizard (family → device/package → name) over local packs,
+  GitHub release assets (VS Code GitHub sign-in for private repositories) and a git sparse checkout of the
+  newest tag (Azure Repos); **PinmapR: Upgrade Pack** with a per-board impact report before writing.
 
 ## Known gaps
 
@@ -80,3 +83,4 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
 - Interactions inside the webview (clicks, dropdowns) are not automated; the integration tests use the webview's message handler.
+- The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real (private) GitHub repository or Azure Repos.

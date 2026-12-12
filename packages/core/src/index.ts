@@ -9,3 +9,4 @@ export * from './validate';
 export * from './edit';
 export * from './schema';
 export * from './pack';
+export * from './upgrade';
