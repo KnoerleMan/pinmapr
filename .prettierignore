@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+sources/
+data/
+contracts/
+test/fixtures/
+**/test/fixtures/
+**/golden/
+examples/**/generated/
+examples/**/*.pinmap.yaml
+dist/
+.pnpm-store/
+*.md
+.devcontainer/devcontainer-lock.json

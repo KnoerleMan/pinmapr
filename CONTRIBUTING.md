@@ -1,0 +1,36 @@
+# Contributing
+
+## Development environment
+
+All development happens in the dev container (`.devcontainer/`). The host only needs Docker and
+VS Code with the Dev Containers extension.
+
+1. Clone the repository and open it in VS Code.
+2. Run **Dev Containers: Reopen in Container**. The container installs Node.js 22, pnpm (pinned via
+   Corepack in `package.json` → `packageManager`), Python 3.12, g++, xvfb, GitHub CLI and Claude Code,
+   initializes the git submodules and runs `pnpm install`.
+3. Everything else runs inside the container.
+
+Do not install tools on the host or into the global npm prefix. New tools go into the Dockerfile,
+a dev container feature or `devDependencies`.
+
+## Everyday commands
+
+| Command | What it does |
+| --- | --- |
+| `pnpm lint` | ESLint and Prettier check |
+| `pnpm format` | Format with Prettier |
+| `pnpm test` | Unit and golden tests (Vitest) |
+| `pnpm build` | Type-check, bundle all deliverables, verify `contracts/` is up to date |
+| `pnpm contracts:generate` | Regenerate the JSON Schemas in `contracts/` from `packages/model` |
+
+Every change must keep `pnpm lint`, `pnpm test` and `pnpm build` green.
+
+## Conventions
+
+- Everything is English: code, comments, docs, commit messages.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+- `packages/core` is pure: no Node.js built-ins, no `vscode`, no network. I/O is injected.
+- No native modules. Check new dependencies for install scripts and `.node` binaries.
+- Output is deterministic: stable ordering, LF line endings, no timestamps.
+- Decisions are recorded as short ADRs in `docs/decisions/`.

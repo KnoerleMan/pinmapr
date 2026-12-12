@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.zip binary
+*.exe binary
+# Test fixtures that deliberately use other encodings or line endings
+test/fixtures/**/*.cp1252.csv -text
+test/fixtures/**/*.crlf.* -text

@@ -1,0 +1,36 @@
+# Azure Pipelines definition. Mirrors .github/workflows/ci.yml: same Node (.nvmrc), same pnpm
+# (package.json -> packageManager via Corepack), same npm scripts.
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+
+variables:
+  NODE_VERSION: '22.x'
+
+stages:
+  - stage: build
+    displayName: lint, test, build
+    jobs:
+      - job: linux
+        displayName: lint, test, build (linux)
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+            submodules: recursive
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+          - script: corepack enable
+            displayName: Enable Corepack
+          - script: pnpm install --frozen-lockfile
+            displayName: Install
+          - script: pnpm lint
+            displayName: Lint
+          - script: pnpm test
+            displayName: Test
+          - script: pnpm build
+            displayName: Build

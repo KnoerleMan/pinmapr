@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "packages/*/scripts",
+    "packages/*/*.d.ts",
+    "scripts",
+    "test",
+    "*.config.ts"
+  ],
+  "exclude": ["packages/webview", "packages/vscode/test/integration"]
+}

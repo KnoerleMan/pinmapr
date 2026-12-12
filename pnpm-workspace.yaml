@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+
+# Only these dependencies may run install scripts (both only link a prebuilt platform binary).
+onlyBuiltDependencies:
+  - esbuild
+  - bun
