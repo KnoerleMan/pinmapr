@@ -8,6 +8,7 @@
     ".": "./src/logic.ts"
   },
   "devDependencies": {
+    "@pinmapr/core": "workspace:*",
     "@pinmapr/model": "workspace:*",
     "@vscode-elements/elements": "2.5.1",
     "@vscode/codicons": "0.0.46-24",
@@ -16,6 +17,7 @@
     "svelte-check": "4.8.0"
   },
   "scripts": {
+    "build": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsx scripts/build.ts",
     "check": "svelte-check --tsconfig ./tsconfig.json"
   }
 }

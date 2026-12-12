@@ -1,0 +1,149 @@
+<script lang="ts">
+  import type { BoardState, DeviceView, EditOperation, HostMessage } from '@pinmapr/model';
+  import { PROTOCOL_VERSION } from '@pinmapr/model/values';
+  import { onHostMessage, post } from './host';
+  import { boardDiagnostics } from './logic';
+  import SignalTable from './SignalTable.svelte';
+  import SignalSearch from './SignalSearch.svelte';
+
+  let board = $state<BoardState | null>(null);
+  let device = $state<DeviceView | null>(null);
+  let failure = $state<string | null>(null);
+  let filter = $state('');
+  let selected = $state<string | null>(null);
+
+  onHostMessage((m: HostMessage) => {
+    if (m.type === 'state') {
+      board = m.state;
+      failure = null;
+      if (selected && !m.state.groups.some((g) => g.signals.some((s) => s.id === selected))) selected = null;
+    } else if (m.type === 'device') device = m.device;
+    else if (m.type === 'editFailed') failure = m.message;
+    else if (m.type === 'focus' && m.signal) selected = m.signal;
+  });
+  post({ type: 'ready', protocol: PROTOCOL_VERSION });
+
+  function edit(operations: EditOperation[]) {
+    if (operations.length === 1) post({ type: 'edit', operation: operations[0]! });
+    else if (operations.length > 1) post({ type: 'edits', operations });
+  }
+
+  const counts = $derived({
+    signals: board?.groups.reduce((n, g) => n + g.signals.length, 0) ?? 0,
+    errors: board?.diagnostics.filter((d) => d.severity === 'error').length ?? 0,
+    warnings: board?.diagnostics.filter((d) => d.severity === 'warning').length ?? 0,
+  });
+</script>
+
+<header>
+  <h1>{board?.name ?? 'Board'}</h1>
+  {#if board?.part}<span class="muted">{board.part}{device ? ` · ${device.package}` : ''}</span>{/if}
+  <span class="spacer"></span>
+  <span class="muted">{counts.signals} signals</span>
+  <vscode-badge variant="counter" title="errors">{counts.errors} errors</vscode-badge>
+  <vscode-badge variant="counter" title="warnings">{counts.warnings} warnings</vscode-badge>
+</header>
+
+{#if failure}
+  <p class="failure"><span class="codicon codicon-error"></span> {failure}</p>
+{/if}
+
+{#if !board}
+  <p class="muted">Loading…</p>
+{:else if board.problem}
+  <p class="failure">{board.problem}</p>
+{:else}
+  {#if !device}
+    <p class="failure">
+      The vendored device file for {board.part ?? 'this board'} is missing. Run <code>pinmapr pack add</code>
+      or
+      <em>PinmapR: New Board</em>; until then values cannot be checked.
+    </p>
+  {/if}
+  {#if boardDiagnostics(board).length}
+    <ul class="board-diagnostics">
+      {#each boardDiagnostics(board) as d (d.rule + d.line + d.message)}
+        <li class={d.severity}>
+          <span class="codicon codicon-{d.severity === 'info' ? 'info' : d.severity}"></span>
+          {d.message} <span class="muted">({d.rule}, line {d.line})</span>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+  <div class="layout">
+    <section class="table">
+      <vscode-textfield
+        placeholder="Filter signals (group, name, pin, function, …)"
+        value={filter}
+        oninput={(e: Event) => (filter = (e.target as HTMLInputElement).value)}
+      >
+        <span slot="content-before" class="codicon codicon-filter"></span>
+      </vscode-textfield>
+      <SignalTable
+        {board}
+        {device}
+        {filter}
+        {selected}
+        onselect={(id: string | null) => (selected = id)}
+        onedit={edit}
+        onshowtext={(offset: number) => post({ type: 'showText', offset })}
+      />
+    </section>
+    {#if device}
+      <aside>
+        <SignalSearch {board} {device} {selected} onedit={edit} />
+      </aside>
+    {/if}
+  </div>
+{/if}
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    background: var(--vscode-editor-background);
+    padding: 8px 0;
+    z-index: 2;
+  }
+  h1 {
+    font-size: 1.3em;
+    margin: 0;
+  }
+  .spacer {
+    flex: 1;
+  }
+  .muted {
+    color: var(--vscode-descriptionForeground);
+  }
+  .failure {
+    color: var(--vscode-errorForeground);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .board-diagnostics {
+    list-style: none;
+    padding: 0;
+  }
+  .board-diagnostics .error .codicon {
+    color: var(--vscode-errorForeground);
+  }
+  .board-diagnostics .warning .codicon {
+    color: var(--vscode-editorWarning-foreground);
+  }
+  vscode-textfield {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+</style>

@@ -13,5 +13,5 @@
     "test",
     "*.config.ts"
   ],
-  "exclude": ["packages/webview", "packages/vscode/test/integration"]
+  "exclude": ["packages/webview/src/main.ts", "packages/webview/scripts", "packages/vscode/test/integration"]
 }

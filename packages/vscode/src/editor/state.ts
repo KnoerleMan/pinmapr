@@ -31,8 +31,11 @@ export function boardState(result: ValidationResult, file: string, version: numb
   const groupRanges: { name: string; start: number; end: number }[] = [];
   const groups: GroupView[] = [];
   for (const [name, group] of Object.entries(board?.groups ?? {})) {
-    const range = source.node(['groups', name])?.range;
-    if (range) groupRanges.push({ name, start: range[0], end: range[1] });
+    // From the group's key to the end of its value: group diagnostics point at the key.
+    const pair = source.pair(['groups', name]);
+    const start = (pair?.key as { range?: number[] } | undefined)?.range?.[0];
+    const end = (pair?.value as { range?: number[] } | null | undefined)?.range?.[1];
+    if (start !== undefined && end !== undefined) groupRanges.push({ name, start, end });
     const signals: SignalView[] = [];
     for (const [signalName, raw] of Object.entries(group.signals ?? {})) {
       const resolved = result.signals.find((s) => s.group === name && s.name === signalName);

@@ -5,8 +5,6 @@
  */
 import { Type, type Static } from '@sinclair/typebox';
 
-export const PROTOCOL_VERSION = 1;
-
 export const SIGNAL_PROPERTIES = [
   'pin',
   'function',

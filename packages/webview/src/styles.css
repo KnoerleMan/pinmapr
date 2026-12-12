@@ -1,0 +1,6 @@
+body {
+  padding: 0 12px 24px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}

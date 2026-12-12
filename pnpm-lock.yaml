@@ -214,6 +214,9 @@ importers:
 
   packages/webview:
     devDependencies:
+      '@pinmapr/core':
+        specifier: workspace:*
+        version: link:../core
       '@pinmapr/model':
         specifier: workspace:*
         version: link:../model

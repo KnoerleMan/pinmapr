@@ -38,8 +38,12 @@ export async function openBoard(text?: string): Promise<vscode.TextEditor> {
   return editor;
 }
 
+/** Revert every unsaved document (in a text editor, so no save prompt can block) and close all editors. */
 export async function revertAll(): Promise<void> {
-  await vscode.commands.executeCommand('workbench.action.files.revert');
+  for (const document of vscode.workspace.textDocuments.filter((d) => d.isDirty)) {
+    await vscode.window.showTextDocument(document);
+    await vscode.commands.executeCommand('workbench.action.files.revert');
+  }
   await vscode.commands.executeCommand('workbench.action.closeAllEditors');
 }
 

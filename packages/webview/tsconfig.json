@@ -6,5 +6,5 @@
     "types": [],
     "verbatimModuleSyntax": true
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte", "test/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.svelte"]
 }

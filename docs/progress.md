@@ -14,7 +14,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M7 – Reports | done |
 | M8 – Standalone executables and release | done |
 | M9 – Extension skeleton and text editor support | done |
-| M10 – Visual editor | in progress |
+| M10 – Visual editor | done |
 | M11 – Code preview | open |
 | M12 – Data packs from the extension | open |
 | M13 – Package view | open |
@@ -60,6 +60,11 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   `pinmapr.dataPath`, `pinmapr.dataRepo`, `pinmapr.codegenConfig`. 9 integration tests in VS Code 1.100
   under xvfb (`pnpm test:integration`), unit tests for the language logic. F5 debugging via
   `.vscode/launch.json`.
+- M10: visual board editor (custom text editor, `priority: option`): signal table with sorting,
+  filter and inline editing limited to valid values, signal search with one-click assign/move, inline
+  diagnostics; all edits are minimal `WorkspaceEdit`s on the TextDocument (undo, save, split view and git
+  work natively). Integration tests edit the example board through webview messages (only the expected
+  lines change, comments stay) and rebuild the example board from an empty one.
 
 ## Known gaps
 
@@ -71,4 +76,4 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - Only STM32H743 parts are imported (ADR 0005).
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
-- M10 in progress: protocol (`model/protocol.ts`), host-side custom editor provider and state builder, pure webview logic (`webview/src/logic.ts`) are done; Svelte components, webview build, copying the bundle into `vscode/dist/webview`, unit tests for state/logic and the message-driven integration test are still open.
+- Interactions inside the webview (clicks, dropdowns) are not automated; the integration tests use the webview's message handler.
