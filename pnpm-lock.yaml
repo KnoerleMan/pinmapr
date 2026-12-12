@@ -64,6 +64,9 @@ importers:
       '@pinmapr/model':
         specifier: workspace:*
         version: link:../model
+      '@pinmapr/reports':
+        specifier: workspace:*
+        version: link:../reports
       '@pinmapr/tabular':
         specifier: workspace:*
         version: link:../tabular
@@ -120,7 +123,11 @@ importers:
         specifier: ^0.34.52
         version: 0.34.52
 
-  packages/reports: {}
+  packages/reports:
+    dependencies:
+      '@pinmapr/model':
+        specifier: workspace:*
+        version: link:../model
 
   packages/tabular:
     dependencies:

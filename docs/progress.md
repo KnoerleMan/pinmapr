@@ -11,7 +11,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M4 – CLI basics | done |
 | M5 – Code generation | done |
 | M6 – Migration | done |
-| M7 – Reports | open |
+| M7 – Reports | done |
 | M8 – Standalone executables and release | open |
 | M9 – Extension skeleton and text editor support | open |
 | M10 – Visual editor | open |
@@ -48,6 +48,8 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   header row, columns, pin style and value maps) and a per-row import report; `pinmapr compare-header`
   with `--accept` for reviewed differences. Interim phase 1 gate met: the generated H743 header passes
   the g++ syntax check and `compare-header` works on a synthetic old header.
+- M7: `pinmapr report --format md|html|csv` (all package pins with status; `--assigned-only`,
+  `--delimiter`).
 
 ## Known gaps
 
