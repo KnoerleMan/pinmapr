@@ -179,6 +179,7 @@
     font-size: 16px;
   }
   .label {
+    dominant-baseline: central;
     fill: var(--vscode-foreground);
     font-size: 8px;
     pointer-events: none;

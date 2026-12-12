@@ -93,6 +93,27 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
     expect(last.operation).toEqual({ op: 'moveSignal', group: 'imu_spi', name: 'sck', pin: 'PG11' });
   });
 
+  it('package view: every rendered label is centred on its pin', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    await page.waitForSelector('g.pin text.label');
+    const offsets = await page.evaluate(() =>
+      [...document.querySelectorAll('g.pin')].flatMap((g) => {
+        const pin = g.querySelector('rect')!.getBoundingClientRect();
+        const label = g.querySelector('text.label')?.getBoundingClientRect();
+        if (!label) return [];
+        // Labels left/right of the body are horizontal: compare vertical centres, else horizontal.
+        const horizontal = label.width > label.height;
+        const off = horizontal
+          ? label.top + label.height / 2 - (pin.top + pin.height / 2)
+          : label.left + label.width / 2 - (pin.left + pin.width / 2);
+        return [{ pin: g.getAttribute('data-pin'), off: Math.round(off * 10) / 10 }];
+      }),
+    );
+    expect(offsets).toHaveLength(144);
+    expect(offsets.filter((o) => Math.abs(o.off) > 1.5)).toEqual([]);
+  });
+
   it('package view: drag a signal to a valid pin; invalid targets are ignored', async () => {
     const page = await open();
     await page.getByRole('tab', { name: /Package/ }).click();

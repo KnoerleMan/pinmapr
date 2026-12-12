@@ -10,7 +10,7 @@ export interface PinShape {
   y: number;
   w: number;
   h: number;
-  /** Label anchor and rotation (quad: outside the body; grid: none, the ball is labelled inside). */
+  /** Label anchor (on the pin's centre line; the text is centred on it) and rotation (quad: outside the body; grid: none, the ball is labelled inside). */
   label: { x: number; y: number; rotate: number; anchor: 'start' | 'end' | 'middle' } | null;
 }
 
@@ -63,7 +63,7 @@ function layoutQuad(device: DeviceView): PackageLayout {
           y: offset + along,
           w: PIN_LEN,
           h: t,
-          label: { x: offset - PIN_LEN - 3, y: offset + along + t - 2, rotate: 0, anchor: 'end' },
+          label: { x: offset - PIN_LEN - 3, y: offset + along + t / 2, rotate: 0, anchor: 'end' },
         };
       case 1: // bottom, left → right
         return {
@@ -72,7 +72,7 @@ function layoutQuad(device: DeviceView): PackageLayout {
           y: offset + side,
           w: t,
           h: PIN_LEN,
-          label: { x: offset + along + t - 2, y: offset + side + PIN_LEN + 3, rotate: 90, anchor: 'start' },
+          label: { x: offset + along + t / 2, y: offset + side + PIN_LEN + 3, rotate: 90, anchor: 'start' },
         };
       case 2: // right, bottom → top
         return {
@@ -81,7 +81,12 @@ function layoutQuad(device: DeviceView): PackageLayout {
           y: offset + side - along - t,
           w: PIN_LEN,
           h: t,
-          label: { x: offset + side + PIN_LEN + 3, y: offset + side - along - 2, rotate: 0, anchor: 'start' },
+          label: {
+            x: offset + side + PIN_LEN + 3,
+            y: offset + side - along - t / 2,
+            rotate: 0,
+            anchor: 'start',
+          },
         };
       default: // top, right → left
         return {
@@ -90,7 +95,7 @@ function layoutQuad(device: DeviceView): PackageLayout {
           y: offset - PIN_LEN,
           w: t,
           h: PIN_LEN,
-          label: { x: offset + side - along - 2, y: offset - PIN_LEN - 3, rotate: -90, anchor: 'start' },
+          label: { x: offset + side - along - t / 2, y: offset - PIN_LEN - 3, rotate: -90, anchor: 'start' },
         };
     }
   });

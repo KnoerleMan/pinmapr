@@ -28,6 +28,12 @@ describe('package layout', () => {
     expect(at('73').x).toBe(body.x + body.w); // right edge
     expect(at('109').y + at('109').h).toBe(body.y); // top edge
     expect(at('144').x).toBeLessThan(at('109').x); // top goes right → left
+    // Every label sits on the centre line of its pin (text is centred on the anchor).
+    for (const p of layout.pins) {
+      const vertical = p.label!.rotate !== 0;
+      if (vertical) expect(p.label!.x).toBe(p.x + p.w / 2);
+      else expect(p.label!.y).toBe(p.y + p.h / 2);
+    }
     const boxes = layout.pins.map((p) => `${p.x},${p.y}`);
     expect(new Set(boxes).size).toBe(boxes.length);
   });
