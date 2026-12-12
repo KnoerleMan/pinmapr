@@ -1,0 +1,72 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { Device } from '@pinmapr/model';
+import { validateBoard } from '@pinmapr/core';
+import { repoRoot } from '../../../test/helpers/golden';
+import { boardState, deviceView } from '../../vscode/src/editor/state';
+import { dropTargets, layoutPackage, pinStates, rowIndex } from '../src/package';
+
+const devices = join(repoRoot, 'data', 'stm32h7', 'devices');
+const viewOf = (part: string) => {
+  const deviceText = readFileSync(join(devices, `${part}.json`), 'utf8');
+  const d = JSON.parse(deviceText) as Device;
+  const boardText = `schema: pinmapr/board-1\nboard: { name: x }\ndevice: { part: ${d.part}, pack: stm32h7@2026.12.0 }\ngroups: {}\n`;
+  return deviceView(validateBoard({ boardText, boardFile: 'b', deviceText }).index!);
+};
+
+describe('package layout', () => {
+  it('quad: pin 1 top of the left side, counterclockwise, no overlaps', () => {
+    const layout = layoutPackage(viewOf('STM32H743ZITx'));
+    expect(layout.kind).toBe('quad');
+    expect(layout.pins).toHaveLength(144);
+    const at = (pos: string) => layout.pins.find((p) => p.pin.position === pos)!;
+    const { body } = layout;
+    expect(at('1').x + at('1').w).toBe(body.x); // left edge
+    expect(at('1').y).toBeLessThan(at('36').y); // going down
+    expect(at('37').y).toBe(body.y + body.h); // bottom edge
+    expect(at('73').x).toBe(body.x + body.w); // right edge
+    expect(at('109').y + at('109').h).toBe(body.y); // top edge
+    expect(at('144').x).toBeLessThan(at('109').x); // top goes right → left
+    const boxes = layout.pins.map((p) => `${p.x},${p.y}`);
+    expect(new Set(boxes).size).toBe(boxes.length);
+  });
+
+  it('grid: JEDEC row order and every ball in its cell', () => {
+    expect(['A', 'H', 'J', 'R', 'T', 'AA'].map(rowIndex)).toEqual([0, 7, 8, 14, 15, 20]);
+    const layout = layoutPackage(viewOf('STM32H743VIHx'));
+    expect(layout.kind).toBe('grid');
+    expect(layout.rows).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K']);
+    expect(layout.columns).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const a1 = layout.pins.find((p) => p.pin.position === 'A1')!;
+    const k10 = layout.pins.find((p) => p.pin.position === 'K10')!;
+    expect(a1.x).toBeLessThan(k10.x);
+    expect(a1.y).toBeLessThan(k10.y);
+    expect(layoutPackage(viewOf('STM32H743XIHx')).pins).toHaveLength(265);
+  });
+});
+
+describe('pin states and drop targets', () => {
+  const dir = join(repoRoot, 'examples', 'sensorboard');
+  const deviceText = readFileSync(join(dir, '.pinmapr/devices/STM32H743ZITx.json'), 'utf8');
+  const run = (text: string) => {
+    const r = validateBoard({ boardText: text, boardFile: 'b', deviceText });
+    return { state: boardState(r, 'b', 1), device: deviceView(r.index!) };
+  };
+  const boardText = readFileSync(join(dir, 'sensorboard.pinmap.yaml'), 'utf8');
+
+  it('colours assigned, reserved, free, power and conflicting pins', () => {
+    const { state, device } = run(boardText.replace('rx: { pin: PA10,', 'rx: { pin: PA9,'));
+    const states = pinStates(device, state);
+    expect(states.get('PA9')).toBe('conflict');
+    expect(states.get('PB8')).toBe('assigned');
+    expect(states.get('PA13')).toBe('reserved');
+    expect(states.get('PA0')).toBe('free');
+    expect(states.get('VDD')).toBe('power');
+  });
+
+  it('drop targets offer the function', () => {
+    const { device } = run(boardText);
+    expect([...dropTargets(device, 'USART1_TX', 'PA9')].sort()).toEqual(['PB14', 'PB6']);
+  });
+});

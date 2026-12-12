@@ -35,12 +35,14 @@ stages:
             displayName: Enable Corepack
           - script: pnpm install --frozen-lockfile
             displayName: Install
+          - script: pnpm --filter @pinmapr/webview exec playwright install --with-deps chromium-headless-shell
+            displayName: Headless Chromium for the webview browser tests
           - script: pnpm lint
             displayName: Lint
+          - script: pnpm build
+            displayName: Build (before the tests, which use the webview bundle)
           - script: pnpm test
             displayName: Test
-          - script: pnpm build
-            displayName: Build
           - script: sudo apt-get install -y xvfb
             displayName: Install xvfb
           - script: pnpm test:integration

@@ -2,6 +2,7 @@
   import type { BoardState, DeviceView, EditOperation, SignalView } from '@pinmapr/model';
   import { LEVEL_VALUES, OUTPUT_VALUES, PULL_VALUES, SPEED_VALUES, TODO_VALUE } from '@pinmapr/model/values';
   import {
+    applies,
     cellText,
     COLUMNS,
     diagnosticsOf,
@@ -63,6 +64,7 @@
 
   function editable(s: SignalView, c: Column): boolean {
     if (c === 'group' || c === 'name' || c === 'af') return false;
+    if (!applies(s, c) && !s.explicit.includes(c)) return false;
     if (c === 'init') return s.function === 'GPIO_Output' || s.init !== null;
     if ((c === 'pin' || c === 'function') && !device) return false;
     return true;
@@ -292,12 +294,12 @@
   .sort {
     font-weight: 600;
   }
+  tr:hover td {
+    background: var(--vscode-list-hoverBackground);
+  }
   tr.selected td {
     background: var(--vscode-list-activeSelectionBackground);
     color: var(--vscode-list-activeSelectionForeground);
-  }
-  tr:hover td {
-    background: var(--vscode-list-hoverBackground);
   }
   .group-row td {
     padding-top: 10px;

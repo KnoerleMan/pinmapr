@@ -17,7 +17,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M10 – Visual editor | done |
 | M11 – Code preview | done |
 | M12 – Data packs from the extension | done |
-| M13 – Package view | open |
+| M13 – Package view | done |
 | M14 – Packaging and review | open |
 
 ## What works
@@ -71,6 +71,10 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - M12: data packs in the extension: New Board wizard (family → device/package → name) over local packs,
   GitHub release assets (VS Code GitHub sign-in for private repositories) and a git sparse checkout of the
   newest tag (Azure Repos); **PinmapR: Upgrade Pack** with a per-board impact report before writing.
+- M13: package view in the visual editor: quad packages (LQFP) and ball grids (BGA) drawn from the
+  device data, pins coloured by state, click selects, drag moves a signal (valid targets highlighted).
+  The webview is tested in headless Chromium (Playwright): rendering, filter/sort, remove, assign and
+  move via search, drag in the package view. Screenshots in `docs/images/` (`pnpm screenshots`).
 
 ## Known gaps
 
@@ -82,5 +86,5 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - Only STM32H743 parts are imported (ADR 0005).
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
-- Interactions inside the webview (clicks, dropdowns) are not automated; the integration tests use the webview's message handler.
+- Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
 - The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real (private) GitHub repository or Azure Repos.

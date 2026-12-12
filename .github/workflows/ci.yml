@@ -27,9 +27,12 @@ jobs:
       - name: Example generator requirements (Python + Jinja2; cmake and g++ are preinstalled)
         run: pip install -r examples/generators/python/requirements.txt
       - run: pnpm install --frozen-lockfile
+      - name: Headless Chromium for the webview browser tests
+        run: pnpm --filter @pinmapr/webview exec playwright install --with-deps chromium-headless-shell
       - run: pnpm lint
-      - run: pnpm test
+      # Build first: the webview browser tests run against the built bundle.
       - run: pnpm build
+      - run: pnpm test
       - name: VS Code extension integration tests (xvfb)
         run: pnpm test:integration
       - name: Compile standalone executables (bun build --compile, cross-compiled)

@@ -5,12 +5,14 @@
   import { boardDiagnostics } from './logic';
   import SignalTable from './SignalTable.svelte';
   import SignalSearch from './SignalSearch.svelte';
+  import PackageView from './PackageView.svelte';
 
   let board = $state<BoardState | null>(null);
   let device = $state<DeviceView | null>(null);
   let failure = $state<string | null>(null);
   let filter = $state('');
   let selected = $state<string | null>(null);
+  let view = $state<'table' | 'package'>('table');
 
   onHostMessage((m: HostMessage) => {
     if (m.type === 'state') {
@@ -72,22 +74,51 @@
   {/if}
   <div class="layout">
     <section class="table">
-      <vscode-textfield
-        placeholder="Filter signals (group, name, pin, function, …)"
-        value={filter}
-        oninput={(e: Event) => (filter = (e.target as HTMLInputElement).value)}
-      >
-        <span slot="content-before" class="codicon codicon-filter"></span>
-      </vscode-textfield>
-      <SignalTable
-        {board}
-        {device}
-        {filter}
-        {selected}
-        onselect={(id: string | null) => (selected = id)}
-        onedit={edit}
-        onshowtext={(offset: number) => post({ type: 'showText', offset })}
-      />
+      <div class="views" role="tablist">
+        <button
+          role="tab"
+          aria-selected={view === 'table'}
+          class:active={view === 'table'}
+          onclick={() => (view = 'table')}
+        >
+          <span class="codicon codicon-table"></span> Signals
+        </button>
+        <button
+          role="tab"
+          aria-selected={view === 'package'}
+          class:active={view === 'package'}
+          disabled={!device}
+          onclick={() => (view = 'package')}
+        >
+          <span class="codicon codicon-circuit-board"></span> Package
+        </button>
+      </div>
+      {#if view === 'package' && device}
+        <PackageView
+          {board}
+          {device}
+          {selected}
+          onselect={(id: string | null) => (selected = id)}
+          onedit={edit}
+        />
+      {:else}
+        <vscode-textfield
+          placeholder="Filter signals (group, name, pin, function, …)"
+          value={filter}
+          oninput={(e: Event) => (filter = (e.target as HTMLInputElement).value)}
+        >
+          <span slot="content-before" class="codicon codicon-filter"></span>
+        </vscode-textfield>
+        <SignalTable
+          {board}
+          {device}
+          {filter}
+          {selected}
+          onselect={(id: string | null) => (selected = id)}
+          onedit={edit}
+          onshowtext={(offset: number) => post({ type: 'showText', offset })}
+        />
+      {/if}
     </section>
     {#if device}
       <aside>
@@ -141,6 +172,27 @@
   }
   .board-diagnostics .warning .codicon {
     color: var(--vscode-editorWarning-foreground);
+  }
+  .views {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .views button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--vscode-foreground);
+    cursor: pointer;
+    padding: 4px 8px;
+    font: inherit;
+  }
+  .views button.active {
+    border-bottom-color: var(--vscode-focusBorder);
+  }
+  .views button:disabled {
+    opacity: 0.5;
+    cursor: default;
   }
   vscode-textfield {
     width: 100%;

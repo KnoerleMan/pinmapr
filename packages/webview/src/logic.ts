@@ -135,7 +135,16 @@ export const COLUMNS = [
 ] as const;
 export type Column = (typeof COLUMNS)[number];
 
+/** Whether an electrical property means anything for the signal's mode (as in the reports). */
+export function applies(s: SignalView, c: Column): boolean {
+  if (c === 'pull') return s.mode !== 'analog' && s.mode !== 'system';
+  if (c === 'speed' || c === 'output')
+    return s.mode === 'alternate' || s.mode === 'output' || s.mode === 'unresolved';
+  return true;
+}
+
 export const cellText = (s: SignalView, c: Column): string => {
+  if (!applies(s, c)) return '';
   const v = c === 'af' ? s.af : s[c];
   return v === null || v === undefined ? '' : String(v);
 };

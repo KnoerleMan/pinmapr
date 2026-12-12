@@ -13,11 +13,13 @@
     "@vscode-elements/elements": "2.5.1",
     "@vscode/codicons": "0.0.46-24",
     "esbuild-svelte": "0.9.5",
+    "playwright": "1.66.0",
     "svelte": "5.60.2",
     "svelte-check": "4.8.0"
   },
   "scripts": {
     "build": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsx scripts/build.ts",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "screenshots": "tsx scripts/screenshots.ts"
   }
 }

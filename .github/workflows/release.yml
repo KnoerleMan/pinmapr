@@ -22,9 +22,10 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @pinmapr/webview exec playwright install --with-deps chromium-headless-shell
       - run: pnpm lint
-      - run: pnpm test
       - run: pnpm build
+      - run: pnpm test
       - run: pnpm compile
       - name: CLI tests against the Linux x64 executable
         run: pnpm test:exe
