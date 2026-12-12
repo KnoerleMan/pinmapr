@@ -35,3 +35,5 @@ export function toJsonSchema(name: string, schema: TSchema): Record<string, unkn
     ...JSON.parse(JSON.stringify(schema)),
   };
 }
+export * from './protocol';
+export * from './values';

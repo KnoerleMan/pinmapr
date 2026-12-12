@@ -1,23 +1,29 @@
 import { Type, type Static } from '@sinclair/typebox';
+import { LEVEL_VALUES, OUTPUT_VALUES, PULL_VALUES, SPEED_VALUES } from './values';
 
-export const Pull = Type.Union([Type.Literal('none'), Type.Literal('up'), Type.Literal('down')], {
-  description: 'Internal pull resistor.',
-});
+export const Pull = Type.Union(
+  PULL_VALUES.map((v) => Type.Literal(v)),
+  { description: 'Internal pull resistor.' },
+);
 export type Pull = Static<typeof Pull>;
 
 export const Speed = Type.Union(
-  [Type.Literal('low'), Type.Literal('medium'), Type.Literal('high'), Type.Literal('very-high')],
+  SPEED_VALUES.map((v) => Type.Literal(v)),
   { description: 'Output slew rate / speed class.' },
 );
 export type Speed = Static<typeof Speed>;
 
-export const OutputType = Type.Union([Type.Literal('push-pull'), Type.Literal('open-drain')], {
-  description: 'Output driver type.',
-});
+export const OutputType = Type.Union(
+  OUTPUT_VALUES.map((v) => Type.Literal(v)),
+  { description: 'Output driver type.' },
+);
 export type OutputType = Static<typeof OutputType>;
 
 export const level = (description = 'Logic level.') =>
-  Type.Union([Type.Literal('low'), Type.Literal('high')], { description });
+  Type.Union(
+    LEVEL_VALUES.map((v) => Type.Literal(v)),
+    { description },
+  );
 export const Level = level();
 export type Level = Static<typeof Level>;
 

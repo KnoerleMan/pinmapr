@@ -123,7 +123,7 @@ groups:
     );
   });
 
-  it('assigns into an empty mapping', () => {
+  it('assigns into an empty mapping, writing block style where the file normally has it', () => {
     const empty = minimal.replace(
       '    signals:\n      a: { pin: PA0, function: GPIO_Input }\n',
       '    signals: {}\n',
@@ -131,7 +131,14 @@ groups:
     expect(
       editBoard(empty, { op: 'assignSignal', group: 'only', name: 'b', pin: 'PA1', function: 'GPIO_Input' })
         .text,
-    ).toBe(empty.replace('signals: {}', 'signals: { b: { pin: PA1, function: GPIO_Input } }'));
+    ).toBe(empty.replace('signals: {}', 'signals:\n      b: { pin: PA1, function: GPIO_Input }'));
+    const noGroups = 'schema: pinmapr/board-1\ngroups: {} # none yet\n';
+    expect(
+      editBoard(noGroups, { op: 'assignSignal', group: 'g', name: 'b', pin: 'PA1', function: 'GPIO_Input' })
+        .text,
+    ).toBe(
+      'schema: pinmapr/board-1\ngroups: # none yet\n  g:\n    signals:\n      b: { pin: PA1, function: GPIO_Input }\n',
+    );
   });
 
   it('assigns into a null mapping', () => {

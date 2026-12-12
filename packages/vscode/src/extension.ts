@@ -1,17 +1,20 @@
 import * as vscode from 'vscode';
 import { Analyzer, BOARD_SELECTOR, isBoard } from './analysis';
 import { activeBoard, generate, newBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
+import { BoardEditorProvider } from './editor/provider';
 import { CodeActionProvider, CompletionProvider, HoverProvider } from './providers';
 
 /** API returned from `activate`, used by the integration tests. */
 export interface PinmaprApi {
   analyzer: Analyzer;
+  boardEditor: BoardEditorProvider;
 }
 
 export function activate(context: vscode.ExtensionContext): PinmaprApi {
   const analyzer = new Analyzer();
   const subs = context.subscriptions;
   subs.push(analyzer);
+  const boardEditor = BoardEditorProvider.register(context, analyzer);
 
   subs.push(
     vscode.languages.registerCompletionItemProvider(
@@ -109,7 +112,7 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
       },
     ),
   );
-  return { analyzer };
+  return { analyzer, boardEditor };
 }
 
 export function deactivate(): void {}

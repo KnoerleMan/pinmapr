@@ -1,3 +1,4 @@
+import type { EditOperation } from '@pinmapr/model';
 import { isMap, isScalar, stringify, type Node, type Pair, type YAMLMap } from 'yaml';
 import { SourceDoc, type YamlPath } from './yaml-doc';
 
@@ -143,6 +144,16 @@ export class BoardEditor {
     if (parent.items.some((p) => isScalar(p.key) && p.key.value === key)) {
       throw new EditError(`${[...parentPath, key].join('.')} already exists`);
     }
+    if (
+      parent.flow &&
+      parent.items.length === 0 &&
+      parentPath.length > 0 &&
+      !this.inFlow(parentPath) &&
+      this.signalDepth(parentPath, '') > 0
+    ) {
+      // `groups: {}` or `reserved: {}` at a level that is normally block style: write a block.
+      return this.replaceEmpty(parentPath, { [key]: value });
+    }
     if (parent.flow) {
       const close = this.text.lastIndexOf('}', parent.range![1]);
       const entry = `${formatScalar(key, true)}: ${formatFlow(value)}`;
@@ -262,30 +273,9 @@ export class BoardEditor {
 
 // --- board operations ----------------------------------------------------------------------------
 
-export type SignalProperty = 'pin' | 'function' | 'pull' | 'speed' | 'output' | 'init' | 'note' | 'fiveVolt';
-
-export type BoardOperation =
-  | {
-      op: 'assignSignal';
-      group: string;
-      name: string;
-      pin: string;
-      function: string;
-      properties?: Partial<Record<Exclude<SignalProperty, 'pin' | 'function'>, string | boolean>>;
-    }
-  | { op: 'moveSignal'; group: string; name: string; pin: string }
-  | { op: 'removeSignal'; group: string; name: string }
-  | { op: 'changePeripheral'; group: string; peripheral: string | null }
-  | {
-      op: 'setProperty';
-      group: string;
-      name: string;
-      property: SignalProperty;
-      value: string | boolean | null;
-    }
-  | { op: 'setIgnore'; group: string; name: string; rule: string; reason: string | null }
-  | { op: 'setReserved'; pin: string; reason: string | null }
-  | { op: 'setDevice'; field: 'part' | 'pack' | 'integrity'; value: string };
+export type { SignalProperty } from '@pinmapr/model';
+/** A targeted board edit (schema in `@pinmapr/model`, shared with the editor webview). */
+export type BoardOperation = EditOperation;
 
 const signalPath = (group: string, name: string) => ['groups', group, 'signals', name];
 

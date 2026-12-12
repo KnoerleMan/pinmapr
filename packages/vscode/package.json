@@ -67,6 +67,18 @@
         "category": "PinmapR"
       }
     ],
+    "customEditors": [
+      {
+        "viewType": "pinmapr.boardEditor",
+        "displayName": "PinmapR Board Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.pinmap.yaml"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
     "menus": {
       "editor/title": [
         {
@@ -136,12 +148,14 @@
     "@pinmapr/codegen": "workspace:*",
     "@pinmapr/core": "workspace:*",
     "@pinmapr/model": "workspace:*",
+    "@sinclair/typebox": "^0.34.52",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/mocha": "10.0.10",
     "@types/vscode": "1.100.0",
     "@vscode/test-electron": "3.1.0",
-    "mocha": "11.8.0"
+    "mocha": "11.8.0",
+    "@pinmapr/webview": "workspace:*"
   }
 }

@@ -5,6 +5,17 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/logic.ts"
+  },
+  "devDependencies": {
+    "@pinmapr/model": "workspace:*",
+    "@vscode-elements/elements": "2.5.1",
+    "@vscode/codicons": "0.0.46-24",
+    "esbuild-svelte": "0.9.5",
+    "svelte": "5.60.2",
+    "svelte-check": "4.8.0"
+  },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json"
   }
 }
