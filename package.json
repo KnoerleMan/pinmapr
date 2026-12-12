@@ -16,7 +16,10 @@
     "test": "vitest run",
     "build": "pnpm typecheck && pnpm -r --if-present run build && pnpm contracts:check",
     "contracts:generate": "tsx scripts/generate-contracts.ts",
-    "contracts:check": "tsx scripts/generate-contracts.ts --check"
+    "contracts:check": "tsx scripts/generate-contracts.ts --check",
+    "import:stm32": "tsx packages/vendors/scripts/import-stm32.ts",
+    "import:check": "tsx packages/vendors/scripts/import-stm32.ts --check",
+    "crosscheck:zephyr": "tsx packages/vendors/scripts/crosscheck-zephyr.ts data/stm32h7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

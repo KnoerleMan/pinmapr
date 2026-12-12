@@ -6,7 +6,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | --- | --- |
 | M0 – Repository bootstrap | done |
 | M1 – Model and contracts | done |
-| M2 – STM32 importer | open |
+| M2 – STM32 importer | done |
 | M3 – Core | open |
 | M4 – CLI basics | open |
 | M5 – Code generation | open |
@@ -28,6 +28,10 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - M1: TypeBox schemas `board-1`, `device-1`, `context-1`, `config-1`, `codegen-1` in `packages/model`;
   `pnpm contracts:generate` writes `contracts/`, `pnpm build` fails if they are stale. Example board
   `examples/sensorboard/sensorboard.pinmap.yaml`.
+- M2: `pnpm import:stm32` imports the 16 STM32H743 parts from the `STM32_open_pin_data` submodule
+  into `data/stm32h7/` (device files + `pack.yaml` with ST notice), applies reviewed patches (I/O
+  structure from DS12110 for every GPIO, peripheral routing rules). Re-import is byte-identical
+  (`pnpm import:check`, also a test). `pnpm crosscheck:zephyr`: 0 differences against Zephyr hal_stm32.
 
 ## Known gaps
 
@@ -35,3 +39,5 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   running container); all required tools (`node`, `pnpm`, `python3`, `g++`, `xvfb-run`, `gh`,
   `claude`) were verified to be present.
 - CI definitions have not run on GitHub or Azure yet (no push from the development session).
+- `pnpm crosscheck:zephyr` needs network access, so it is not part of `pnpm test`; its report is committed.
+- Only STM32H743 parts are imported (ADR 0005).

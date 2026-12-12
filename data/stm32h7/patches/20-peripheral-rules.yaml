@@ -1,0 +1,20 @@
+# Routing rules per peripheral type: every inner list names signal suffixes of which at least one must
+# be assigned when a board group declares that peripheral. Pages point to the functional overview of
+# the peripheral in the datasheet.
+id: stm32h7-peripheral-rules
+appliesTo:
+  - STM32H7*
+source:
+  document: DS12110
+  revision: '11'
+  title: STM32H742xI/G STM32H743xI/G datasheet
+  section: 3 Functional overview
+peripherals:
+  USART: { requires: [[TX, RX]], page: 47 }
+  UART: { requires: [[TX, RX]], page: 47 }
+  LPUART: { requires: [[TX, RX]], page: 48 }
+  I2C: { requires: [[SCL], [SDA]], page: 47 }
+  SPI: { requires: [[SCK], [MISO, MOSI]], page: 49 }
+  FDCAN: { requires: [[TX], [RX]], page: 51 }
+  SDMMC: { requires: [[CK], [CMD], [D0]], page: 51 }
+  QUADSPI: { requires: [[CLK], [BK1_NCS, BK2_NCS], [BK1_IO0, BK2_IO0]], page: 36 }

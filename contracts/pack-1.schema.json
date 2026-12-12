@@ -1,0 +1,93 @@
+{
+  "$id": "urn:pinmapr:schema:pack-1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Data pack manifest `pack.yaml`.",
+  "properties": {
+    "devices": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "description": "Path of the device file relative to `pack.yaml`.",
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "part": {
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "part",
+          "package",
+          "file",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "license": {
+      "description": "SPDX identifier of the source data license.",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "type": "string"
+    },
+    "notice": {
+      "description": "Copyright notice and license text of the source data.",
+      "type": "string"
+    },
+    "schema": {
+      "const": "pinmapr/pack-1",
+      "type": "string"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset",
+        "url",
+        "commit"
+      ],
+      "type": "object"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "version": {
+      "description": "`YYYY.MM.patch`.",
+      "pattern": "^\\d{4}\\.\\d{2}\\.\\d+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "name",
+    "version",
+    "vendor",
+    "source",
+    "license",
+    "notice",
+    "devices"
+  ],
+  "title": "PinmapR pack-1",
+  "type": "object"
+}

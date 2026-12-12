@@ -1,1 +1,1 @@
-export const packageName = '@pinmapr/core';
+export * from './hash';

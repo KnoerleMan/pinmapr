@@ -1,0 +1,3 @@
+# Reviewed explanations for differences between this pack and Zephyr hal_stm32.
+# Each entry: `match` (regular expression on `<SIGNAL>@<PIN>`) and `reason`.
+explained: []

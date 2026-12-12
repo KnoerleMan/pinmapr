@@ -1,0 +1,7263 @@
+{
+  "family": "STM32H7",
+  "line": "STM32H743/753",
+  "mux": {
+    "model": "stm32-af",
+    "version": "STM32H747_gpio_v1_0"
+  },
+  "package": "LQFP100",
+  "part": "STM32H743VGTx",
+  "peripherals": {
+    "ADC1": {
+      "type": "ADC"
+    },
+    "ADC2": {
+      "type": "ADC"
+    },
+    "ADC3": {
+      "type": "ADC"
+    },
+    "CEC": {
+      "type": "CEC"
+    },
+    "COMP1": {
+      "type": "COMP"
+    },
+    "COMP2": {
+      "type": "COMP"
+    },
+    "CRS": {
+      "type": "CRS"
+    },
+    "DAC1": {
+      "type": "DAC"
+    },
+    "DCMI": {
+      "type": "DCMI"
+    },
+    "DEBUG": {
+      "type": "DEBUG"
+    },
+    "DFSDM1": {
+      "type": "DFSDM"
+    },
+    "ETH": {
+      "type": "ETH"
+    },
+    "FDCAN1": {
+      "requires": [
+        [
+          "TX"
+        ],
+        [
+          "RX"
+        ]
+      ],
+      "type": "FDCAN"
+    },
+    "FDCAN2": {
+      "requires": [
+        [
+          "TX"
+        ],
+        [
+          "RX"
+        ]
+      ],
+      "type": "FDCAN"
+    },
+    "FMC": {
+      "type": "FMC"
+    },
+    "HRTIM": {
+      "type": "HRTIM"
+    },
+    "I2C1": {
+      "requires": [
+        [
+          "SCL"
+        ],
+        [
+          "SDA"
+        ]
+      ],
+      "type": "I2C"
+    },
+    "I2C2": {
+      "requires": [
+        [
+          "SCL"
+        ],
+        [
+          "SDA"
+        ]
+      ],
+      "type": "I2C"
+    },
+    "I2C3": {
+      "requires": [
+        [
+          "SCL"
+        ],
+        [
+          "SDA"
+        ]
+      ],
+      "type": "I2C"
+    },
+    "I2C4": {
+      "requires": [
+        [
+          "SCL"
+        ],
+        [
+          "SDA"
+        ]
+      ],
+      "type": "I2C"
+    },
+    "I2S": {
+      "type": "I2S"
+    },
+    "I2S1": {
+      "type": "I2S"
+    },
+    "I2S2": {
+      "type": "I2S"
+    },
+    "I2S3": {
+      "type": "I2S"
+    },
+    "LPTIM1": {
+      "type": "LPTIM"
+    },
+    "LPTIM2": {
+      "type": "LPTIM"
+    },
+    "LPTIM3": {
+      "type": "LPTIM"
+    },
+    "LPTIM4": {
+      "type": "LPTIM"
+    },
+    "LPTIM5": {
+      "type": "LPTIM"
+    },
+    "LPUART1": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "LPUART"
+    },
+    "LTDC": {
+      "type": "LTDC"
+    },
+    "MDIOS": {
+      "type": "MDIOS"
+    },
+    "OPAMP1": {
+      "type": "OPAMP"
+    },
+    "OPAMP2": {
+      "type": "OPAMP"
+    },
+    "PWR": {
+      "type": "PWR"
+    },
+    "QUADSPI": {
+      "requires": [
+        [
+          "CLK"
+        ],
+        [
+          "BK1_NCS",
+          "BK2_NCS"
+        ],
+        [
+          "BK1_IO0",
+          "BK2_IO0"
+        ]
+      ],
+      "type": "QUADSPI"
+    },
+    "RCC": {
+      "type": "RCC"
+    },
+    "RTC": {
+      "type": "RTC"
+    },
+    "SAI1": {
+      "type": "SAI"
+    },
+    "SAI2": {
+      "type": "SAI"
+    },
+    "SAI3": {
+      "type": "SAI"
+    },
+    "SAI4": {
+      "type": "SAI"
+    },
+    "SDMMC1": {
+      "requires": [
+        [
+          "CK"
+        ],
+        [
+          "CMD"
+        ],
+        [
+          "D0"
+        ]
+      ],
+      "type": "SDMMC"
+    },
+    "SDMMC2": {
+      "requires": [
+        [
+          "CK"
+        ],
+        [
+          "CMD"
+        ],
+        [
+          "D0"
+        ]
+      ],
+      "type": "SDMMC"
+    },
+    "SPDIFRX1": {
+      "type": "SPDIFRX"
+    },
+    "SPI1": {
+      "requires": [
+        [
+          "SCK"
+        ],
+        [
+          "MISO",
+          "MOSI"
+        ]
+      ],
+      "type": "SPI"
+    },
+    "SPI2": {
+      "requires": [
+        [
+          "SCK"
+        ],
+        [
+          "MISO",
+          "MOSI"
+        ]
+      ],
+      "type": "SPI"
+    },
+    "SPI3": {
+      "requires": [
+        [
+          "SCK"
+        ],
+        [
+          "MISO",
+          "MOSI"
+        ]
+      ],
+      "type": "SPI"
+    },
+    "SPI4": {
+      "requires": [
+        [
+          "SCK"
+        ],
+        [
+          "MISO",
+          "MOSI"
+        ]
+      ],
+      "type": "SPI"
+    },
+    "SPI6": {
+      "requires": [
+        [
+          "SCK"
+        ],
+        [
+          "MISO",
+          "MOSI"
+        ]
+      ],
+      "type": "SPI"
+    },
+    "SWPMI1": {
+      "type": "SWPMI"
+    },
+    "TIM1": {
+      "type": "TIM1_8H7"
+    },
+    "TIM12": {
+      "type": "TIM1_8H7"
+    },
+    "TIM13": {
+      "type": "TIM1_8H7"
+    },
+    "TIM14": {
+      "type": "TIM1_8H7"
+    },
+    "TIM15": {
+      "type": "TIM1_8H7"
+    },
+    "TIM16": {
+      "type": "TIM1_8H7"
+    },
+    "TIM17": {
+      "type": "TIM1_8H7"
+    },
+    "TIM2": {
+      "type": "TIM1_8H7"
+    },
+    "TIM3": {
+      "type": "TIM1_8H7"
+    },
+    "TIM4": {
+      "type": "TIM1_8H7"
+    },
+    "TIM5": {
+      "type": "TIM1_8H7"
+    },
+    "TIM8": {
+      "type": "TIM1_8H7"
+    },
+    "UART4": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "UART"
+    },
+    "UART5": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "UART"
+    },
+    "UART7": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "UART"
+    },
+    "UART8": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "UART"
+    },
+    "USART1": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "USART"
+    },
+    "USART2": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "USART"
+    },
+    "USART3": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "USART"
+    },
+    "USART6": {
+      "requires": [
+        [
+          "TX",
+          "RX"
+        ]
+      ],
+      "type": "USART"
+    },
+    "USB_OTG_FS": {
+      "type": "USB_OTG_FS"
+    },
+    "USB_OTG_HS": {
+      "type": "USB_OTG_HS"
+    },
+    "VREFBUF": {
+      "type": "VREFBUF"
+    }
+  },
+  "pins": [
+    {
+      "index": 2,
+      "name": "PE2",
+      "port": "E",
+      "position": "1",
+      "signals": [
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACECLK",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TXD3",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A23",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO2",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_CK1",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_MCLK_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_CK1",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_MCLK_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_SCK",
+          "peripheral": "SPI4"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 3,
+      "name": "PE3",
+      "port": "E",
+      "position": "2",
+      "signals": [
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED0",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A19",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_SD_B",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_SD_B",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_BKIN",
+          "peripheral": "TIM15"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 4,
+      "name": "PE4",
+      "port": "E",
+      "position": "3",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D4",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED1",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN3",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A20",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B0",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_D2",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_FS_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_D2",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_FS_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_NSS",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_CH1N",
+          "peripheral": "TIM15"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 5,
+      "name": "PE5",
+      "port": "E",
+      "position": "4",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D6",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED2",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN3",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A21",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G0",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_CK2",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_SCK_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_CK2",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_SCK_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_MISO",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_CH1",
+          "peripheral": "TIM15"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 6,
+      "name": "PE6",
+      "port": "E",
+      "position": "5",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D7",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED3",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A22",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G1",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_D1",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_SD_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_MCLK_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SAI4_D1",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_SD_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_MOSI",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_CH2",
+          "peripheral": "TIM15"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_BKIN2",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "TIM1_BKIN2_COMP1",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "TIM1_BKIN2_COMP2",
+          "peripheral": "TIM1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VBAT",
+      "position": "6",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "index": 13,
+      "name": "PC13",
+      "port": "C",
+      "position": "7",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "PWR_WKUP4",
+          "peripheral": "PWR"
+        },
+        {
+          "kind": "system",
+          "name": "RTC_OUT_ALARM",
+          "peripheral": "RTC"
+        },
+        {
+          "kind": "system",
+          "name": "RTC_OUT_CALIB",
+          "peripheral": "RTC"
+        },
+        {
+          "kind": "system",
+          "name": "RTC_TAMP1",
+          "peripheral": "RTC"
+        },
+        {
+          "kind": "system",
+          "name": "RTC_TS",
+          "peripheral": "RTC"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 14,
+      "label": "PC14-OSC32_IN (OSC32_IN)",
+      "name": "PC14",
+      "port": "C",
+      "position": "8",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "RCC_OSC32_IN",
+          "peripheral": "RCC"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 15,
+      "label": "PC15-OSC32_OUT (OSC32_OUT)",
+      "name": "PC15",
+      "port": "C",
+      "position": "9",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI15",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI15",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI15",
+          "peripheral": "ADC3"
+        },
+        {
+          "kind": "system",
+          "name": "RCC_OSC32_OUT",
+          "peripheral": "RCC"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VSS",
+      "position": "10",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VDD",
+      "position": "11",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "index": 0,
+      "label": "PH0-OSC_IN (PH0)",
+      "name": "PH0",
+      "port": "H",
+      "position": "12",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "RCC_OSC_IN",
+          "peripheral": "RCC"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 1,
+      "label": "PH1-OSC_OUT (PH1)",
+      "name": "PH1",
+      "port": "H",
+      "position": "13",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "RCC_OSC_OUT",
+          "peripheral": "RCC"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "name": "NRST",
+      "position": "14",
+      "signals": [],
+      "type": "reset"
+    },
+    {
+      "index": 0,
+      "name": "PC0",
+      "port": "C",
+      "position": "15",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP10",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP10",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC3_INP10",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN0",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_DATIN4",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDNWE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R5",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI2_FS_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_STP",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 1,
+      "name": "PC1",
+      "port": "C",
+      "position": "16",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INN10",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC1_INP11",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INN10",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP11",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC3_INN10",
+          "peripheral": "ADC3"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC3_INP11",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED0",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "DFSDM1_CKIN4",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN0",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_MDC",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_SDO",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "MDIOS_MDC",
+          "peripheral": "MDIOS"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_WKUP6",
+          "peripheral": "PWR"
+        },
+        {
+          "kind": "system",
+          "name": "RTC_TAMP3",
+          "peripheral": "RTC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_D1",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_SD_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_D1",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_SD_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SDMMC2_CK",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_MOSI",
+          "peripheral": "SPI2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 2,
+      "name": "PC2_C",
+      "port": "C",
+      "position": "17",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC3_INN1",
+          "peripheral": "ADC3"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC3_INP0",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_CKOUT",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TXD2",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDNE0",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_SDI",
+          "peripheral": "I2S2"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_CSTOP",
+          "peripheral": "PWR"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_MISO",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_DIR",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 3,
+      "name": "PC3_C",
+      "port": "C",
+      "position": "18",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC3_INP1",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TX_CLK",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDCKE0",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_SDO",
+          "peripheral": "I2S2"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_CSLEEP",
+          "peripheral": "PWR"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_MOSI",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_NXT",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VSSA",
+      "position": "19",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VREF+",
+      "position": "20",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "VREFBUF_OUT",
+          "peripheral": "VREFBUF"
+        }
+      ],
+      "type": "analog"
+    },
+    {
+      "name": "VDDA",
+      "position": "21",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "index": 0,
+      "name": "PA0",
+      "port": "A",
+      "position": "22",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP16",
+          "peripheral": "ADC1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_CRS",
+          "peripheral": "ETH"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_WKUP1",
+          "peripheral": "PWR"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_SD_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SDMMC2_CMD",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_BKIN",
+          "peripheral": "TIM15"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH1",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_ETR",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM5_CH1",
+          "peripheral": "TIM5"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_ETR",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_TX",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_CTS",
+          "peripheral": "USART2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_NSS",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 1,
+      "name": "PA1",
+      "port": "A",
+      "position": "23",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INN16",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC1_INP17",
+          "peripheral": "ADC1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_REF_CLK",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RX_CLK",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM3_OUT",
+          "peripheral": "LPTIM3"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R2",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO3",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_MCLK_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_CH1N",
+          "peripheral": "TIM15"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH2",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM5_CH2",
+          "peripheral": "TIM5"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_RX",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_DE",
+          "peripheral": "USART2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_RTS",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 2,
+      "name": "PA2",
+      "port": "A",
+      "position": "24",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP14",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP14",
+          "peripheral": "ADC2"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_MDIO",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM4_OUT",
+          "peripheral": "LPTIM4"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R1",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "MDIOS_MDIO",
+          "peripheral": "MDIOS"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_WKUP2",
+          "peripheral": "PWR"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI2_SCK_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_CH1",
+          "peripheral": "TIM15"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH3",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM5_CH3",
+          "peripheral": "TIM5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_TX",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 3,
+      "name": "PA3",
+      "port": "A",
+      "position": "25",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP15",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP15",
+          "peripheral": "ADC2"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_COL",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM5_OUT",
+          "peripheral": "LPTIM5"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "LTDC_B2",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B5",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "TIM15_CH2",
+          "peripheral": "TIM15"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH4",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM5_CH4",
+          "peripheral": "TIM5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_RX",
+          "peripheral": "USART2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D0",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VSS",
+      "position": "26",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VDD",
+      "position": "27",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "index": 4,
+      "name": "PA4",
+      "port": "A",
+      "position": "28",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP18",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP18",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "DAC1_OUT1",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_HSYNC",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_WS",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_WS",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_VSYNC",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_NSS",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_NSS",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_NSS",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM5_ETR",
+          "peripheral": "TIM5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_CK",
+          "peripheral": "USART2"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "USB_OTG_HS_SOF",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 5,
+      "name": "PA5",
+      "port": "A",
+      "position": "29",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INN18",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC1_INP19",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INN18",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP19",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "DAC1_OUT2",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_CK",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R4",
+          "peripheral": "LTDC"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_NDSTOP2",
+          "peripheral": "PWR"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_SCK",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_SCK",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH1",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_ETR",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH1N",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_CK",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 6,
+      "name": "PA6",
+      "port": "A",
+      "position": "30",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP3",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP3",
+          "peripheral": "ADC2"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_PIXCLK",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_SDI",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G2",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "MDIOS_MDC",
+          "peripheral": "MDIOS"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_MISO",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_MISO",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "TIM13_CH1",
+          "peripheral": "TIM13"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_BKIN",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "TIM1_BKIN_COMP1",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "TIM1_BKIN_COMP2",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH1",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_BKIN",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "TIM8_BKIN_COMP1",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "TIM8_BKIN_COMP2",
+          "peripheral": "TIM8"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 7,
+      "name": "PA7",
+      "port": "A",
+      "position": "31",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INN3",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC1_INP7",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INN3",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP7",
+          "peripheral": "ADC2"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_CRS_DV",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RX_DV",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDNWE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_SDO",
+          "peripheral": "I2S1"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP1_VINM",
+          "peripheral": "OPAMP1"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP1_VINM1",
+          "peripheral": "OPAMP1"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_MOSI",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_MOSI",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "TIM14_CH1",
+          "peripheral": "TIM14"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH1N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH2",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH1N",
+          "peripheral": "TIM8"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 4,
+      "name": "PC4",
+      "port": "C",
+      "position": "32",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP4",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP4",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "COMP1_INM",
+          "peripheral": "COMP1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN2",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RXD0",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDNE0",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_MCK",
+          "peripheral": "I2S1"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP1_VOUT",
+          "peripheral": "OPAMP1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SPDIFRX1_IN2",
+          "peripheral": "SPDIFRX1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 5,
+      "name": "PC5",
+      "port": "C",
+      "position": "33",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INN4",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC1_INP8",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INN4",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP8",
+          "peripheral": "ADC2"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "COMP1_OUT",
+          "peripheral": "COMP1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN2",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RXD1",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDCKE0",
+          "peripheral": "FMC"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP1_VINM",
+          "peripheral": "OPAMP1"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP1_VINM0",
+          "peripheral": "OPAMP1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_D3",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_D3",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SPDIFRX1_IN3",
+          "peripheral": "SPDIFRX1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 0,
+      "name": "PB0",
+      "port": "B",
+      "position": "34",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INN5",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC1_INP9",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INN5",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP9",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "COMP1_INP",
+          "peripheral": "COMP1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_CKOUT",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RXD2",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G1",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "LTDC_R3",
+          "peripheral": "LTDC"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP1_VINP",
+          "peripheral": "OPAMP1"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH2N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH3",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH2N",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_CTS",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D1",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 1,
+      "name": "PB1",
+      "port": "B",
+      "position": "35",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "ADC1_INP5",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "analog",
+          "name": "ADC2_INP5",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "analog",
+          "name": "COMP1_INM",
+          "peripheral": "COMP1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_DATIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RXD3",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G0",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "LTDC_R6",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH3N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH4",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH3N",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D2",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_a"
+      },
+      "type": "io"
+    },
+    {
+      "index": 2,
+      "name": "PB2",
+      "port": "B",
+      "position": "36",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "COMP1_INP",
+          "peripheral": "COMP1"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "DFSDM1_CKIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TX_ER",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "I2S3_SDO",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_CLK",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "RTC_OUT_ALARM",
+          "peripheral": "RTC"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "RTC_OUT_CALIB",
+          "peripheral": "RTC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_D1",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_SD_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_D1",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_SD_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "SPI3_MOSI",
+          "peripheral": "SPI3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 7,
+      "name": "PE7",
+      "port": "E",
+      "position": "37",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "COMP2_INM",
+          "peripheral": "COMP2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN2",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D4",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA4",
+          "peripheral": "FMC"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP2_VOUT",
+          "peripheral": "OPAMP2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "QUADSPI_BK2_IO0",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_ETR",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "UART7_RX",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 8,
+      "name": "PE8",
+      "port": "E",
+      "position": "38",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "COMP2_OUT",
+          "peripheral": "COMP2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN2",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D5",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA5",
+          "peripheral": "FMC"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP2_VINM",
+          "peripheral": "OPAMP2"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP2_VINM0",
+          "peripheral": "OPAMP2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "QUADSPI_BK2_IO1",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH1N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "UART7_TX",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 9,
+      "name": "PE9",
+      "port": "E",
+      "position": "39",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "COMP2_INP",
+          "peripheral": "COMP2"
+        },
+        {
+          "kind": "system",
+          "name": "DAC1_EXTI9",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKOUT",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D6",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA6",
+          "peripheral": "FMC"
+        },
+        {
+          "kind": "analog",
+          "name": "OPAMP2_VINP",
+          "peripheral": "OPAMP2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "QUADSPI_BK2_IO2",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH1",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "UART7_DE",
+          "peripheral": "UART7"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "UART7_RTS",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": false,
+        "ioStructure": "TT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 10,
+      "name": "PE10",
+      "port": "E",
+      "position": "40",
+      "signals": [
+        {
+          "kind": "analog",
+          "name": "COMP2_INM",
+          "peripheral": "COMP2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN4",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D7",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA7",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "QUADSPI_BK2_IO3",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH2N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "UART7_CTS",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 11,
+      "name": "PE11",
+      "port": "E",
+      "position": "41",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI11",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI11",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI11",
+          "peripheral": "ADC3"
+        },
+        {
+          "kind": "analog",
+          "name": "COMP2_INP",
+          "peripheral": "COMP2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN4",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D8",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA8",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G3",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_SD_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_NSS",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH2",
+          "peripheral": "TIM1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 12,
+      "name": "PE12",
+      "port": "E",
+      "position": "42",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "COMP1_OUT",
+          "peripheral": "COMP1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN5",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D9",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA9",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B4",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_SCK_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_SCK",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH3N",
+          "peripheral": "TIM1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 13,
+      "name": "PE13",
+      "port": "E",
+      "position": "43",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "COMP2_OUT",
+          "peripheral": "COMP2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN5",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D10",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA10",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_DE",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_FS_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_MISO",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH3",
+          "peripheral": "TIM1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 14,
+      "name": "PE14",
+      "port": "E",
+      "position": "44",
+      "signals": [
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D11",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA11",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_CLK",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_MCLK_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI4_MOSI",
+          "peripheral": "SPI4"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH4",
+          "peripheral": "TIM1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 15,
+      "name": "PE15",
+      "port": "E",
+      "position": "45",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI15",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI15",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI15",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D12",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA12",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R7",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_BKIN",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "TIM1_BKIN_COMP1",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "TIM1_BKIN_COMP2",
+          "peripheral": "TIM1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 10,
+      "name": "PB10",
+      "port": "B",
+      "position": "46",
+      "signals": [
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_DATIN7",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_RX_ER",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_SCOUT",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C2_SCL",
+          "peripheral": "I2C2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_CK",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM2_IN1",
+          "peripheral": "LPTIM2"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G4",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_NCS",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_SCK",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH3",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_TX",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D3",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_f"
+      },
+      "type": "io"
+    },
+    {
+      "index": 11,
+      "name": "PB11",
+      "port": "B",
+      "position": "47",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI11",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI11",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI11",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_CKIN7",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TX_EN",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_SCIN",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C2_SDA",
+          "peripheral": "I2C2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM2_ETR",
+          "peripheral": "LPTIM2"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G5",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH4",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_RX",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D4",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_f"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VCAP",
+      "position": "48",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VSS",
+      "position": "49",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VDD",
+      "position": "50",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "index": 12,
+      "name": "PB12",
+      "port": "B",
+      "position": "51",
+      "signals": [
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_DATIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TXD0",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN2_RX",
+          "peripheral": "FDCAN2"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C2_SMBA",
+          "peripheral": "I2C2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_WS",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_NSS",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_BKIN",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "TIM1_BKIN_COMP1",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "TIM1_BKIN_COMP2",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "UART5_RX",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_CK",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "USB_OTG_HS_ID",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D5",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 13,
+      "name": "PB13",
+      "port": "B",
+      "position": "52",
+      "signals": [
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_CKIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TXD1",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN2_TX",
+          "peripheral": "FDCAN2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_CK",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM2_OUT",
+          "peripheral": "LPTIM2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_SCK",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH1N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "UART5_TX",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_CTS",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_NSS",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D6",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "system",
+          "name": "USB_OTG_HS_VBUS",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 14,
+      "name": "PB14",
+      "port": "B",
+      "position": "53",
+      "signals": [
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_DATIN2",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_SDI",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SDMMC2_D0",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_MISO",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM12_CH1",
+          "peripheral": "TIM12"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH2N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH2N",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_DE",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_RTS",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "USART1_TX",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_DE",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_RTS",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "USB_OTG_HS_DM",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 15,
+      "name": "PB15",
+      "port": "B",
+      "position": "54",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI15",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI15",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI15",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_CKIN2",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_SDO",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "RTC_REFIN",
+          "peripheral": "RTC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SDMMC2_D1",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_MOSI",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM12_CH2",
+          "peripheral": "TIM12"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH3N",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH3N",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_CTS",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "USART1_RX",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "USB_OTG_HS_DP",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 8,
+      "name": "PD8",
+      "port": "D",
+      "position": "55",
+      "signals": [
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN3",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D13",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA13",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_SCK_B",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SPDIFRX1_IN1",
+          "peripheral": "SPDIFRX1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_TX",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 9,
+      "name": "PD9",
+      "port": "D",
+      "position": "56",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "DAC1_EXTI9",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN3",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D14",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA14",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_SD_B",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_RX",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 10,
+      "name": "PD10",
+      "port": "D",
+      "position": "57",
+      "signals": [
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKOUT",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D15",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA15",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B3",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_FS_B",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_CK",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 11,
+      "name": "PD11",
+      "port": "D",
+      "position": "58",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI11",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI11",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI11",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A16",
+          "peripheral": "FMC"
+        },
+        {
+          "kind": "system",
+          "name": "FMC_CLE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C4_SMBA",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM2_IN2",
+          "peripheral": "LPTIM2"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO0",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_SD_A",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_CTS",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_NSS",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 12,
+      "name": "PD12",
+      "port": "D",
+      "position": "59",
+      "signals": [
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A17",
+          "peripheral": "FMC"
+        },
+        {
+          "kind": "system",
+          "name": "FMC_ALE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C4_SCL",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "LPTIM1_IN1",
+          "peripheral": "LPTIM1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPTIM2_IN1",
+          "peripheral": "LPTIM2"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO1",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_FS_A",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH1",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_DE",
+          "peripheral": "USART3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_RTS",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fh"
+      },
+      "type": "io"
+    },
+    {
+      "index": 13,
+      "name": "PD13",
+      "port": "D",
+      "position": "60",
+      "signals": [
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_A18",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C4_SDA",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "LPTIM1_OUT",
+          "peripheral": "LPTIM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO3",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_SCK_A",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH2",
+          "peripheral": "TIM4"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fh"
+      },
+      "type": "io"
+    },
+    {
+      "index": 14,
+      "name": "PD14",
+      "port": "D",
+      "position": "61",
+      "signals": [
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D0",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA0",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_MCLK_B",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH3",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART8_CTS",
+          "peripheral": "UART8"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 15,
+      "name": "PD15",
+      "port": "D",
+      "position": "62",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI15",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI15",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI15",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_MCLK_A",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH4",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART8_DE",
+          "peripheral": "UART8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART8_RTS",
+          "peripheral": "UART8"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 6,
+      "name": "PC6",
+      "port": "C",
+      "position": "63",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D0",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "DFSDM1_CKIN3",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FMC_NWAIT",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "HRTIM_CHA1",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_MCK",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_HSYNC",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SDMMC1_D0DIR",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D6",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SDMMC2_D6",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "kind": "system",
+          "name": "SWPMI1_IO",
+          "peripheral": "SWPMI1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH1",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH1",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART6_TX",
+          "peripheral": "USART6"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 7,
+      "name": "PC7",
+      "port": "C",
+      "position": "64",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D1",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRGIO",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "DFSDM1_DATIN3",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FMC_NE1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "HRTIM_CHA2",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_MCK",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G6",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SDMMC1_D123DIR",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D7",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SDMMC2_D7",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "SWPMI1_TX",
+          "peripheral": "SWPMI1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH2",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH2",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART6_RX",
+          "peripheral": "USART6"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 8,
+      "name": "PC8",
+      "port": "C",
+      "position": "65",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D2",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED1",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FMC_NCE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FMC_NE2",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "HRTIM_CHB1",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D0",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "SWPMI1_RX",
+          "peripheral": "SWPMI1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH3",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH3",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART5_DE",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART5_RTS",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART6_CK",
+          "peripheral": "USART6"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 9,
+      "name": "PC9",
+      "port": "C",
+      "position": "66",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "DAC1_EXTI9",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D3",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C3_SDA",
+          "peripheral": "I2C3"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S_CKIN",
+          "peripheral": "I2S"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B2",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "LTDC_G3",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO0",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "RCC_MCO_2",
+          "peripheral": "RCC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D1",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "SWPMI1_SUSPEND",
+          "peripheral": "SWPMI1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH4",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_CH4",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART5_CTS",
+          "peripheral": "UART5"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fh"
+      },
+      "type": "io"
+    },
+    {
+      "index": 8,
+      "name": "PA8",
+      "port": "A",
+      "position": "67",
+      "signals": [
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_CHB2",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C3_SCL",
+          "peripheral": "I2C3"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "LTDC_B3",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R6",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "RCC_MCO_1",
+          "peripheral": "RCC"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH1",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "TIM8_BKIN2",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "TIM8_BKIN2_COMP1",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "TIM8_BKIN2_COMP2",
+          "peripheral": "TIM8"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "UART7_RX",
+          "peripheral": "UART7"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_CK",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_FS_SOF",
+          "peripheral": "USB_OTG_FS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fh"
+      },
+      "type": "io"
+    },
+    {
+      "index": 9,
+      "name": "PA9",
+      "port": "A",
+      "position": "68",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "DAC1_EXTI9",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D0",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TX_ER",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_CHC1",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C3_SMBA",
+          "peripheral": "I2C3"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_CK",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPUART1_TX",
+          "peripheral": "LPUART1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R5",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_SCK",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH2",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_TX",
+          "peripheral": "USART1"
+        },
+        {
+          "kind": "system",
+          "name": "USB_OTG_FS_VBUS",
+          "peripheral": "USB_OTG_FS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 10,
+      "name": "PA10",
+      "port": "A",
+      "position": "69",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D1",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_CHC2",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPUART1_RX",
+          "peripheral": "LPUART1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B1",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "LTDC_B4",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "MDIOS_MDIO",
+          "peripheral": "MDIOS"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH3",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_RX",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_FS_ID",
+          "peripheral": "USB_OTG_FS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 11,
+      "name": "PA11",
+      "port": "A",
+      "position": "70",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI11",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI11",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI11",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN1_RX",
+          "peripheral": "FDCAN1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_CHD1",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_WS",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPUART1_CTS",
+          "peripheral": "LPUART1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R4",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_NSS",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_CH4",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "UART4_RX",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_CTS",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_NSS",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_FS_DM",
+          "peripheral": "USB_OTG_FS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 12,
+      "name": "PA12",
+      "port": "A",
+      "position": "71",
+      "signals": [
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN1_TX",
+          "peripheral": "FDCAN1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_CHD2",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_CK",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPUART1_DE",
+          "peripheral": "LPUART1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "LPUART1_RTS",
+          "peripheral": "LPUART1"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R5",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI2_FS_B",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_SCK",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM1_ETR",
+          "peripheral": "TIM1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "UART4_TX",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_DE",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_RTS",
+          "peripheral": "USART1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_FS_DP",
+          "peripheral": "USB_OTG_FS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_u"
+      },
+      "type": "io"
+    },
+    {
+      "index": 13,
+      "label": "PA13 (JTMS/SWDIO)",
+      "name": "PA13",
+      "port": "A",
+      "position": "72",
+      "signals": [
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_JTMS-SWDIO",
+          "peripheral": "DEBUG"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VCAP",
+      "position": "73",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VSS",
+      "position": "74",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VDD",
+      "position": "75",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "index": 14,
+      "label": "PA14 (JTCK/SWCLK)",
+      "name": "PA14",
+      "port": "A",
+      "position": "76",
+      "signals": [
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_JTCK-SWCLK",
+          "peripheral": "DEBUG"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 15,
+      "label": "PA15 (JTDI)",
+      "name": "PA15",
+      "port": "A",
+      "position": "77",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI15",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI15",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI15",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "CEC",
+          "peripheral": "CEC"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_JTDI",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_FLT1",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_WS",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_WS",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_NSS",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_NSS",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "SPI6_NSS",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH1",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_ETR",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_DE",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_RTS",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "UART7_TX",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 10,
+      "name": "PC10",
+      "port": "C",
+      "position": "78",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D8",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN5",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_EEV1",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_CK",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_R2",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK1_IO1",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D2",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_SCK",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_TX",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_TX",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 11,
+      "name": "PC11",
+      "port": "C",
+      "position": "79",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "ADC1_EXTI11",
+          "peripheral": "ADC1"
+        },
+        {
+          "kind": "system",
+          "name": "ADC2_EXTI11",
+          "peripheral": "ADC2"
+        },
+        {
+          "kind": "system",
+          "name": "ADC3_EXTI11",
+          "peripheral": "ADC3"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D4",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN5",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_FLT2",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_SDI",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "QUADSPI_BK2_NCS",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D3",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_MISO",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_RX",
+          "peripheral": "UART4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_RX",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 12,
+      "name": "PC12",
+      "port": "C",
+      "position": "80",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D9",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED3",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_EEV2",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_SDO",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_CK",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_MOSI",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART5_TX",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART3_CK",
+          "peripheral": "USART3"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 0,
+      "name": "PD0",
+      "port": "D",
+      "position": "81",
+      "signals": [
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN6",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN1_RX",
+          "peripheral": "FDCAN1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D2",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA2",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_SCK_A",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_RX",
+          "peripheral": "UART4"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 1,
+      "name": "PD1",
+      "port": "D",
+      "position": "82",
+      "signals": [
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN6",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN1_TX",
+          "peripheral": "FDCAN1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_D3",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_DA3",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_SD_A",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_TX",
+          "peripheral": "UART4"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 2,
+      "name": "PD2",
+      "port": "D",
+      "position": "83",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D11",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_TRACED2",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_CMD",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_ETR",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART5_RX",
+          "peripheral": "UART5"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 3,
+      "name": "PD3",
+      "port": "D",
+      "position": "84",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D5",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKOUT",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_CLK",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_CK",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_G7",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_SCK",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_CTS",
+          "peripheral": "USART2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_NSS",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 4,
+      "name": "PD4",
+      "port": "D",
+      "position": "85",
+      "signals": [
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NOE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_FLT3",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI3_FS_A",
+          "peripheral": "SAI3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_DE",
+          "peripheral": "USART2"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_RTS",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 5,
+      "name": "PD5",
+      "port": "D",
+      "position": "86",
+      "signals": [
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NWE",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_EEV3",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_TX",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 6,
+      "name": "PD6",
+      "port": "D",
+      "position": "87",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D10",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN4",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "DFSDM1_DATIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NWAIT",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S3_SDO",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B2",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "SAI1_D1",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SAI1_SD_A",
+          "peripheral": "SAI1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI4_D1",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SAI4_SD_A",
+          "peripheral": "SAI4"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "SDMMC2_CK",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI3_MOSI",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_RX",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 7,
+      "name": "PD7",
+      "port": "D",
+      "position": "88",
+      "signals": [
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "DFSDM1_CKIN1",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN4",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NE1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_SDO",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "SDMMC2_CMD",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SPDIFRX1_IN0",
+          "peripheral": "SPDIFRX1"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_MOSI",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART2_CK",
+          "peripheral": "USART2"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 3,
+      "label": "PB3 (JTDO/TRACESWO)",
+      "name": "PB3",
+      "port": "B",
+      "position": "89",
+      "signals": [
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "CRS_SYNC",
+          "peripheral": "CRS"
+        },
+        {
+          "af": 0,
+          "kind": "af",
+          "name": "DEBUG_JTDO-SWO",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "HRTIM_FLT4",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_CK",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_CK",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SDMMC2_D2",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_SCK",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_SCK",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_SCK",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM2_CH2",
+          "peripheral": "TIM2"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "UART7_RX",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 4,
+      "label": "PB4 (NJTRST)",
+      "name": "PB4",
+      "port": "B",
+      "position": "90",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "DEBUG_JTRST",
+          "peripheral": "DEBUG"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "HRTIM_EEV6",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_SDI",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "I2S2_WS",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2S3_SDI",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "SDMMC2_D3",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_MISO",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "SPI2_NSS",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "SPI3_MISO",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_MISO",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM16_BKIN",
+          "peripheral": "TIM16"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH1",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "UART7_TX",
+          "peripheral": "UART7"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 5,
+      "name": "PB5",
+      "port": "B",
+      "position": "91",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D10",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_PPS_OUT",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN2_RX",
+          "peripheral": "FDCAN2"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDCKE1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "HRTIM_EEV7",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C1_SMBA",
+          "peripheral": "I2C1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2C4_SMBA",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S1_SDO",
+          "peripheral": "I2S1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "I2S3_SDO",
+          "peripheral": "I2S3"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI1_MOSI",
+          "peripheral": "SPI1"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "SPI3_MOSI",
+          "peripheral": "SPI3"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "SPI6_MOSI",
+          "peripheral": "SPI6"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM17_BKIN",
+          "peripheral": "TIM17"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM3_CH2",
+          "peripheral": "TIM3"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "UART5_RX",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "USB_OTG_HS_ULPI_D7",
+          "peripheral": "USB_OTG_HS"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT"
+      },
+      "type": "io"
+    },
+    {
+      "index": 6,
+      "name": "PB6",
+      "port": "B",
+      "position": "92",
+      "signals": [
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "CEC",
+          "peripheral": "CEC"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D5",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "DFSDM1_DATIN5",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN2_TX",
+          "peripheral": "FDCAN2"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_SDNE1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "HRTIM_EEV8",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C1_SCL",
+          "peripheral": "I2C1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2C4_SCL",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "LPUART1_TX",
+          "peripheral": "LPUART1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "QUADSPI_BK1_NCS",
+          "peripheral": "QUADSPI"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM16_CH1N",
+          "peripheral": "TIM16"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH1",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "UART5_TX",
+          "peripheral": "UART5"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_TX",
+          "peripheral": "USART1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_f"
+      },
+      "type": "io"
+    },
+    {
+      "index": 7,
+      "name": "PB7",
+      "port": "B",
+      "position": "93",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_VSYNC",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "DFSDM1_CKIN5",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NL",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "HRTIM_EEV9",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C1_SDA",
+          "peripheral": "I2C1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2C4_SDA",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "LPUART1_RX",
+          "peripheral": "LPUART1"
+        },
+        {
+          "kind": "system",
+          "name": "PWR_PVD_IN",
+          "peripheral": "PWR"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM17_CH1N",
+          "peripheral": "TIM17"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH2",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "USART1_RX",
+          "peripheral": "USART1"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fa"
+      },
+      "type": "io"
+    },
+    {
+      "name": "BOOT0",
+      "position": "94",
+      "signals": [],
+      "type": "boot"
+    },
+    {
+      "index": 8,
+      "name": "PB8",
+      "port": "B",
+      "position": "95",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D6",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_CKIN7",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "ETH_TXD3",
+          "peripheral": "ETH"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN1_RX",
+          "peripheral": "FDCAN1"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C1_SCL",
+          "peripheral": "I2C1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2C4_SCL",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B6",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "SDMMC1_CKIN",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D4",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SDMMC2_D4",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM16_CH1",
+          "peripheral": "TIM16"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH3",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_RX",
+          "peripheral": "UART4"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fh"
+      },
+      "type": "io"
+    },
+    {
+      "index": 9,
+      "name": "PB9",
+      "port": "B",
+      "position": "96",
+      "signals": [
+        {
+          "kind": "system",
+          "name": "DAC1_EXTI9",
+          "peripheral": "DAC1"
+        },
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D7",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "DFSDM1_DATIN7",
+          "peripheral": "DFSDM1"
+        },
+        {
+          "af": 9,
+          "kind": "af",
+          "name": "FDCAN1_TX",
+          "peripheral": "FDCAN1"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "I2C1_SDA",
+          "peripheral": "I2C1"
+        },
+        {
+          "af": 6,
+          "kind": "af",
+          "name": "I2C4_SDA",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 11,
+          "kind": "af",
+          "name": "I2C4_SMBA",
+          "peripheral": "I2C4"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "I2S2_WS",
+          "peripheral": "I2S2"
+        },
+        {
+          "af": 14,
+          "kind": "af",
+          "name": "LTDC_B7",
+          "peripheral": "LTDC"
+        },
+        {
+          "af": 7,
+          "kind": "af",
+          "name": "SDMMC1_CDIR",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "SDMMC1_D5",
+          "peripheral": "SDMMC1"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SDMMC2_D5",
+          "peripheral": "SDMMC2"
+        },
+        {
+          "af": 5,
+          "kind": "af",
+          "name": "SPI2_NSS",
+          "peripheral": "SPI2"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "TIM17_CH1",
+          "peripheral": "TIM17"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_CH4",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART4_TX",
+          "peripheral": "UART4"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_fh"
+      },
+      "type": "io"
+    },
+    {
+      "index": 0,
+      "name": "PE0",
+      "port": "E",
+      "position": "97",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D2",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NBL0",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "HRTIM_SCIN",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "LPTIM1_ETR",
+          "peripheral": "LPTIM1"
+        },
+        {
+          "af": 4,
+          "kind": "af",
+          "name": "LPTIM2_ETR",
+          "peripheral": "LPTIM2"
+        },
+        {
+          "af": 10,
+          "kind": "af",
+          "name": "SAI2_MCLK_A",
+          "peripheral": "SAI2"
+        },
+        {
+          "af": 2,
+          "kind": "af",
+          "name": "TIM4_ETR",
+          "peripheral": "TIM4"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART8_RX",
+          "peripheral": "UART8"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "index": 1,
+      "name": "PE1",
+      "port": "E",
+      "position": "98",
+      "signals": [
+        {
+          "af": 13,
+          "kind": "af",
+          "name": "DCMI_D3",
+          "peripheral": "DCMI"
+        },
+        {
+          "af": 12,
+          "kind": "af",
+          "name": "FMC_NBL1",
+          "peripheral": "FMC"
+        },
+        {
+          "af": 3,
+          "kind": "af",
+          "name": "HRTIM_SCOUT",
+          "peripheral": "HRTIM"
+        },
+        {
+          "af": 1,
+          "kind": "af",
+          "name": "LPTIM1_IN2",
+          "peripheral": "LPTIM1"
+        },
+        {
+          "af": 8,
+          "kind": "af",
+          "name": "UART8_TX",
+          "peripheral": "UART8"
+        },
+        {
+          "kind": "gpio",
+          "modes": [
+            "input",
+            "output",
+            "analog",
+            "eventout",
+            "exti"
+          ],
+          "name": "GPIO"
+        }
+      ],
+      "traits": {
+        "fiveVoltTolerant": true,
+        "ioStructure": "FT_h"
+      },
+      "type": "io"
+    },
+    {
+      "name": "VSS",
+      "position": "99",
+      "signals": [],
+      "type": "power"
+    },
+    {
+      "name": "VDD",
+      "position": "100",
+      "signals": [],
+      "type": "power"
+    }
+  ],
+  "schema": "pinmapr/device-1",
+  "source": {
+    "commit": "45c04599e2e0a788c5ed9b6218dc5a28a36041f7",
+    "dataset": "STMicroelectronics/STM32_open_pin_data",
+    "files": [
+      "mcu/STM32H743VGTx.xml",
+      "mcu/IP/GPIO-STM32H747_gpio_v1_0_Modes.xml"
+    ],
+    "license": "BSD-3-Clause",
+    "patches": [
+      "h743-io-structure",
+      "stm32h7-peripheral-rules"
+    ]
+  },
+  "vendor": "st"
+}

@@ -11,3 +11,4 @@ dist/
 .pnpm-store/
 *.md
 .devcontainer/devcontainer-lock.json
+.cache/

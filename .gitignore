@@ -8,3 +8,4 @@ coverage/
 *.vsix
 .DS_Store
 /tmp/
+.cache/

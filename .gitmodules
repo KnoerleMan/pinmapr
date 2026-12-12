@@ -1,0 +1,3 @@
+[submodule "sources/STM32_open_pin_data"]
+	path = sources/STM32_open_pin_data
+	url = https://github.com/STMicroelectronics/STM32_open_pin_data.git

@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { packageName } from '../src/index';
+import { hashInputs, sha256Hex } from '../src/index';
 
-describe('@pinmapr/core', () => {
-  it('exports its name', () => {
-    expect(packageName).toBe('@pinmapr/core');
+describe('hash', () => {
+  it('computes sha256 of strings as UTF-8', () => {
+    expect(sha256Hex('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    expect(sha256Hex('Knörle')).toBe(sha256Hex(new TextEncoder().encode('Knörle')));
+  });
+
+  it('hashes inputs independent of key order', () => {
+    expect(hashInputs({ a: '1', b: '2' })).toBe(hashInputs({ b: '2', a: '1' }));
+    expect(hashInputs({ a: '12', b: '' })).not.toBe(hashInputs({ a: '1', b: '2' }));
   });
 });

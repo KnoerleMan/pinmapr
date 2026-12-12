@@ -1,0 +1,7 @@
+# Import configuration for the stm32h7 pack (read by packages/vendors/scripts/import-stm32.ts).
+# Bump `version` (YYYY.MM.patch) whenever the generated data changes.
+pack: stm32h7
+version: 2026.12.0
+source: sources/STM32_open_pin_data
+include:
+  - STM32H743*
