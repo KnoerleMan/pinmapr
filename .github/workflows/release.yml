@@ -31,7 +31,7 @@ jobs:
         env:
           PINMAPR_BIN: ${{ github.workspace }}/packages/cli/dist/bin/pinmapr-linux-x64
       - name: Build the VSIX (if the extension package provides it)
-        run: pnpm --filter @pinmapr/vscode --if-present run package
+        run: pnpm --filter pinmapr-vscode --if-present run package
       - run: pnpm release:assets
       - uses: actions/upload-artifact@v4
         with:

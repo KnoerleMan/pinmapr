@@ -12,3 +12,23 @@ describe('hash', () => {
     expect(hashInputs({ a: '12', b: '' })).not.toBe(hashInputs({ a: '1', b: '2' }));
   });
 });
+
+describe('newBoardText', () => {
+  it('is a valid board without diagnostics', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const { integrityOf, newBoardText, validateBoard } = await import('../src/index');
+    const deviceText = readFileSync(
+      join(import.meta.dirname, '../../../examples/sensorboard/.pinmapr/devices/STM32H743ZITx.json'),
+      'utf8',
+    );
+    const boardText = newBoardText({
+      name: 'new-board',
+      part: 'STM32H743ZITx',
+      pack: 'stm32h7@2026.12.0',
+      integrity: integrityOf(deviceText),
+      designator: 'U1',
+    });
+    expect(validateBoard({ boardText, boardFile: 'b', deviceText }).diagnostics).toEqual([]);
+  });
+});

@@ -22,7 +22,8 @@
     "crosscheck:zephyr": "tsx packages/vendors/scripts/crosscheck-zephyr.ts data/stm32h7",
     "compile": "pnpm --filter @pinmapr/cli run compile",
     "test:exe": "vitest run packages/cli",
-    "release:assets": "tsx scripts/release-assets.ts"
+    "release:assets": "tsx scripts/release-assets.ts",
+    "test:integration": "pnpm --filter pinmapr-vscode run test:integration"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

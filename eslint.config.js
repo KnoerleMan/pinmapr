@@ -5,7 +5,15 @@ import globals from 'globals';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', 'sources/**', 'data/**', '.pnpm-store/**', '**/.vscode-test/**', '**/*.svelte'],
+    ignores: [
+      '**/dist/**',
+      '**/dist-test/**',
+      'sources/**',
+      'data/**',
+      '.pnpm-store/**',
+      '**/.vscode-test/**',
+      '**/*.svelte',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

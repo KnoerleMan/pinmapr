@@ -1,10 +1,147 @@
 {
-  "name": "@pinmapr/vscode",
-  "version": "0.0.0",
+  "name": "pinmapr-vscode",
+  "displayName": "PinmapR",
+  "description": "Pin planning for microcontroller boards: validation, completion, quick fixes and a visual editor for *.pinmap.yaml board files.",
+  "version": "0.1.0",
+  "publisher": "pinmapr",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "exports": {
-    ".": "./src/index.ts"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KnoerleMan/pinmapr.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "pinout",
+    "stm32",
+    "microcontroller",
+    "gpio",
+    "pin planning"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.pinmap.yaml",
+    "onLanguage:yaml"
+  ],
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "External generator commands from pinmapr.codegen.yaml run only in trusted workspaces."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pinmapr.validate",
+        "title": "Validate",
+        "category": "PinmapR"
+      },
+      {
+        "command": "pinmapr.generate",
+        "title": "Generate",
+        "category": "PinmapR"
+      },
+      {
+        "command": "pinmapr.openVisualEditor",
+        "title": "Open Visual Editor",
+        "category": "PinmapR",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "pinmapr.openTextEditor",
+        "title": "Open Text Editor",
+        "category": "PinmapR",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "pinmapr.newBoard",
+        "title": "New Board",
+        "category": "PinmapR"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "pinmapr.openVisualEditor",
+          "when": "resourceFilename =~ /\\.pinmap\\.yaml$/ && activeEditor == workbench.editors.files.textFileEditor",
+          "group": "navigation"
+        },
+        {
+          "command": "pinmapr.openTextEditor",
+          "when": "activeCustomEditorId == pinmapr.boardEditor",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "pinmapr.openVisualEditor",
+          "when": "resourceFilename =~ /\\.pinmap\\.yaml$/",
+          "group": "navigation@9"
+        },
+        {
+          "command": "pinmapr.generate",
+          "when": "resourceFilename =~ /\\.pinmap\\.yaml$/",
+          "group": "navigation@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pinmapr.openTextEditor",
+          "when": "activeCustomEditorId == pinmapr.boardEditor"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PinmapR",
+      "properties": {
+        "pinmapr.dataPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Local data packs: a pack folder, a pack zip (release asset) or a folder containing either. Absolute or relative to the first workspace folder. Used by **PinmapR: New Board**."
+        },
+        "pinmapr.dataRepo": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Repository with the data packs as release assets, e.g. `owner/pinmapr` (GitHub) or a git URL (Azure Repos). Used when a device is not in `#pinmapr.dataPath#`."
+        },
+        "pinmapr.codegenConfig": {
+          "type": "string",
+          "default": "pinmapr.codegen.yaml",
+          "scope": "resource",
+          "markdownDescription": "Code generation configuration, relative to the project root (the folder with `.pinmapr/`)."
+        }
+      }
+    },
+    "yamlValidation": [
+      {
+        "fileMatch": "*.pinmap.yaml",
+        "url": "./dist/schemas/board-1.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "test:integration": "tsx scripts/build.ts && tsx scripts/test-integration.ts"
+  },
+  "dependencies": {
+    "@pinmapr/codegen": "workspace:*",
+    "@pinmapr/core": "workspace:*",
+    "@pinmapr/model": "workspace:*",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "3.1.0",
+    "mocha": "11.8.0"
   }
 }

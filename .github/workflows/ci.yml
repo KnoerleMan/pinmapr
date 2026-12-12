@@ -30,6 +30,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: VS Code extension integration tests (xvfb)
+        run: pnpm test:integration
       - name: Compile standalone executables (bun build --compile, cross-compiled)
         run: pnpm compile
       - name: CLI tests against the Linux x64 executable

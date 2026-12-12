@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import type { Command } from 'commander';
 import { parse } from 'yaml';
-import { deviceSha256, devicePath, integrityOf, parseDevice, validateBoard } from '@pinmapr/core';
+import {
+  devicePath,
+  packOfDeviceText,
+  packRef,
+  integrityOf,
+  parseDevice,
+  validateBoard,
+} from '@pinmapr/core';
 import { compareHeaders, formatComparison, parseHeaderPins } from '@pinmapr/codegen';
 import { checkProfile, guessProfile, importCsv, ImportError, profileToYaml } from '@pinmapr/tabular';
 import { CliError, displayPath, findProjectRoot, readText, writeText, type CliIO } from '../io';
@@ -79,11 +86,8 @@ export function registerMigrate(program: Command, io: CliIO, setExit: (code: num
       let pack = options.pack;
       const packDir = options.from ?? io.env['PINMAPR_DATA'];
       if (!pack && packDir) {
-        const hash = deviceSha256(deviceText);
-        const hit = findPacks(resolve(io.cwd, packDir)).find((p) =>
-          p.pack.devices.some((d) => d.sha256 === hash),
-        );
-        if (hit) pack = `${hit.pack.name}@${hit.pack.version}`;
+        const hit = packOfDeviceText(findPacks(resolve(io.cwd, packDir)), deviceText);
+        if (hit) pack = packRef(hit.pack);
       }
       if (!pack) {
         throw new CliError(

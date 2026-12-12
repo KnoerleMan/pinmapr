@@ -13,7 +13,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 | M6 – Migration | done |
 | M7 – Reports | done |
 | M8 – Standalone executables and release | done |
-| M9 – Extension skeleton and text editor support | open |
+| M9 – Extension skeleton and text editor support | done |
 | M10 – Visual editor | open |
 | M11 – Code preview | open |
 | M12 – Data packs from the extension | open |
@@ -54,6 +54,12 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   linux-arm64), the CLI suite passes against `pinmapr-linux-x64` and `pinmapr.cjs` locally and runs
   without Node on `PATH`; zipped data packs usable directly with `pack add --from`; release assets
   with `SHA256SUMS` (`pnpm release:assets`), draft-release workflow; README quick start.
+- M9: VS Code extension `pinmapr-vscode`: diagnostics (on open, debounced on change), completion of
+  pins (with status) and functions, hover with pin details, quick fixes (move to free pin, add `init`,
+  ignore with reason), commands Validate / Generate / Open Visual Editor / New Board, settings
+  `pinmapr.dataPath`, `pinmapr.dataRepo`, `pinmapr.codegenConfig`. 9 integration tests in VS Code 1.100
+  under xvfb (`pnpm test:integration`), unit tests for the language logic. F5 debugging via
+  `.vscode/launch.json`.
 
 ## Known gaps
 

@@ -41,6 +41,10 @@ stages:
             displayName: Test
           - script: pnpm build
             displayName: Build
+          - script: sudo apt-get install -y xvfb
+            displayName: Install xvfb
+          - script: pnpm test:integration
+            displayName: VS Code extension integration tests (xvfb)
           - script: pnpm compile
             displayName: Compile standalone executables
           - script: pnpm test:exe
@@ -97,7 +101,7 @@ stages:
           - script: corepack enable
           - script: pnpm install --frozen-lockfile
           - script: pnpm build && pnpm compile
-          - script: pnpm --filter @pinmapr/vscode --if-present run package
+          - script: pnpm --filter pinmapr-vscode --if-present run package
           - script: pnpm release:assets
           # Assets are kept as a pipeline artifact; publishing them is a manual decision of the owner.
           - publish: dist/release

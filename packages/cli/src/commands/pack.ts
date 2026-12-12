@@ -1,17 +1,21 @@
 import { join, resolve } from 'node:path';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { unzipSync } from 'fflate';
 import type { Command } from 'commander';
 import { parse } from 'yaml';
-import type { Pack } from '@pinmapr/model';
 import {
   DEVICE_DIR,
   devicePath,
-  editBoard,
+  findPackDevice,
   integrityOf,
+  packFromReader,
+  packsFromZip,
   parseDevice,
+  readPackDevice,
   deviceSha256,
+  updateBoardDevice,
   DeviceError,
+  PackError,
+  type PackSource,
 } from '@pinmapr/core';
 import {
   CliError,
@@ -24,57 +28,34 @@ import {
   type CliIO,
 } from '../io';
 
-export interface PackSource {
-  /** Where the pack came from (folder or zip), for messages. */
-  location: string;
-  pack: Pack;
-  /** Read a file of the pack by its path relative to `pack.yaml`. */
-  read: (file: string) => string | undefined;
-}
-
 function folderPack(dir: string): PackSource | undefined {
   if (!isDir(dir)) return undefined;
-  const text = readText(join(dir, 'pack.yaml'));
-  if (text === undefined) return undefined;
-  return { location: dir, pack: parse(text) as Pack, read: (file) => readText(join(dir, file)) };
+  return packFromReader(dir, (file) => readText(join(dir, file)));
 }
 
-/** Packs in a zip (release asset): `pack.yaml` at the root or in one top-level folder per pack. */
 function zipPacks(path: string): PackSource[] {
-  let entries: Record<string, Uint8Array>;
-  try {
-    entries = unzipSync(new Uint8Array(readFileSync(path)));
-  } catch (e) {
-    throw new CliError(`${path} is not a valid zip file (${(e as Error).message}).`);
-  }
-  const decoder = new TextDecoder();
-  return Object.keys(entries)
-    .filter((name) => name === 'pack.yaml' || name.endsWith('/pack.yaml'))
-    .sort()
-    .map((manifest) => {
-      const prefix = manifest.slice(0, -'pack.yaml'.length);
-      const read = (file: string) => {
-        const bytes = entries[prefix + file];
-        return bytes ? decoder.decode(bytes) : undefined;
-      };
-      return { location: `${path}:${prefix}`, pack: parse(read('pack.yaml')!) as Pack, read };
-    });
+  return packsFromZip(new Uint8Array(readFileSync(path)), path);
 }
 
 /** Packs at `path`: a zip, a pack folder (`pack.yaml`) or a folder of pack folders or zips. */
 export function findPacks(path: string): PackSource[] {
-  if (path.toLowerCase().endsWith('.zip')) return zipPacks(path);
-  const direct = folderPack(path);
-  if (direct) return [direct];
-  if (!isDir(path)) return [];
-  return readdirSync(path)
-    .sort()
-    .flatMap((name) => {
-      const child = join(path, name);
-      if (name.toLowerCase().endsWith('.zip')) return zipPacks(child);
-      const p = folderPack(child);
-      return p ? [p] : [];
-    });
+  try {
+    if (path.toLowerCase().endsWith('.zip')) return zipPacks(path);
+    const direct = folderPack(path);
+    if (direct) return [direct];
+    if (!isDir(path)) return [];
+    return readdirSync(path)
+      .sort()
+      .flatMap((name) => {
+        const child = join(path, name);
+        if (name.toLowerCase().endsWith('.zip')) return zipPacks(child);
+        const p = folderPack(child);
+        return p ? [p] : [];
+      });
+  } catch (e) {
+    if (e instanceof PackError) throw new CliError(e.message);
+    throw e;
+  }
 }
 
 export function packSourceDir(io: CliIO, from: string | undefined): string {
@@ -116,39 +97,24 @@ export function registerPack(program: Command, io: CliIO, setExit: (code: number
       const packs = findPacks(packSourceDir(io, options.from));
       const root = options.root ? resolve(io.cwd, options.root) : findProjectRoot(io.cwd);
       for (const wanted of parts) {
-        const hit = packs
-          .flatMap((p) => p.pack.devices.map((d) => ({ source: p, entry: d })))
-          .find((x) => x.entry.part.toLowerCase() === wanted.toLowerCase());
-        if (!hit)
-          throw new CliError(
-            `${wanted} is not in any data pack (${packs.map((p) => p.pack.name).join(', ') || 'none found'}).`,
-          );
-        const text = hit.source.read(hit.entry.file);
-        if (text === undefined)
-          throw new CliError(`${hit.entry.file} is missing in pack ${hit.source.pack.name}.`);
-        if (deviceSha256(text) !== hit.entry.sha256) {
-          throw new CliError(
-            `${hit.entry.file} does not match the sha256 in ${hit.source.pack.name}/pack.yaml; the pack is corrupt.`,
-          );
+        let device;
+        try {
+          device = readPackDevice(findPackDevice(packs, wanted));
+        } catch (e) {
+          if (e instanceof PackError) throw new CliError(e.message);
+          throw e;
         }
-        parseDevice(text, hit.entry.file);
-        const target = join(root, devicePath(hit.entry.part));
-        writeText(target, text);
-        const packRef = `${hit.source.pack.name}@${hit.source.pack.version}`;
-        io.stdout(`added ${hit.entry.part} from ${packRef} -> ${displayPath(io.cwd, target)}\n`);
-        io.stdout(`  integrity: ${integrityOf(text)}\n`);
+        const target = join(root, devicePath(device.part));
+        writeText(target, device.text);
+        io.stdout(`added ${device.part} from ${device.packRef} -> ${displayPath(io.cwd, target)}\n`);
+        io.stdout(`  integrity: ${device.integrity}\n`);
         for (const board of options.board ?? []) {
           const boardPath = resolve(io.cwd, board);
           const boardText = readText(boardPath);
           if (boardText === undefined) throw new CliError(`Board file not found: ${board}`, 2);
           const part = (parse(boardText) as { device?: { part?: string } } | null)?.device?.part;
-          if (part !== hit.entry.part) continue;
-          let updated = editBoard(boardText, { op: 'setDevice', field: 'pack', value: packRef }).text;
-          updated = editBoard(updated, {
-            op: 'setDevice',
-            field: 'integrity',
-            value: integrityOf(text),
-          }).text;
+          if (part !== device.part) continue;
+          const updated = updateBoardDevice(boardText, device);
           if (updated !== boardText) {
             writeText(boardPath, updated);
             io.stdout(`  updated ${displayPath(io.cwd, boardPath)}\n`);

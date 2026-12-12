@@ -1,0 +1,115 @@
+import * as vscode from 'vscode';
+import { Analyzer, BOARD_SELECTOR, isBoard } from './analysis';
+import { activeBoard, generate, newBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
+import { CodeActionProvider, CompletionProvider, HoverProvider } from './providers';
+
+/** API returned from `activate`, used by the integration tests. */
+export interface PinmaprApi {
+  analyzer: Analyzer;
+}
+
+export function activate(context: vscode.ExtensionContext): PinmaprApi {
+  const analyzer = new Analyzer();
+  const subs = context.subscriptions;
+  subs.push(analyzer);
+
+  subs.push(
+    vscode.languages.registerCompletionItemProvider(
+      BOARD_SELECTOR,
+      new CompletionProvider(analyzer),
+      ':',
+      ' ',
+    ),
+    vscode.languages.registerHoverProvider(BOARD_SELECTOR, new HoverProvider(analyzer)),
+    vscode.languages.registerCodeActionsProvider(BOARD_SELECTOR, new CodeActionProvider(analyzer), {
+      providedCodeActionKinds: CodeActionProvider.kinds,
+    }),
+  );
+
+  subs.push(
+    vscode.workspace.onDidOpenTextDocument((d) => analyzer.schedule(d, true)),
+    vscode.workspace.onDidChangeTextDocument((e) => analyzer.schedule(e.document)),
+    vscode.workspace.onDidCloseTextDocument((d) => isBoard(d.uri) && analyzer.forget(d)),
+  );
+  for (const d of vscode.workspace.textDocuments) analyzer.schedule(d, true);
+
+  // Vendored device files and the rule configuration influence every board.
+  const watcher = vscode.workspace.createFileSystemWatcher(
+    '**/{.pinmapr/devices/*.json,pinmapr.config.yaml}',
+  );
+  subs.push(
+    watcher,
+    watcher.onDidChange(() => analyzer.invalidateAll()),
+    watcher.onDidCreate(() => analyzer.invalidateAll()),
+    watcher.onDidDelete(() => analyzer.invalidateAll()),
+  );
+
+  const report = (e: unknown) => {
+    const message = e instanceof Error ? e.message : String(e);
+    output().appendLine(message);
+    void vscode.window.showErrorMessage(`PinmapR: ${message.split('\n')[0]}`);
+  };
+
+  subs.push(
+    vscode.commands.registerCommand('pinmapr.validate', async () => {
+      try {
+        const s = await validateWorkspace(analyzer);
+        const text = `PinmapR: ${s.boards} board(s), ${s.errors} error(s), ${s.warnings} warning(s).`;
+        if (s.errors) {
+          const choice = await vscode.window.showWarningMessage(text, 'Show Problems');
+          if (choice) await vscode.commands.executeCommand('workbench.actions.view.problems');
+        } else void vscode.window.showInformationMessage(text);
+        return s;
+      } catch (e) {
+        report(e);
+        return undefined;
+      }
+    }),
+    vscode.commands.registerCommand('pinmapr.generate', async (uri?: vscode.Uri) => {
+      try {
+        const board = uri ?? (await activeBoard());
+        if (!board) return undefined;
+        // External generator commands are code from the repository: only in trusted workspaces.
+        const s = await generate(analyzer, board, vscode.workspace.isTrusted);
+        for (const f of s.written) output().appendLine(`wrote     ${f}`);
+        for (const f of s.unchanged) output().appendLine(`unchanged ${f}`);
+        for (const f of s.skipped)
+          output().appendLine(`skipped   ${f} (external command; workspace not trusted)`);
+        void vscode.window.showInformationMessage(
+          `PinmapR: ${s.written.length} file(s) written, ${s.unchanged.length} unchanged` +
+            (s.skipped.length
+              ? `, ${s.skipped.length} external generator(s) skipped (untrusted workspace).`
+              : '.'),
+        );
+        return s;
+      } catch (e) {
+        report(e);
+        return undefined;
+      }
+    }),
+    vscode.commands.registerCommand('pinmapr.openVisualEditor', async (uri?: vscode.Uri) => {
+      const board = uri ?? (await activeBoard());
+      if (board) await vscode.commands.executeCommand('vscode.openWith', board, VIEW_TYPE);
+    }),
+    vscode.commands.registerCommand('pinmapr.openTextEditor', async (uri?: vscode.Uri) => {
+      const board = uri ?? (await activeBoard());
+      if (board) await vscode.commands.executeCommand('vscode.openWith', board, 'default');
+    }),
+    vscode.commands.registerCommand(
+      'pinmapr.newBoard',
+      async (input?: { folder?: vscode.Uri; part?: string; name?: string }) => {
+        try {
+          const uri = await newBoard(input);
+          if (uri) await vscode.window.showTextDocument(uri);
+          return uri;
+        } catch (e) {
+          report(e);
+          return undefined;
+        }
+      },
+    ),
+  );
+  return { analyzer };
+}
+
+export function deactivate(): void {}

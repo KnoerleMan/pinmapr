@@ -1,5 +1,5 @@
 import { Value, type ValueError } from '@sinclair/typebox/value';
-import { Board, type BoardGroup, type BoardSignal } from '@pinmapr/model';
+import { Board, BOARD_SCHEMA_ID, type BoardGroup, type BoardSignal } from '@pinmapr/model';
 import type { Diagnostic } from './diagnostics';
 import { SourceDoc, type YamlPath } from './yaml-doc';
 
@@ -109,4 +109,38 @@ function usableBoard(raw: unknown, broken: string[][]): Board | undefined {
     delete board.defaults;
   if (raw['reserved'] !== undefined && !isObject(raw['reserved'])) delete board.reserved;
   return board;
+}
+
+export interface NewBoard {
+  name: string;
+  part: string;
+  pack: string;
+  integrity: string;
+  designator?: string;
+}
+
+/** Text of a new, empty board file (valid, no diagnostics). */
+export function newBoardText(b: NewBoard): string {
+  return [
+    `schema: ${BOARD_SCHEMA_ID}`,
+    '',
+    'board:',
+    `  name: ${b.name}`,
+    ...(b.designator ? [`  designator: ${b.designator}`] : []),
+    '',
+    'device:',
+    `  part: ${b.part}`,
+    `  pack: ${b.pack}`,
+    `  integrity: ${b.integrity}`,
+    '',
+    'defaults:',
+    '  pull: none',
+    '  speed: low',
+    '  output: push-pull',
+    '',
+    'reserved: {}',
+    '',
+    'groups: {}',
+    '',
+  ].join('\n');
 }

@@ -13,3 +13,4 @@ dist/
 .devcontainer/devcontainer-lock.json
 .cache/
 **/.pinmapr/
+dist-test/

@@ -3,21 +3,18 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import type { Command } from 'commander';
-import { stableStringify, type Context, type Generator } from '@pinmapr/model';
+import type { Generator } from '@pinmapr/model';
 import {
   BUILTIN_TEMPLATES,
-  buildContext,
   CodegenConfigError,
-  ContextError,
-  createEngine,
+  generateAll,
+  GenerateError,
   generatorName,
   parseCodegenConfig,
-  renderTemplate,
-  TemplateError,
-  templateHashInputs,
+  type GenerateHost,
 } from '@pinmapr/codegen';
 import { CliError, displayPath, readText, toLf, writeText, type CliIO } from '../io';
-import { loadProject, type Project } from '../project';
+import { loadProject } from '../project';
 import { formatText } from '../format';
 
 export const CODEGEN_FILE = 'pinmapr.codegen.yaml';
@@ -35,21 +32,6 @@ export interface GeneratedFile {
 }
 
 const quote = (path: string) => `"${path}"`;
-
-function contextFor(project: Project, extra: Record<string, string>): Context {
-  try {
-    return buildContext({
-      result: project.result,
-      boardFile: basename(project.boardPath),
-      boardText: project.boardText,
-      deviceText: project.deviceText ?? '',
-      extraInputs: extra,
-    });
-  } catch (e) {
-    if (e instanceof ContextError) throw new CliError(e.message);
-    throw e;
-  }
-}
 
 /** Run every generator and return the generated content (nothing is written). */
 export function runGenerators(io: CliIO, configPath: string, options: GenerateOptions): GeneratedFile[] {
@@ -70,60 +52,56 @@ export function runGenerators(io: CliIO, configPath: string, options: GenerateOp
     );
     throw new CliError(`${project.boardFile} has errors; nothing generated.`);
   }
-  const engine = createEngine();
-  const files: GeneratedFile[] = [];
   const scratch = mkdtempSync(join(tmpdir(), 'pinmapr-gen-'));
-  try {
-    for (const generator of config.generators) {
-      const path = resolve(baseDir, generator.output);
-      const userOptions = generator.options ?? {};
-      if (generator.template !== undefined) {
-        const builtin = BUILTIN_TEMPLATES[generator.template];
-        const source = builtin ?? readText(resolve(baseDir, generator.template));
-        if (source === undefined) {
-          throw new CliError(
-            `${generatorName(generator)}: template '${generator.template}' is neither built-in (${Object.keys(BUILTIN_TEMPLATES).join(', ')}) nor a file.`,
-            2,
-          );
-        }
-        const context = contextFor(project, templateHashInputs(source, userOptions));
-        try {
-          files.push({ generator, path, content: renderTemplate(source, context, userOptions, engine) });
-        } catch (e) {
-          if (e instanceof TemplateError) throw new CliError(`${generatorName(generator)}: ${e.message}`);
-          throw e;
-        }
-      } else {
-        const command = generator.command!;
-        const context = contextFor(project, { command, options: stableStringify(userOptions) });
-        const contextPath = join(scratch, 'context.json');
-        writeText(contextPath, stableStringify({ ...context, options: userOptions }));
-        // Commands always write into a scratch file; `generate` then compares or copies it.
-        const target = join(scratch, `${files.length}-${basename(path)}`);
-        const cmd = command.replaceAll('{context}', quote(contextPath)).replaceAll('{output}', quote(target));
-        const r = spawnSync(cmd, {
-          cwd: baseDir,
-          shell: true,
-          encoding: 'utf8',
-          env: io.env as NodeJS.ProcessEnv,
-        });
-        if (r.error) throw new CliError(`${generatorName(generator)}: ${r.error.message}`);
-        if (r.status !== 0) {
-          throw new CliError(
-            `${generatorName(generator)}: command failed (exit ${r.status}):\n${r.stderr || r.stdout}`,
-          );
-        }
-        const content = readText(target);
-        if (content === undefined) {
-          throw new CliError(`${generatorName(generator)}: the command did not write {output}.`);
-        }
-        files.push({ generator, path, content: toLf(content) });
+  let count = 0;
+  const host: GenerateHost = {
+    readTemplate: (path) => readText(resolve(baseDir, path)),
+    runCommand: (generator, command, contextJson) => {
+      const contextPath = join(scratch, 'context.json');
+      writeText(contextPath, contextJson);
+      // Commands always write into a scratch file; `generate` then compares or copies it.
+      const target = join(scratch, `${count++}-${basename(generator.output)}`);
+      const cmd = command.replaceAll('{context}', quote(contextPath)).replaceAll('{output}', quote(target));
+      const r = spawnSync(cmd, {
+        cwd: baseDir,
+        shell: true,
+        encoding: 'utf8',
+        env: io.env as NodeJS.ProcessEnv,
+      });
+      if (r.error) throw new CliError(`${generatorName(generator)}: ${r.error.message}`);
+      if (r.status !== 0) {
+        throw new CliError(
+          `${generatorName(generator)}: command failed (exit ${r.status}):\n${r.stderr || r.stdout}`,
+        );
       }
-    }
+      const content = readText(target);
+      if (content === undefined)
+        throw new CliError(`${generatorName(generator)}: the command did not write {output}.`);
+      return content;
+    },
+  };
+  try {
+    const { files } = generateAll(
+      config,
+      {
+        result: project.result,
+        boardFile: basename(project.boardPath),
+        boardText: project.boardText,
+        deviceText: project.deviceText ?? '',
+      },
+      host,
+    );
+    return files.map((f) => ({
+      generator: f.generator,
+      path: resolve(baseDir, f.output),
+      content: f.content,
+    }));
+  } catch (e) {
+    if (e instanceof GenerateError) throw new CliError(e.message, e.usage ? 2 : 1);
+    throw e;
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
-  return files;
 }
 
 export function registerGenerate(program: Command, io: CliIO, setExit: (code: number) => void): void {
