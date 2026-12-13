@@ -1,6 +1,19 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { BoardState, DeviceView, EditOperation, SignalView } from '@pinmapr/model';
-  import { dropTargets, layoutPackage, pinStates, type PinState } from './package';
+  import {
+    dropTargets,
+    fitViewport,
+    layoutPackage,
+    panViewport,
+    pinStates,
+    revealPoint,
+    zoomOf,
+    zoomViewport,
+    MAX_ZOOM,
+    type PinState,
+    type Viewport,
+  } from './package';
   import { pinStatus, statusText } from './logic';
 
   interface Props {
@@ -9,8 +22,10 @@
     selected: string | null;
     onselect: (id: string | null) => void;
     onedit: (ops: EditOperation[]) => void;
+    /** Zoom and position; kept by the parent so switching tabs does not reset it. */
+    viewport?: Viewport | null;
   }
-  let { board, device, selected, onselect, onedit }: Props = $props();
+  let { board, device, selected, onselect, onedit, viewport = $bindable(null) }: Props = $props();
 
   const layout = $derived(layoutPackage(device));
   const states = $derived(pinStates(device, board));
@@ -20,18 +35,112 @@
 
   let drag = $state<{ signal: SignalView; targets: Set<string> } | null>(null);
   let over = $state<string | null>(null);
+  let svg = $state<SVGSVGElement | null>(null);
+  let pan = $state<{ x: number; y: number; id: number } | null>(null);
+
+  // A viewport of another package (device changed) starts over.
+  const view = $derived(
+    viewport && viewport.w <= layout.width && viewport.h <= layout.height ? viewport : fitViewport(layout),
+  );
+  const zoom = $derived(zoomOf(layout, view));
+
+  /** Where the selected signal could go: shown without dragging. */
+  const candidates = $derived.by(() => {
+    const s = signals.find((x) => x.id === selected);
+    return s && !drag ? dropTargets(device, s.function, s.pin) : new Set<string>();
+  });
+
+  /** Client coordinates → drawing coordinates. */
+  function toDrawing(clientX: number, clientY: number): { x: number; y: number } {
+    const m = svg?.getScreenCTM();
+    if (!svg || !m) return { x: view.x + view.w / 2, y: view.y + view.h / 2 };
+    const p = new DOMPoint(clientX, clientY).matrixTransform(m.inverse());
+    return { x: p.x, y: p.y };
+  }
+
+  const zoomBy = (factor: number, at?: { x: number; y: number }) =>
+    (viewport = zoomViewport(layout, view, factor, at?.x, at?.y));
+
+  // Ctrl+wheel (and trackpad pinch, which sends ctrlKey) zooms at the cursor; the plain wheel pans
+  // when zoomed in and scrolls the page otherwise. Non-passive so the page does not scroll as well;
+  // stopPropagation keeps VS Code's webview frame from applying its own Ctrl+wheel zoom.
+  $effect(() => {
+    if (!svg) return;
+    const el = svg;
+    const wheel = (e: WheelEvent) => {
+      const px = (d: number) => (e.deltaMode === 1 ? d * 16 : e.deltaMode === 2 ? d * 400 : d);
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        zoomBy(Math.exp(-px(e.deltaY) * 0.002), toDrawing(e.clientX, e.clientY));
+      } else if (zoom > 1) {
+        e.preventDefault();
+        const scale = view.w / el.getBoundingClientRect().width;
+        const [dx, dy] = e.shiftKey ? [px(e.deltaY), 0] : [px(e.deltaX), px(e.deltaY)];
+        viewport = panViewport(layout, view, dx * scale, dy * scale);
+      }
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  });
+
+  // Selecting a signal elsewhere (table, text) brings its pin into view when zoomed in. Only the
+  // selection triggers this, not zooming or panning.
+  $effect(() => {
+    const pin = selectedPin;
+    untrack(() => {
+      if (!pin || zoom <= 1) return;
+      const shape = layout.pins.find((p) => p.pin.name === pin);
+      if (!shape) return;
+      const next = revealPoint(layout, view, shape.x + shape.w / 2, shape.y + shape.h / 2);
+      if (next !== view) viewport = next;
+    });
+  });
+
+  function startPan(e: PointerEvent) {
+    // Background (left button) or middle button anywhere.
+    if (drag || (e.button !== 0 && e.button !== 1) || zoom <= 1) return;
+    if (e.button === 0 && (e.target as Element).closest('g.pin')) return;
+    e.preventDefault();
+    pan = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    svg?.setPointerCapture(e.pointerId);
+  }
+
+  function movePan(e: PointerEvent) {
+    if (!pan || e.pointerId !== pan.id) return;
+    const a = toDrawing(pan.x, pan.y);
+    const b = toDrawing(e.clientX, e.clientY);
+    pan = { ...pan, x: e.clientX, y: e.clientY };
+    viewport = panViewport(layout, view, a.x - b.x, a.y - b.y);
+  }
+
+  function endPan(e: PointerEvent) {
+    if (!pan || e.pointerId !== pan.id) return;
+    svg?.releasePointerCapture(e.pointerId);
+    pan = null;
+  }
+
+  function key(e: KeyboardEvent) {
+    if (e.key === '+' || e.key === '=') zoomBy(1.5);
+    else if (e.key === '-') zoomBy(1 / 1.5);
+    else if (e.key === '0') viewport = fitViewport(layout);
+    else return;
+    e.preventDefault();
+  }
 
   function tooltip(pin: string, position: string): string {
     const s = signalOn(pin);
     const lines = [`${pin} (${position})`, statusText(pinStatus(board, pin))];
     if (s) lines.push(`${s.function}${s.af !== null ? ` AF${s.af}` : ''}`);
     if (s) lines.push('Drag to another pin to move the signal.');
+    else if (candidates.has(pin)) lines.push('Possible pin for the selected signal: drag it here.');
     return lines.join('\n');
   }
 
   function down(e: PointerEvent, pin: string) {
     const s = signalOn(pin);
     if (!s || e.button !== 0) return;
+    e.stopPropagation();
     drag = { signal: s, targets: dropTargets(device, s.function, pin) };
   }
 
@@ -58,25 +167,65 @@
     if (pin === selectedPin) c.push('selected');
     if (drag)
       c.push(drag.targets.has(pin) ? (states.get(pin) === 'free' ? 'target-free' : 'target-used') : 'dimmed');
+    else if (candidates.has(pin)) c.push('candidate');
     if (over === pin) c.push('over');
     return c.join(' ');
   };
 </script>
 
-<div class="legend">
-  {#each ['assigned', 'conflict', 'reserved', 'free', 'power'] as s (s)}
-    <span><svg width="12" height="12"><rect class={s} width="12" height="12" /></svg> {s}</span>
-  {/each}
-  <span class="muted">{device.package} · click a pin to select its signal, drag it to move</span>
+<div class="toolbar">
+  <div class="legend">
+    {#each ['assigned', 'conflict', 'reserved', 'free', 'power'] as s (s)}
+      <span><svg width="12" height="12"><rect class={s} width="12" height="12" /></svg> {s}</span>
+    {/each}
+    {#if candidates.size}
+      <span>
+        <svg width="12" height="12"><rect class="free candidate-key" width="12" height="12" /></svg> possible for
+        selection
+      </span>
+    {/if}
+  </div>
+  <span class="spacer"></span>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button title="Zoom out (-)" aria-label="Zoom out" disabled={zoom <= 1} onclick={() => zoomBy(1 / 1.5)}>
+      <span class="codicon codicon-zoom-out"></span>
+    </button>
+    <span class="level" aria-live="polite">{Math.round(zoom * 100)}%</span>
+    <button title="Zoom in (+)" aria-label="Zoom in" disabled={zoom >= MAX_ZOOM} onclick={() => zoomBy(1.5)}>
+      <span class="codicon codicon-zoom-in"></span>
+    </button>
+    <button
+      title="Fit the package (0)"
+      aria-label="Fit"
+      disabled={zoom <= 1}
+      onclick={() => (viewport = fitViewport(layout))}
+    >
+      <span class="codicon codicon-screen-normal"></span>
+    </button>
+  </div>
 </div>
+<p class="hint muted">
+  {device.package} · click a pin to select its signal, drag it to move · Ctrl+wheel to zoom, drag the background
+  or use the wheel to pan
+</p>
 
+<!-- The drawing is a focusable canvas: +/- /0 zoom from the keyboard (role="application"). -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <svg
+  bind:this={svg}
   class="package"
-  viewBox="0 0 {layout.width} {layout.height}"
+  class:panning={pan}
+  class:zoomed={zoom > 1}
+  viewBox="{view.x} {view.y} {view.w} {view.h}"
   role="application"
+  tabindex="0"
   aria-label="{device.package} package view"
-  onpointerup={() => up(null)}
-  onpointerleave={() => ((drag = null), (over = null))}
+  onkeydown={key}
+  onpointerdown={startPan}
+  onpointermove={movePan}
+  onpointerup={(e: PointerEvent) => (pan ? endPan(e) : up(null))}
+  onpointercancel={endPan}
+  onpointerleave={() => !pan && ((drag = null), (over = null))}
 >
   <rect
     class="body"
@@ -138,9 +287,62 @@
 <style>
   svg.package {
     width: 100%;
-    max-height: 80vh;
+    max-height: calc(100vh - 150px);
     user-select: none;
     touch-action: none;
+    border: 1px solid var(--vscode-editorGroup-border);
+    border-radius: 2px;
+  }
+  svg.package:focus {
+    outline: none;
+  }
+  svg.package:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+  }
+  svg.package.zoomed {
+    cursor: grab;
+  }
+  svg.package.panning {
+    cursor: grabbing;
+  }
+  .toolbar {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    margin: 4px 0 2px;
+  }
+  .spacer {
+    flex: 1;
+  }
+  .zoom {
+    align-items: center;
+    display: flex;
+    gap: 2px;
+  }
+  .zoom button {
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: var(--vscode-icon-foreground, var(--vscode-foreground));
+    cursor: pointer;
+    padding: 3px;
+    line-height: 0;
+  }
+  .zoom button:hover:not(:disabled) {
+    background: var(--vscode-toolbar-hoverBackground);
+  }
+  .zoom button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .level {
+    color: var(--vscode-descriptionForeground);
+    font-variant-numeric: tabular-nums;
+    min-width: 4ch;
+    text-align: center;
+  }
+  .hint {
+    margin: 0 0 6px;
   }
   .legend span {
     display: inline-flex;
@@ -152,7 +354,6 @@
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 4px 0 8px;
   }
   .muted {
     color: var(--vscode-descriptionForeground);
@@ -247,6 +448,12 @@
   .conflict .ball,
   .reserved .ball {
     fill: #1f1f1f;
+  }
+  .candidate rect,
+  .candidate circle,
+  rect.candidate-key {
+    fill: var(--vscode-charts-green, #89d185);
+    opacity: 0.7;
   }
   .dimmed {
     opacity: 0.25;

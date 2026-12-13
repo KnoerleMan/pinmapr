@@ -27,8 +27,17 @@ try {
   await page.waitForSelector('svg g.pin');
   await page.waitForTimeout(200);
   await page.screenshot({ path: join(out, 'editor-package.png') });
+
+  // Ctrl+wheel zooms at the cursor.
+  const box = (await page.locator('svg.package').boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.25);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -500);
+  await page.keyboard.up('Control');
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: join(out, 'editor-package-zoom.png') });
   if (errors.length) throw new Error(`errors in the page:\n${errors.join('\n')}`);
-  console.log(`wrote ${out}/editor-{table,search,package}.png`);
+  console.log(`wrote ${out}/editor-{table,search,package,package-zoom}.png`);
 } finally {
   await browser.close();
   server.close();

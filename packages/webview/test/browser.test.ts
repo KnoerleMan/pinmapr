@@ -139,4 +139,89 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
       operation: { op: 'moveSignal', group: 'debug_uart', name: 'tx', pin: 'PB6' },
     });
   });
+
+  it('package view: Ctrl+wheel zooms at the cursor, the wheel and the background drag pan, tabs keep the zoom', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    const svg = page.locator('svg.package');
+    const viewBox = async () => (await svg.getAttribute('viewBox'))!.split(' ').map(Number);
+    const level = () => page.locator('.zoom .level').textContent();
+    const [, , w0] = await viewBox();
+    expect(await level()).toBe('100%');
+
+    // A plain wheel at 100% does not zoom.
+    const box = (await svg.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.25);
+    await page.mouse.wheel(0, -200);
+    expect(await level()).toBe('100%');
+
+    // Ctrl+wheel zooms in around the cursor (top-left quarter stays in view).
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -400);
+    await page.keyboard.up('Control');
+    const [x1, y1, w1] = await viewBox();
+    expect(w1!).toBeLessThan(w0! / 1.5);
+    expect(x1!).toBeLessThan(w0! * 0.25);
+    expect(y1!).toBeLessThan(w0! * 0.25);
+
+    // The wheel pans when zoomed in.
+    await page.mouse.wheel(0, 300);
+    expect((await viewBox())[1]).toBeGreaterThan(y1!);
+
+    // Dragging the background pans.
+    const [x2] = await viewBox();
+    const bodyCentre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    await page.mouse.move(bodyCentre.x, bodyCentre.y);
+    await page.mouse.down();
+    await page.mouse.move(bodyCentre.x - 200, bodyCentre.y, { steps: 4 });
+    await page.mouse.up();
+    expect((await viewBox())[0]).toBeGreaterThan(x2!);
+    expect((await posted(page)).filter((m) => (m as { type: string }).type === 'edit')).toEqual([]);
+
+    // Switching tabs keeps the zoom; Fit and the keyboard work.
+    const zoomed = await level();
+    await page.getByRole('tab', { name: /Signals/ }).click();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    expect(await level()).toBe(zoomed);
+    await page.getByRole('button', { name: 'Fit' }).click();
+    expect(await level()).toBe('100%');
+    await svg.focus();
+    await page.keyboard.press('+');
+    expect(await level()).toBe('150%');
+    await page.getByRole('button', { name: 'Zoom out' }).click();
+    expect(await level()).toBe('100%');
+  });
+
+  it('package view: drag still moves a signal when zoomed in; the selection shows possible pins', async () => {
+    const page = await open();
+    await page.locator('tr', { hasText: 'USART1_TX' }).first().click();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    expect(await page.locator('g.pin.candidate[data-pin="PB6"]').count()).toBe(1);
+    expect(await page.locator('g.pin.candidate[data-pin="PA0"]').count()).toBe(0);
+    // Zoom in at the top-right corner: PA9 (right side) and PB6 (top) both stay in view.
+    const box = (await page.locator('svg.package').boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.2);
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -250);
+    await page.keyboard.up('Control');
+    expect(await page.locator('.zoom .level').textContent()).not.toBe('100%');
+    const center = async (pin: string) => {
+      const r = (await page.locator(`g.pin[data-pin="${pin}"] rect`).first().boundingBox())!;
+      expect(r.x).toBeGreaterThan(box.x);
+      expect(r.x + r.width).toBeLessThan(box.x + box.width);
+      expect(r.y).toBeGreaterThan(box.y);
+      expect(r.y + r.height).toBeLessThan(box.y + box.height);
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    };
+    const a = await center('PA9');
+    const b = await center('PB6');
+    await page.mouse.move(a.x, a.y);
+    await page.mouse.down();
+    await page.mouse.move(b.x, b.y, { steps: 5 });
+    await page.mouse.up();
+    expect((await posted(page)).at(-1)).toEqual({
+      type: 'edit',
+      operation: { op: 'moveSignal', group: 'debug_uart', name: 'tx', pin: 'PB6' },
+    });
+  });
 });

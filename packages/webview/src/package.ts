@@ -27,7 +27,7 @@ export interface PackageLayout {
 
 const PITCH = 14;
 const PIN_LEN = 18;
-const LABEL = 64;
+const LABEL = 80;
 
 /** JEDEC ball row order: A..Z without I, O, Q, S, X, Z, then AA, AB, … */
 export function rowIndex(row: string): number {
@@ -154,4 +154,70 @@ export function dropTargets(device: DeviceView, fn: string, current: string): Se
       .filter((p) => p.type === 'io' && p.name !== current && p.functions.includes(fn))
       .map((p) => p.name),
   );
+}
+
+/** Visible part of the package drawing: the SVG viewBox. */
+export interface Viewport {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Strongest zoom: a twelfth of the package fills the view. */
+export const MAX_ZOOM = 12;
+
+export const fitViewport = (layout: Pick<PackageLayout, 'width' | 'height'>): Viewport => ({
+  x: 0,
+  y: 0,
+  w: layout.width,
+  h: layout.height,
+});
+
+/** Zoom factor of a viewport (1 = whole package). */
+export const zoomOf = (layout: Pick<PackageLayout, 'width'>, v: Viewport) => layout.width / v.w;
+
+/** Keep the viewport on the drawing; a viewport larger than the drawing is centred. */
+export function clampViewport(layout: Pick<PackageLayout, 'width' | 'height'>, v: Viewport): Viewport {
+  const axis = (pos: number, size: number, total: number) =>
+    size >= total ? (total - size) / 2 : Math.min(Math.max(pos, 0), total - size);
+  return { x: axis(v.x, v.w, layout.width), y: axis(v.y, v.h, layout.height), w: v.w, h: v.h };
+}
+
+/**
+ * Zoom by `factor` (> 1 zooms in) around the drawing point (cx, cy), which stays where it is on screen.
+ * The zoom is limited to 1 … MAX_ZOOM.
+ */
+export function zoomViewport(
+  layout: Pick<PackageLayout, 'width' | 'height'>,
+  v: Viewport,
+  factor: number,
+  cx = v.x + v.w / 2,
+  cy = v.y + v.h / 2,
+): Viewport {
+  const zoom = Math.min(Math.max(zoomOf(layout, v) * factor, 1), MAX_ZOOM);
+  const w = layout.width / zoom;
+  const h = layout.height / zoom;
+  const k = w / v.w;
+  return clampViewport(layout, { x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k, w, h });
+}
+
+export const panViewport = (
+  layout: Pick<PackageLayout, 'width' | 'height'>,
+  v: Viewport,
+  dx: number,
+  dy: number,
+): Viewport => clampViewport(layout, { ...v, x: v.x + dx, y: v.y + dy });
+
+/** Centre the viewport on a point if the point is not inside it (with a margin). */
+export function revealPoint(
+  layout: Pick<PackageLayout, 'width' | 'height'>,
+  v: Viewport,
+  px: number,
+  py: number,
+): Viewport {
+  const mx = v.w * 0.1;
+  const my = v.h * 0.1;
+  if (px >= v.x + mx && px <= v.x + v.w - mx && py >= v.y + my && py <= v.y + v.h - my) return v;
+  return clampViewport(layout, { ...v, x: px - v.w / 2, y: py - v.h / 2 });
 }

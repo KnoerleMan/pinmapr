@@ -54,9 +54,14 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
 
 - **Package view** (*Package* tab): the LQFP144 with each pin coloured (assigned, conflict, reserved,
   free, power). Click a pin to select its signal; drag an assigned pin: valid targets light up (green
-  free, yellow used), dropping moves the signal. A BGA device is drawn as a ball grid.
+  free, yellow used), dropping moves the signal. With a signal selected, its possible pins are shown
+  in green without dragging. **Ctrl+mouse wheel** (or pinch) zooms at the cursor, the wheel or a drag on
+  the background pans, the toolbar and `+`/`-`/`0` zoom and fit; the zoom survives switching tabs.
+  A BGA device is drawn as a ball grid.
 
 ![Package view](images/editor-package.png)
+
+![Package view, zoomed in](images/editor-package-zoom.png)
 
 ## 4. Code preview and generation (2 min)
 

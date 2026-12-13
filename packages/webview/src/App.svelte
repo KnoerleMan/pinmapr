@@ -6,6 +6,7 @@
   import SignalTable from './SignalTable.svelte';
   import SignalSearch from './SignalSearch.svelte';
   import PackageView from './PackageView.svelte';
+  import type { Viewport } from './package';
 
   let board = $state<BoardState | null>(null);
   let device = $state<DeviceView | null>(null);
@@ -13,6 +14,7 @@
   let filter = $state('');
   let selected = $state<string | null>(null);
   let view = $state<'table' | 'package'>('table');
+  let packageViewport = $state<Viewport | null>(null);
 
   onHostMessage((m: HostMessage) => {
     if (m.type === 'state') {
@@ -98,6 +100,7 @@
           {board}
           {device}
           {selected}
+          bind:viewport={packageViewport}
           onselect={(id: string | null) => (selected = id)}
           onedit={edit}
         />

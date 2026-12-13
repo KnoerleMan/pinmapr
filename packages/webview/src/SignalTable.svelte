@@ -185,6 +185,9 @@
             onkeydown={(e: KeyboardEvent) =>
               e.key === 'Enter' && editable(s, c) && (editing = { id: s.id, column: c })}
             tabindex={editable(s, c) ? 0 : -1}
+            title={editable(s, c) && !(editing?.id === s.id && editing.column === c)
+              ? 'Double-click or press Enter to edit'
+              : undefined}
           >
             {#if editing?.id === s.id && editing.column === c}
               {#if c === 'note'}
@@ -228,7 +231,7 @@
                   {/each}
                 </vscode-single-select>
               {/if}
-            {:else}
+            {:else if !(grouped && c === 'group')}
               {cellText(s, c)}
             {/if}
           </td>

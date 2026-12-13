@@ -5,7 +5,19 @@ import type { Device } from '@pinmapr/model';
 import { validateBoard } from '@pinmapr/core';
 import { repoRoot } from '../../../test/helpers/golden';
 import { boardState, deviceView } from '../../vscode/src/editor/state';
-import { dropTargets, layoutPackage, pinStates, rowIndex } from '../src/package';
+import {
+  clampViewport,
+  dropTargets,
+  fitViewport,
+  layoutPackage,
+  MAX_ZOOM,
+  panViewport,
+  pinStates,
+  revealPoint,
+  rowIndex,
+  zoomOf,
+  zoomViewport,
+} from '../src/package';
 
 const devices = join(repoRoot, 'data', 'stm32h7', 'devices');
 const viewOf = (part: string) => {
@@ -74,5 +86,34 @@ describe('pin states and drop targets', () => {
   it('drop targets offer the function', () => {
     const { device } = run(boardText);
     expect([...dropTargets(device, 'USART1_TX', 'PA9')].sort()).toEqual(['PB14', 'PB6']);
+  });
+});
+
+describe('package viewport', () => {
+  const layout = { width: 1000, height: 800 };
+  const fit = fitViewport(layout);
+
+  it('zooms around a point that stays in place', () => {
+    const v = zoomViewport(layout, fit, 2, 250, 200);
+    expect(v).toEqual({ x: 125, y: 100, w: 500, h: 400 });
+    expect(zoomOf(layout, v)).toBe(2);
+    // The point keeps its relative position in the view.
+    expect((250 - v.x) / v.w).toBeCloseTo(250 / 1000);
+  });
+
+  it('limits the zoom to 1 … MAX_ZOOM and keeps the view on the drawing', () => {
+    expect(zoomViewport(layout, fit, 0.5)).toEqual(fit);
+    expect(zoomOf(layout, zoomViewport(layout, fit, 100))).toBe(MAX_ZOOM);
+    const v = zoomViewport(layout, fit, 4, 0, 0);
+    expect(v).toEqual({ x: 0, y: 0, w: 250, h: 200 });
+    expect(panViewport(layout, v, -50, -50)).toEqual(v);
+    expect(panViewport(layout, v, 10_000, 10_000)).toEqual({ x: 750, y: 600, w: 250, h: 200 });
+    expect(clampViewport(layout, { x: 30, y: 30, w: 1000, h: 800 })).toEqual(fit);
+  });
+
+  it('reveals a point outside the view by centring on it', () => {
+    const v = zoomViewport(layout, fit, 4, 0, 0);
+    expect(revealPoint(layout, v, 100, 100)).toBe(v);
+    expect(revealPoint(layout, v, 500, 400)).toEqual({ x: 375, y: 300, w: 250, h: 200 });
   });
 });
