@@ -8,6 +8,7 @@ import { registerExport } from './commands/export';
 import { registerGenerate } from './commands/generate';
 import { registerMigrate } from './commands/migrate';
 import { registerReport } from './commands/report';
+import { registerFmt } from './commands/fmt';
 
 /** Run the CLI and return the exit code. Never calls process.exit. */
 export async function run(argv: string[], io: CliIO): Promise<number> {
@@ -28,6 +29,7 @@ export async function run(argv: string[], io: CliIO): Promise<number> {
   registerGenerate(program, io, setExit);
   registerMigrate(program, io, setExit);
   registerReport(program, io, setExit);
+  registerFmt(program, io, setExit);
   for (const cmd of program.commands) {
     cmd.exitOverride();
     cmd.configureOutput({ writeOut: io.stdout, writeErr: io.stderr });

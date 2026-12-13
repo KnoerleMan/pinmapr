@@ -49,6 +49,7 @@ pinmapr is a single executable. No Node.js, Python or other runtime is needed.
    pinmapr validate --format junit > pinmapr.xml
    pinmapr pack verify
    pinmapr generate --check
+   pinmapr fmt --check      # optional: keys in canonical order (`pinmapr fmt` fixes it)
    ```
 
 `pinmapr --help` and `pinmapr <command> --help` list all options. Exit codes: 0 ok, 1 findings or

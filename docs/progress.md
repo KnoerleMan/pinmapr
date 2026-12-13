@@ -111,6 +111,4 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
 - Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
 - The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real GitHub repository or Azure Repos.
-- `pinmapr fmt --check` (optional ordering check named in CLAUDE.md) is not implemented.
-- The visual editor cannot rename signals or groups, add an empty group, or edit `ignore:` entries;
-  these need new edit operations in `core` (text editor and quick fixes cover them today).
+
