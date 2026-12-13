@@ -68,7 +68,31 @@ export function commandTests(): void {
       const analysis = await (await api()).analyzer.analyze(document);
       assert.deepEqual(analysis.result.diagnostics, []);
       assert.match(document.getText(), /pack: stm32h7@2026\.12\.0/);
+      await vscode.commands.executeCommand('workbench.action.closeAllEditors');
       await vscode.workspace.fs.delete(uri);
+    });
+
+    it('pinmapr: New Board in a fresh project writes a codegen config, so Generate works at once', async () => {
+      const folder = vscode.Uri.joinPath(workspaceDir(), 'fresh');
+      await vscode.workspace.fs.createDirectory(vscode.Uri.joinPath(folder, '.pinmapr'));
+      try {
+        const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
+          folder,
+          part: 'STM32H743ZITx',
+          name: 'first',
+        });
+        assert.ok(uri);
+        const config = new TextDecoder().decode(
+          await vscode.workspace.fs.readFile(vscode.Uri.joinPath(folder, 'pinmapr.codegen.yaml')),
+        );
+        assert.match(config, /^board: first\.pinmap\.yaml$/m);
+        const summary = await vscode.commands.executeCommand<{ written: string[] }>('pinmapr.generate', uri);
+        assert.equal(summary.written.length, 3);
+        await vscode.workspace.fs.stat(vscode.Uri.joinPath(folder, 'generated', 'pins.hpp'));
+      } finally {
+        await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+        await vscode.workspace.fs.delete(folder, { recursive: true });
+      }
     });
 
     it('pinmapr: New Board vendors a device from pinmapr.dataPath', async () => {
@@ -83,6 +107,7 @@ export function commandTests(): void {
       await vscode.workspace.fs.stat(device);
       const analysis = await (await api()).analyzer.analyze(await vscode.workspace.openTextDocument(uri));
       assert.deepEqual(analysis.result.diagnostics, []);
+      await vscode.commands.executeCommand('workbench.action.closeAllEditors');
       await vscode.workspace.fs.delete(uri);
       await vscode.workspace.fs.delete(device);
     });

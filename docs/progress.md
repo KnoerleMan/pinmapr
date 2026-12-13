@@ -109,6 +109,11 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   moves a signal to another or a new group, *Defaults* in the toolbar edits board-level pull, speed
   and output.
 - `pinmapr.dataRepo` defaults to `KnoerleMan/pinmapr`, so New Board finds devices without settings.
+- Newcomer pass: Get Started walkthrough; New Board opens the visual editor and writes a default
+  `pinmapr.codegen.yaml`; Generate without a config offers to create one; no device data offers
+  *Choose Data Pack…*; column and default-value tooltips; the webview repeats `ready` until the
+  first state, and New Board loads the document before opening the editor (the editor could stay
+  on "Loading" right after New Board).
 
 ## Known gaps
 

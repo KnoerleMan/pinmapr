@@ -169,7 +169,8 @@ export function packTests(): void {
       } finally {
         await set('dataPath', dataPath);
         await set('dataRepo', '');
-        if (uri) await vscode.workspace.fs.delete(uri);
+        if (uri) await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+        await vscode.workspace.fs.delete(uri);
         await vscode.workspace.fs.delete(device).then(undefined, () => undefined);
         rmSync(repo, { recursive: true, force: true });
       }

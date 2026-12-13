@@ -98,6 +98,9 @@ The editor follows the VS Code theme:
 - **pinmapr: New Board** (family → device → name) and **pinmapr: Upgrade Pack** work against the local
   data in `data/` here (`examples/.vscode/settings.json`); `pinmapr.dataRepo` points them at the
   release assets or tags of a repository instead.
+  New Board opens the visual editor and, in a project without one, writes a default
+  `pinmapr.codegen.yaml`; without any reachable device data the error offers *Choose Data Pack…*.
+  *Help → Welcome → Walkthroughs → Get started with pinmapr* is the guided tour for newcomers.
 
 ## 5. CLI basics (2 min)
 

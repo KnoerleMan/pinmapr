@@ -106,7 +106,9 @@ export function editorTests(): void {
         part: 'STM32H743ZITx',
         name: 'rebuilt',
       });
-      const editor = await openVisual(uri);
+      // New Board opened the visual editor already.
+      const editor = (await api()).boardEditor;
+      await waitFor('webview ready', () => editor.isReady(uri) || undefined, 30_000);
       const reference = (
         await (await api()).analyzer.analyze(await vscode.workspace.openTextDocument(boardUri()))
       ).result;

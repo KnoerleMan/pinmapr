@@ -32,4 +32,9 @@ const webview = join(repoRoot, 'packages', 'webview', 'dist');
 if (!existsSync(join(webview, 'main.js')))
   throw new Error('packages/webview is not built; run `pnpm build`.');
 cpSync(webview, join(pkgDir, 'dist', 'webview'), { recursive: true });
+// Media of the Get Started walkthrough: its markdown and three of the documentation screenshots.
+mkdirSync(join(pkgDir, 'dist', 'walkthrough'), { recursive: true });
+cpSync(join(pkgDir, 'walkthrough'), join(pkgDir, 'dist', 'walkthrough'), { recursive: true });
+for (const image of ['editor-table.png', 'editor-package.png', 'editor-peripheral.png'])
+  copyFileSync(join(repoRoot, 'docs', 'images', image), join(pkgDir, 'dist', 'walkthrough', image));
 console.log('built dist/extension.cjs');

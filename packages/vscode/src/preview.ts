@@ -225,6 +225,12 @@ export class Preview
       const item = new vscode.TreeItem(element);
       item.iconPath = new vscode.ThemeIcon('error');
       item.tooltip = element;
+      if (/no .* yet/.test(element)) {
+        // No codegen config: clicking offers to create the default one.
+        item.iconPath = new vscode.ThemeIcon('info');
+        item.tooltip = `${element} Click to create one.`;
+        item.command = { command: 'pinmapr.preview.generate', title: 'Create Config' };
+      }
       return item;
     }
     const item = new vscode.TreeItem(vscode.workspace.asRelativePath(element.uri));

@@ -72,6 +72,14 @@
     init: 'Init',
     note: 'Note',
   };
+  /** Column explanations for the header tooltips. */
+  const HINTS: Partial<Record<Column, string>> = {
+    af: 'Alternate function number the pin mux selects (STM32 AFx)',
+    pull: 'Internal pull resistor. Grey values come from the board Defaults',
+    speed: 'Output slew rate. Grey values come from the board Defaults',
+    output: 'Output driver: push-pull or open-drain. Grey values come from the board Defaults',
+    init: 'Level a GPIO output is set to at initialization (required for outputs)',
+  };
   const ENUMS: Partial<Record<Column, readonly string[]>> = {
     pull: PULL_VALUES,
     speed: SPEED_VALUES,
@@ -303,7 +311,9 @@
           e.key === 'Enter' && editable(s, c) && !editing && (editing = { id: s.id, column: c })}
         tabindex={editable(s, c) ? 0 : -1}
         title={editable(s, c) && !(editing?.id === s.id && editing.column === c)
-          ? 'Double-click or press Enter to edit'
+          ? ['pull', 'speed', 'output'].includes(c) && !s.explicit.includes(c)
+            ? 'From the board Defaults. Double-click or press Enter to set it for this signal'
+            : 'Double-click or press Enter to edit'
           : undefined}
       >
         {@render cell(s, c)}
@@ -339,7 +349,11 @@
       <th class="icon"></th>
       {#each columns as c (c)}
         <th class="col-{c}">
-          <button class="sort" onclick={() => sortBy(c)} title="Sort by {LABELS[c]}">
+          <button
+            class="sort"
+            onclick={() => sortBy(c)}
+            title={`${HINTS[c] ? HINTS[c] + '. ' : ''}Click to sort by ${LABELS[c]}`}
+          >
             {LABELS[c]}
             {#if sortColumn === c}<span class="codicon codicon-arrow-{descending ? 'down' : 'up'}"
               ></span>{/if}

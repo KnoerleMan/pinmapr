@@ -24,6 +24,17 @@ export interface CodegenProject {
 }
 
 /** The codegen config of a board's project (`pinmapr.codegenConfig`, relative to the project root). */
+/** The project has no code generation config yet (offer to create the default one). */
+export class MissingCodegenConfig extends Error {
+  constructor(
+    readonly configUri: vscode.Uri,
+    readonly board: vscode.Uri,
+    shown: string,
+  ) {
+    super(`There is no ${shown} yet, so pinmapr does not know what to generate.`);
+  }
+}
+
 export async function codegenProject(board: vscode.Uri): Promise<CodegenProject> {
   const root = await findProjectRoot(board);
   const setting = vscode.workspace
@@ -31,9 +42,8 @@ export async function codegenProject(board: vscode.Uri): Promise<CodegenProject>
     .get<string>('codegenConfig', 'pinmapr.codegen.yaml');
   const configUri = vscode.Uri.joinPath(root, setting);
   const configText = await readText(configUri);
-  if (configText === undefined) {
-    throw new Error(`${relativePath(root, configUri)} not found (setting pinmapr.codegenConfig).`);
-  }
+  if (configText === undefined)
+    throw new MissingCodegenConfig(configUri, board, relativePath(root, configUri));
   let config: Codegen;
   try {
     config = parseCodegenConfig(configText, relativePath(root, configUri));

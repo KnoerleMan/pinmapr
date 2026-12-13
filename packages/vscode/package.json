@@ -244,6 +244,73 @@
         "fileMatch": "*.pinmap.yaml",
         "url": "./dist/schemas/board-1.schema.json"
       }
+    ],
+    "walkthroughs": [
+      {
+        "id": "gettingStarted",
+        "title": "Get started with pinmapr",
+        "description": "Plan the pins of a microcontroller board, check them while you type and generate the pin header.",
+        "steps": [
+          {
+            "id": "newBoard",
+            "title": "Create a board",
+            "description": "A board file (`*.pinmap.yaml`) holds the pin assignment of one board. Pick the microcontroller and a name; the device data is copied into the project so everything works offline.\n[Create a board](command:pinmapr.newBoard)",
+            "media": {
+              "image": "dist/walkthrough/editor-table.png",
+              "altText": "The visual editor with the signal table"
+            },
+            "completionEvents": [
+              "onCommand:pinmapr.newBoard"
+            ]
+          },
+          {
+            "id": "visualEditor",
+            "title": "Open the visual editor",
+            "description": "Next to the YAML text there is a visual editor: signals grouped by function, search for free pins and a drawing of the package. Both edit the same file, so undo, git diffs and comments keep working.\n[Open the visual editor](command:pinmapr.openVisualEditor)",
+            "media": {
+              "image": "dist/walkthrough/editor-package.png",
+              "altText": "The package view of the visual editor"
+            },
+            "completionEvents": [
+              "onCommand:pinmapr.openVisualEditor"
+            ]
+          },
+          {
+            "id": "peripheral",
+            "title": "Assign a whole peripheral",
+            "description": "Type a peripheral such as **SPI2** in the signal search and pick *Whole peripheral*: its signals are proposed on free pins close together. Change one pin and the others adapt; one click assigns them all.",
+            "media": {
+              "image": "dist/walkthrough/editor-peripheral.png",
+              "altText": "Assigning SPI2 with proposed pins"
+            }
+          },
+          {
+            "id": "problems",
+            "title": "Fix problems as you type",
+            "description": "Conflicts, unavailable functions, missing output levels and more appear in the Problems panel and in the editor. **Ctrl+.** offers fixes.",
+            "media": {
+              "markdown": "dist/walkthrough/problems.md"
+            }
+          },
+          {
+            "id": "generate",
+            "title": "Generate the pin header",
+            "description": "The *pinmapr Generated Files* view in the Explorer previews `pins.hpp`, `pins.h` and `pinout.md` live; **Generate** writes them. Templates are configured in `pinmapr.codegen.yaml`.\n[Generate](command:pinmapr.generate)",
+            "media": {
+              "markdown": "dist/walkthrough/ci.md"
+            },
+            "completionEvents": [
+              "onCommand:pinmapr.generate"
+            ]
+          }
+        ]
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "pinmapr.generatedFiles",
+        "contents": "Generated files appear here for the board you are editing.\n[Generate](command:pinmapr.generate)"
+      }
     ]
   },
   "scripts": {

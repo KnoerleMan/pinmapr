@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
 import { Analyzer, BOARD_SELECTOR, isBoard } from './analysis';
 import { activeBoard, output, validateWorkspace, VIEW_TYPE } from './commands';
-import { newBoard, upgradePackCommand } from './pack-commands';
+import { newBoard, newCodegenText, NoDevicesError, upgradePackCommand } from './pack-commands';
 import { PackSources } from './remote';
-import { generate } from './generation';
+import { generate, MissingCodegenConfig } from './generation';
 import { Preview } from './preview';
 import { BoardEditorProvider } from './editor/provider';
 import { CodeActionProvider, CompletionProvider, HoverProvider } from './providers';
@@ -79,9 +79,50 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
       );
       return s;
     } catch (e) {
-      report(e);
+      if (e instanceof MissingCodegenConfig) offerCodegenConfig(e);
+      else report(e);
       return undefined;
     }
+  };
+
+  /** Generate without a config: offer the default one (not awaited, so the command returns). */
+  const offerCodegenConfig = (e: MissingCodegenConfig) => {
+    output().appendLine(e.message);
+    const create = 'Create Default Config';
+    void vscode.window
+      .showWarningMessage(
+        `pinmapr: ${e.message} Create one with the built-in templates (C++ header, C defines, Markdown pinout)?`,
+        create,
+      )
+      .then(async (choice) => {
+        if (choice !== create) return;
+        const dir = vscode.Uri.joinPath(e.configUri, '..').path.replace(/\/$/, '');
+        const board = e.board.path.startsWith(dir + '/')
+          ? e.board.path.slice(dir.length + 1)
+          : vscode.workspace.asRelativePath(e.board, false);
+        await vscode.workspace.fs.writeFile(e.configUri, new TextEncoder().encode(newCodegenText(board)));
+        await runGenerate(e.board);
+      });
+  };
+
+  /** No device data: let the user pick a downloaded data pack and retry. */
+  const offerDataPack = (e: NoDevicesError, retry: () => unknown) => {
+    output().appendLine(e.message);
+    const choose = 'Choose Data Pack…';
+    void vscode.window.showErrorMessage(`pinmapr: ${e.message}`, choose).then(async (choice) => {
+      if (choice !== choose) return;
+      const picked = await vscode.window.showOpenDialog({
+        title: 'pinmapr data pack (zip, or a folder with pack.yaml)',
+        canSelectFiles: true,
+        canSelectFolders: true,
+        filters: { 'Data pack': ['zip'] },
+      });
+      if (!picked?.[0]) return;
+      await vscode.workspace
+        .getConfiguration('pinmapr')
+        .update('dataPath', picked[0].fsPath, vscode.ConfigurationTarget.Global);
+      await retry();
+    });
   };
 
   subs.push(
@@ -121,10 +162,16 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
       async (input?: { folder?: vscode.Uri; part?: string; name?: string }) => {
         try {
           const uri = await newBoard(sources, input);
-          if (uri) await vscode.window.showTextDocument(uri);
+          // A new board is empty: the visual editor's start card is the quickest way in.
+          if (uri) {
+            await vscode.workspace.openTextDocument(uri);
+            await vscode.commands.executeCommand('vscode.openWith', uri, VIEW_TYPE);
+          }
           return uri;
         } catch (e) {
-          report(e);
+          if (e instanceof NoDevicesError)
+            offerDataPack(e, () => vscode.commands.executeCommand('pinmapr.newBoard', input));
+          else report(e);
           return undefined;
         }
       },

@@ -14,6 +14,8 @@ For a full review in the dev container see [review-guide.md](review-guide.md).
    unsigned executables (SmartScreen), clear that before the session.
 4. Rename the executable to `pinmapr.exe` and put it next to the demo folder (or on `PATH`).
 5. Open `C:\demo\sensorboard` in VS Code and trust the workspace.
+6. Optional: *Help → Welcome → Walkthroughs → Get started with pinmapr* gives newcomers a guided tour
+   (create a board, visual editor, whole peripheral, problems, generate).
 
 ## 1. The problem (1 min)
 
@@ -47,6 +49,11 @@ Editor title button **pinmapr: Open Visual Editor** (split it next to the YAML t
   *Find* `usart1 tx` shows every pin that can carry it.
 - **Generate** in the editor header writes the files.
 - Ctrl+Z undoes in either view; the YAML diff stays minimal.
+
+Optional, from scratch: **pinmapr: New Board** in an empty folder (with a `.git` or `.pinmapr`
+folder) → STM32H743ZITx → `demo`. It opens the visual editor with starter peripherals and writes a
+`pinmapr.codegen.yaml`, so **Generate** works at once. If the corporate network blocks GitHub, the
+error offers *Choose Data Pack…*: pick the downloaded `pinmapr-data-stm32h7-*.zip`.
 
 ## 4. Generated code (3 min)
 

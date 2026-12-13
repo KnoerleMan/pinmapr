@@ -48,7 +48,15 @@
     else if (m.type === 'editFailed') failure = m.message;
     else if (m.type === 'focus' && m.signal) selectSignal(m.signal);
   });
-  post({ type: 'ready', protocol: PROTOCOL_VERSION });
+  // Say ready until the first state arrives: a webview opened while the host is busy (e.g. right
+  // after New Board) can lose the first message, which would leave the editor on "Loading".
+  const ready = () => post({ type: 'ready', protocol: PROTOCOL_VERSION });
+  ready();
+  let readyTries = 0;
+  const readyTimer = setInterval(() => {
+    if (board || ++readyTries > 30) clearInterval(readyTimer);
+    else ready();
+  }, 1000);
 
   function edit(operations: EditOperation[]) {
     if (operations.length === 1) post({ type: 'edit', operation: operations[0]! });
@@ -235,7 +243,9 @@
         </div>
         {#if showDefaults}
           <div class="add-group defaults" role="form" aria-label="Board defaults">
-            <span class="muted">Defaults for signals that do not set a value:</span>
+            <span class="muted lead">
+              Board defaults, used by every signal that does not set its own value:
+            </span>
             {#each DEFAULT_PROPERTIES as d (d.property)}
               <span class="default">
                 <span aria-hidden="true">{d.label}</span>
@@ -289,10 +299,11 @@
         {/if}
         {#if board.groups.length === 0}
           <section class="start" aria-label="Get started">
-            <h2>An empty board</h2>
+            <h2>Start planning</h2>
             <p class="muted">
-              Assign a whole peripheral (its signals land on free pins close together), a single function from
-              the search on the right, or start with an empty group.
+              Pick a peripheral below: its signals are proposed on free pins close together. Or search a
+              single function on the right (e.g. <code>USART2_TX</code>), click a pin in the <em>Package</em> tab
+              to see what it can do, or start with an empty group.
             </p>
             {#if device}
               <div class="starters">
@@ -521,6 +532,15 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+  }
+  .defaults {
+    flex-wrap: wrap;
+  }
+  .defaults .lead {
+    flex-basis: 100%;
+  }
+  .defaults vscode-single-select {
+    width: 130px;
   }
   .defaults .default {
     align-items: center;

@@ -18,7 +18,7 @@ import {
   type UpgradeImpact,
 } from '@pinmapr/core';
 import { BOARD_PATTERN } from './analysis';
-import { exists, findProjectRoot, readText, writeText } from './files';
+import { exists, findProjectRoot, parentOf, readText, writeText } from './files';
 import { minimalEdit } from './editor/minimal-edit';
 import { toWorkspaceEdit } from './providers';
 import type { PackSources } from './remote';
@@ -109,12 +109,21 @@ export interface NewBoardInput {
  * name. Vendors the device file if needed. Missing input is asked for; with all input given it runs
  * without UI (tests, scripts).
  */
+/** No device data is reachable (no local pack, remote blocked or not configured). */
+export class NoDevicesError extends Error {
+  constructor() {
+    super(
+      'No device data found. Download the data pack (pinmapr-data-*.zip) from the pinmapr release page and choose it, or set pinmapr.dataPath.',
+    );
+  }
+}
+
 export async function newBoard(
   sources: PackSources,
   input?: Partial<NewBoardInput>,
 ): Promise<vscode.Uri | undefined> {
   const folder = input?.folder ?? vscode.workspace.workspaceFolders?.[0]?.uri;
-  if (!folder) throw new Error('Open a folder first.');
+  if (!folder) throw new Error('New Board needs an open folder: use File → Open Folder… first.');
   const root = await findProjectRoot(vscode.Uri.joinPath(folder, 'x.pinmap.yaml'));
   const local = await sources.all(false);
   let choices = await deviceChoices(root, local);
@@ -123,9 +132,7 @@ export async function newBoard(
     choices = await deviceChoices(root, await sources.all(true));
   }
   if (choices.length === 0) {
-    throw new Error(
-      'No devices found. Set pinmapr.dataPath (a data pack folder or zip) or pinmapr.dataRepo, or vendor a device with `pinmapr pack add`.',
-    );
+    throw new NoDevicesError();
   }
   let choice: DeviceChoice | undefined;
   if (input?.part) {
@@ -156,7 +163,8 @@ export async function newBoard(
     input?.name ??
     (await vscode.window.showInputBox({
       title: 'New Board (3/3)',
-      prompt: 'Board name (file name without .pinmap.yaml)',
+      prompt: 'Board name: the file becomes <name>.pinmap.yaml',
+      placeHolder: 'e.g. motor_controller',
       validateInput: (v) =>
         /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(v) ? undefined : 'Letters, digits, - and _ only',
     }));
@@ -186,7 +194,32 @@ export async function newBoard(
       designator: 'U1',
     }),
   );
+  // A first board in a project also gets a code generation config, so Generate works right away.
+  const codegen = vscode.Uri.joinPath(
+    root,
+    vscode.workspace.getConfiguration('pinmapr', target).get<string>('codegenConfig', 'pinmapr.codegen.yaml'),
+  );
+  if (!(await exists(codegen))) {
+    const board = target.path.slice(parentOf(codegen).path.replace(/\/$/, '').length + 1);
+    await writeText(codegen, newCodegenText(board));
+  }
   return target;
+}
+
+/** The default `pinmapr.codegen.yaml`: the built-in templates into `generated/`. */
+export function newCodegenText(board: string): string {
+  return `# Code generation: run Generate (or \`pinmapr generate\`); CI runs \`pinmapr generate --check\`.
+# Built-in templates: cpp-header, c-defines, markdown-pinout. Own templates: template: path/to/file.liquid
+schema: pinmapr/codegen-1
+board: ${board}
+generators:
+  - template: cpp-header
+    output: generated/pins.hpp
+  - template: c-defines
+    output: generated/pins.h
+  - template: markdown-pinout
+    output: generated/pinout.md
+`;
 }
 
 export interface UpgradePlan {
