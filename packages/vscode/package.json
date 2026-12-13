@@ -1,6 +1,6 @@
 {
   "name": "pinmapr-vscode",
-  "displayName": "PinmapR",
+  "displayName": "pinmapr",
   "description": "Pin planning for microcontroller boards: validation, completion, quick fixes and a visual editor for *.pinmap.yaml board files.",
   "version": "0.1.0",
   "publisher": "pinmapr",
@@ -42,70 +42,77 @@
       {
         "command": "pinmapr.validate",
         "title": "Validate",
-        "category": "PinmapR"
+        "category": "pinmapr"
       },
       {
         "command": "pinmapr.generate",
         "title": "Generate",
-        "category": "PinmapR"
+        "category": "pinmapr",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "pinmapr.preview.generate",
+        "title": "Generate Files",
+        "category": "pinmapr",
+        "icon": "$(run-all)"
       },
       {
         "command": "pinmapr.openVisualEditor",
         "title": "Open Visual Editor",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(circuit-board)"
       },
       {
         "command": "pinmapr.openTextEditor",
         "title": "Open Text Editor",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(go-to-file)"
       },
       {
         "command": "pinmapr.newBoard",
         "title": "New Board",
-        "category": "PinmapR"
+        "category": "pinmapr"
       },
       {
         "command": "pinmapr.upgradePack",
         "title": "Upgrade Pack",
-        "category": "PinmapR"
+        "category": "pinmapr"
       },
       {
         "command": "pinmapr.showCodePreview",
         "title": "Show Code Preview",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(open-preview)"
       },
       {
         "command": "pinmapr.preview.refresh",
         "title": "Refresh",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(refresh)"
       },
       {
         "command": "pinmapr.preview.open",
         "title": "Open Preview",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(open-preview)"
       },
       {
         "command": "pinmapr.preview.compare",
         "title": "Compare with Committed File",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(diff)"
       },
       {
         "command": "pinmapr.preview.runExternal",
         "title": "Run External Generator",
-        "category": "PinmapR",
+        "category": "pinmapr",
         "icon": "$(run)"
       }
     ],
     "customEditors": [
       {
         "viewType": "pinmapr.boardEditor",
-        "displayName": "PinmapR Board Editor",
+        "displayName": "pinmapr Board Editor",
         "selector": [
           {
             "filenamePattern": "*.pinmap.yaml"
@@ -118,7 +125,7 @@
       "explorer": [
         {
           "id": "pinmapr.generatedFiles",
-          "name": "PinmapR Generated Files",
+          "name": "pinmapr Generated Files",
           "when": "pinmapr.active"
         }
       ]
@@ -169,11 +176,15 @@
         {
           "command": "pinmapr.preview.runExternal",
           "when": "false"
+        },
+        {
+          "command": "pinmapr.preview.generate",
+          "when": "false"
         }
       ],
       "view/title": [
         {
-          "command": "pinmapr.generate",
+          "command": "pinmapr.preview.generate",
           "when": "view == pinmapr.generatedFiles",
           "group": "navigation@1"
         },
@@ -202,18 +213,18 @@
       ]
     },
     "configuration": {
-      "title": "PinmapR",
+      "title": "pinmapr",
       "properties": {
         "pinmapr.dataPath": {
           "type": "string",
           "default": "",
           "scope": "machine-overridable",
-          "markdownDescription": "Local data packs: a pack folder, a pack zip (release asset) or a folder containing either. Absolute or relative to the first workspace folder. Used by **PinmapR: New Board**."
+          "markdownDescription": "Local data packs: a pack folder, a pack zip (release asset) or a folder containing either. Absolute or relative to the first workspace folder. Used by **pinmapr: New Board**."
         },
         "pinmapr.dataRepo": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Repository with the data packs, used when a device is not in `#pinmapr.dataPath#` and by **PinmapR: Upgrade Pack**: `owner/repo` or a GitHub URL (release assets of the newest release; private repositories use your VS Code GitHub sign-in), or any git URL such as Azure Repos (sparse checkout of `data/` at the newest version tag, with your git credentials)."
+          "markdownDescription": "Repository with the data packs, used when a device is not in `#pinmapr.dataPath#` and by **pinmapr: Upgrade Pack**: `owner/repo` or a GitHub URL (release assets of the newest release; private repositories use your VS Code GitHub sign-in), or any git URL such as Azure Repos (sparse checkout of `data/` at the newest version tag, with your git credentials)."
         },
         "pinmapr.codegenConfig": {
           "type": "string",

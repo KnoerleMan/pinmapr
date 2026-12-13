@@ -41,6 +41,8 @@ export class Preview
   private readonly docChanged = new vscode.EventEmitter<vscode.Uri>();
   private timer: ReturnType<typeof setTimeout> | undefined;
   private running: Promise<void> = Promise.resolve();
+  /** Watches the generated files of the current project (deleted, written outside VS Code, ...). */
+  private watcher: vscode.FileSystemWatcher | undefined;
   readonly onDidChangeTreeData = this.treeChanged.event;
   readonly onDidChange = this.docChanged.event;
 
@@ -73,7 +75,30 @@ export class Preview
         return this.snapshot();
       }),
     );
+    context.subscriptions.push({ dispose: () => this.watcher?.dispose() });
     void this.follow();
+  }
+
+  /** The board of the project shown in the view. */
+  board(): vscode.Uri | undefined {
+    return this.project?.boardUri;
+  }
+
+  private watch(project: CodegenProject): void {
+    this.watcher?.dispose();
+    this.watcher = vscode.workspace.createFileSystemWatcher(
+      new vscode.RelativePattern(project.baseDir, '**/*'),
+    );
+    const changed = (uri: vscode.Uri) => {
+      const s = uri.toString();
+      // A deleted folder is reported as one event for the folder.
+      if (this.entries.some((e) => e.uri.toString() === s || e.uri.toString().startsWith(`${s}/`))) {
+        this.schedule();
+      }
+    };
+    this.watcher.onDidCreate(changed);
+    this.watcher.onDidChange(changed);
+    this.watcher.onDidDelete(changed);
   }
 
   /** Switch to the project of the active board (or the only board). */
@@ -89,6 +114,7 @@ export class Preview
     }
     if (!force && this.project?.configUri.toString() === project.configUri.toString()) return;
     this.project = project;
+    this.watch(project);
     await this.refresh();
   }
 
@@ -165,7 +191,7 @@ export class Preview
     const entry = this.entries.find((e) => e.previewUri.toString() === uri.toString());
     if (!entry) return '';
     if (entry.content === undefined) {
-      return `External generator '${entry.name}' has not run. Use "Run External Generator" in the PinmapR Generated Files view.\n`;
+      return `External generator '${entry.name}' has not run. Use "Run External Generator" in the pinmapr Generated Files view.\n`;
     }
     return entry.content;
   }
@@ -187,7 +213,7 @@ export class Preview
 
   async run(entry: PreviewEntry): Promise<void> {
     if (!vscode.workspace.isTrusted) {
-      void vscode.window.showWarningMessage('PinmapR: external generators run only in trusted workspaces.');
+      void vscode.window.showWarningMessage('pinmapr: external generators run only in trusted workspaces.');
       return;
     }
     this.runExternal.add(entry.generator.output);

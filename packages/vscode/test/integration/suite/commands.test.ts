@@ -1,6 +1,6 @@
 import * as assert from 'node:assert/strict';
 import * as vscode from 'vscode';
-import { api, revertAll, workspaceDir } from './helpers';
+import { api, revertAll, waitFor, workspaceDir } from './helpers';
 
 export function commandTests(): void {
   describe('commands', () => {
@@ -9,14 +9,14 @@ export function commandTests(): void {
     });
     afterEach(revertAll);
 
-    it('PinmapR: Validate checks every board in the workspace', async () => {
+    it('pinmapr: Validate checks every board in the workspace', async () => {
       const summary = await vscode.commands.executeCommand<{ boards: number; errors: number }>(
         'pinmapr.validate',
       );
       assert.deepEqual(summary, { boards: 1, errors: 0, warnings: 0 });
     });
 
-    it('PinmapR: Generate reproduces the committed generated files', async () => {
+    it('pinmapr: Generate reproduces the committed generated files', async () => {
       const board = vscode.Uri.joinPath(workspaceDir(), 'sensorboard', 'sensorboard.pinmap.yaml');
       const summary = await vscode.commands.executeCommand<{ written: string[]; unchanged: string[] }>(
         'pinmapr.generate',
@@ -26,7 +26,37 @@ export function commandTests(): void {
       assert.equal(summary.unchanged.length, 3);
     });
 
-    it('PinmapR: New Board vendors nothing new for a vendored device and writes a valid board', async () => {
+    it('Generate from the Generated Files view recreates a deleted output folder', async () => {
+      const { preview } = await api();
+      await vscode.commands.executeCommand('pinmapr.showCodePreview');
+      const generated = vscode.Uri.joinPath(workspaceDir(), 'sensorboard', 'generated');
+      const backup = vscode.Uri.joinPath(workspaceDir(), 'generated-backup');
+      await vscode.workspace.fs.copy(generated, backup, { overwrite: true });
+      try {
+        await vscode.workspace.fs.delete(generated, { recursive: true });
+        await waitFor('missing', () =>
+          preview.snapshot().entries.some((e) => e.status === 'missing') ? true : undefined,
+        );
+        // View title actions pass a tree-view context object, not a URI.
+        assert.ok(
+          await vscode.commands.executeCommand('pinmapr.generate', { $treeViewId: 'pinmapr.generatedFiles' }),
+        );
+        const summary = await vscode.commands.executeCommand<{ written: string[] }>(
+          'pinmapr.preview.generate',
+          { $treeViewId: 'pinmapr.generatedFiles' },
+        );
+        assert.ok(summary);
+        const statuses = preview.snapshot().entries.map((e) => e.status);
+        assert.ok(statuses.includes('up to date'), statuses.join(', '));
+        assert.ok(!statuses.includes('missing'), statuses.join(', '));
+      } finally {
+        await vscode.workspace.fs.delete(generated, { recursive: true });
+        await vscode.workspace.fs.copy(backup, generated, { overwrite: true });
+        await vscode.workspace.fs.delete(backup, { recursive: true });
+      }
+    });
+
+    it('pinmapr: New Board vendors nothing new for a vendored device and writes a valid board', async () => {
       const folder = vscode.Uri.joinPath(workspaceDir(), 'sensorboard');
       const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
         folder,
@@ -41,7 +71,7 @@ export function commandTests(): void {
       await vscode.workspace.fs.delete(uri);
     });
 
-    it('PinmapR: New Board vendors a device from pinmapr.dataPath', async () => {
+    it('pinmapr: New Board vendors a device from pinmapr.dataPath', async () => {
       const folder = vscode.Uri.joinPath(workspaceDir(), 'sensorboard');
       const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
         folder,
