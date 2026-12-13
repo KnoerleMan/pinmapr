@@ -8,6 +8,7 @@ import { boardState, deviceView } from '../../vscode/src/editor/state';
 import {
   clampViewport,
   dropTargets,
+  findPins,
   fitViewport,
   layoutPackage,
   MAX_ZOOM,
@@ -73,6 +74,14 @@ describe('pin states and drop targets', () => {
     return { state: boardState(r, 'b', 1), device: deviceView(r.index!) };
   };
   const boardText = readFileSync(join(dir, 'sensorboard.pinmap.yaml'), 'utf8');
+
+  it('finds pins by name, position, signal and offered function', () => {
+    const { state, device } = run(boardText);
+    expect(findPins(device, state, ' ')).toBeNull();
+    expect([...findPins(device, state, 'debug_uart.tx')!]).toEqual(['PA9']);
+    expect([...findPins(device, state, 'pa10')!]).toEqual(['PA10']);
+    expect(findPins(device, state, 'usart1 tx')).toEqual(new Set(['PA9', 'PB6', 'PB14']));
+  });
 
   it('colours assigned, reserved, free, power and conflicting pins', () => {
     const { state, device } = run(boardText.replace('rx: { pin: PA10,', 'rx: { pin: PA9,'));

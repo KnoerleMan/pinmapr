@@ -55,6 +55,52 @@ export const THEME: Record<string, string> = {
   'widget-shadow': '#0000005c',
 };
 
+/** VS Code "Light Modern"-like colours, to check the editor in a light theme. */
+export const LIGHT_THEME: Record<string, string> = {
+  ...THEME,
+  foreground: '#3b3b3b',
+  descriptionForeground: '#717171',
+  disabledForeground: '#8f8f8f',
+  errorForeground: '#e51400',
+  focusBorder: '#005fb8',
+  'editor-background': '#ffffff',
+  'editor-foreground': '#3b3b3b',
+  'editorGroup-border': '#e5e5e5',
+  'editorWidget-background': '#f8f8f8',
+  'editorWidget-border': '#c8c8c8',
+  'sideBar-background': '#f8f8f8',
+  'editorWarning-foreground': '#bf8803',
+  'list-hoverBackground': '#f2f2f2',
+  'list-activeSelectionBackground': '#e8e8e8',
+  'list-activeSelectionForeground': '#000000',
+  'textLink-foreground': '#005fb8',
+  'input-background': '#ffffff',
+  'input-foreground': '#3b3b3b',
+  'input-border': '#cecece',
+  'dropdown-background': '#ffffff',
+  'dropdown-foreground': '#3b3b3b',
+  'dropdown-border': '#cecece',
+  'dropdown-listBackground': '#ffffff',
+  'button-background': '#005fb8',
+  'button-foreground': '#ffffff',
+  'button-hoverBackground': '#0258a8',
+  'button-secondaryBackground': '#e5e5e5',
+  'button-secondaryForeground': '#3b3b3b',
+  'badge-background': '#cccccc',
+  'badge-foreground': '#3b3b3b',
+  'testing-iconPassed': '#388a34',
+  'toolbar-hoverBackground': '#b8b8b850',
+  'icon-foreground': '#3b3b3b',
+  'quickInput-background': '#f8f8f8',
+  'settings-textInputBackground': '#ffffff',
+  'settings-textInputForeground': '#3b3b3b',
+  'settings-textInputBorder': '#cecece',
+  'settings-dropdownBackground': '#ffffff',
+  'settings-dropdownForeground': '#3b3b3b',
+  'settings-dropdownBorder': '#cecece',
+  'settings-checkboxBackground': '#f8f8f8',
+};
+
 export function exampleMessages(boardText?: string, part?: string): unknown[] {
   const dir = join(repoRoot, 'examples', 'sensorboard');
   let text = boardText ?? readFileSync(join(dir, 'sensorboard.pinmap.yaml'), 'utf8');
@@ -71,11 +117,11 @@ export function exampleMessages(boardText?: string, part?: string): unknown[] {
   ];
 }
 
-const page = (messages: unknown[]) => `<!DOCTYPE html>
+const page = (messages: unknown[], theme: Record<string, string>) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <link href="codicon.css" rel="stylesheet" id="vscode-codicon-stylesheet">
 <link href="main.css" rel="stylesheet">
-<style>html { ${Object.entries(THEME)
+<style>html { ${Object.entries(theme)
   .map(([k, v]) => `--vscode-${k}: ${v};`)
   .join(' ')} } body { background: var(--vscode-editor-background); margin: 0; }</style>
 <script>
@@ -94,12 +140,15 @@ const TYPES: Record<string, string> = {
 };
 
 /** Start the harness on a free port. */
-export async function startHarness(messages = exampleMessages()): Promise<{ url: string; server: Server }> {
+export async function startHarness(
+  messages = exampleMessages(),
+  theme: Record<string, string> = THEME,
+): Promise<{ url: string; server: Server }> {
   const server = createServer((req, res) => {
     const path = (req.url ?? '/').split('?')[0]!;
     if (path === '/' || path === '/index.html') {
       res.setHeader('Content-Type', 'text/html');
-      res.end(page(messages));
+      res.end(page(messages, theme));
       return;
     }
     try {

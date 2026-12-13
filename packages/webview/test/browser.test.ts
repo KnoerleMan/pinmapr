@@ -403,4 +403,17 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
     await page.keyboard.press('Escape');
     expect(await page.getByRole('region', { name: 'Pin PE4' }).count()).toBe(0);
   });
+
+  it('package view: find dims the other pins; Enter selects a single match', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    const find = page.getByLabel('Find pins').locator('input');
+    await find.fill('usart1 tx');
+    await expect.poll(() => page.locator('g.pin.found').count()).toBe(3);
+    await find.fill('debug_uart.rx');
+    await find.press('Enter');
+    await page.getByRole('region', { name: 'Signal debug_uart.rx' }).waitFor();
+    await find.press('Escape');
+    await expect.poll(() => page.locator('g.pin.unfound').count()).toBe(0);
+  });
 });

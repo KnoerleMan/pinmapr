@@ -258,3 +258,22 @@ export function neighbourPin(
   }
   return (best ?? cur).pin.position;
 }
+
+/**
+ * Pins matching a find query: every whitespace-separated term must occur in one of the pin name, its
+ * position, the signal on it or a function it offers (`uart tx` → every pin offering a UART TX).
+ * Null for an empty query.
+ */
+export function findPins(device: DeviceView, state: BoardState, query: string): Set<string> | null {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return null;
+  const signals = state.groups.flatMap((g) => g.signals);
+  const out = new Set<string>();
+  for (const pin of device.pins) {
+    const on = signals.filter((s) => s.pin === pin.name);
+    const tokens = [pin.name, pin.position, ...on.flatMap((s) => [s.id, s.function]), ...pin.functions];
+    // All terms in one token: `usart1 tx` means USART1_TX, not USART1_RTS plus FDCAN1_TX.
+    if (tokens.some((tok) => terms.every((t) => tok.toLowerCase().includes(t)))) out.add(pin.name);
+  }
+  return out;
+}

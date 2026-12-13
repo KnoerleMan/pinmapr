@@ -2,7 +2,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { startHarness } from './harness';
+import { exampleMessages, LIGHT_THEME, startHarness } from './harness';
 
 const out = join(import.meta.dirname, '..', '..', '..', 'docs', 'images');
 mkdirSync(out, { recursive: true });
@@ -49,8 +49,24 @@ try {
   await page.getByRole('button', { name: 'Assign whole SPI2' }).click();
   await page.waitForTimeout(200);
   await page.screenshot({ path: join(out, 'editor-peripheral.png') });
+  // The same editor in a light theme.
+  const light = await startHarness(exampleMessages(), LIGHT_THEME);
+  try {
+    await page.goto(light.url);
+    await page.waitForSelector('tr.signal');
+    await page.locator('tr', { hasText: 'SPI1_SCK' }).first().click();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: join(out, 'editor-light.png') });
+    await page.getByRole('tab', { name: /Package/ }).click();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: join(out, 'editor-light-package.png') });
+  } finally {
+    light.server.close();
+  }
   if (errors.length) throw new Error(`errors in the page:\n${errors.join('\n')}`);
-  console.log(`wrote ${out}/editor-{table,search,package,package-zoom,package-pin,peripheral}.png`);
+  console.log(
+    `wrote ${out}/editor-{table,search,package,package-zoom,package-pin,peripheral,light,light-package}.png`,
+  );
 } finally {
   await browser.close();
   server.close();

@@ -3,6 +3,7 @@
   import type { BoardState, DeviceView, EditOperation, SignalView } from '@pinmapr/model';
   import {
     dropTargets,
+    findPins,
     fitViewport,
     layoutPackage,
     panViewport,
@@ -218,8 +219,17 @@
 
   const pinSelected = $derived(pin);
   const planSet = $derived(new Set(highlight));
+  let find = $state('');
+  const found = $derived(findPins(device, board, find));
+
+  function findKey(e: KeyboardEvent) {
+    if (e.key === 'Escape') find = '';
+    else if (e.key === 'Enter' && found?.size === 1) click([...found][0]!);
+  }
+
   const cls = (pin: string, state: PinState | undefined) => {
     const c: string[] = [state ?? 'other'];
+    if (found) c.push(found.has(pin) ? 'found' : 'unfound');
     if (pin === selectedPin || pin === pinSelected) c.push('selected');
     if (drag)
       c.push(drag.targets.has(pin) ? (states.get(pin) === 'free' ? 'target-free' : 'target-used') : 'dimmed');
@@ -248,6 +258,17 @@
     {/if}
   </div>
   <span class="spacer"></span>
+  <vscode-textfield
+    class="find"
+    placeholder="Find pin, signal, function"
+    aria-label="Find pins"
+    value={find}
+    oninput={(e: Event) => (find = (e.target as HTMLInputElement).value)}
+    onkeydown={findKey}
+  >
+    <span slot="content-before" class="codicon codicon-search"></span>
+    {#if found}<span slot="content-after" class="found-count">{found.size}</span>{/if}
+  </vscode-textfield>
   <div class="zoom" role="group" aria-label="Zoom">
     <button title="Zoom out (-)" aria-label="Zoom out" disabled={zoom <= 1} onclick={() => zoomBy(1 / 1.5)}>
       <span class="codicon codicon-zoom-out"></span>
@@ -487,13 +508,14 @@
     fill: var(--vscode-disabledForeground, #888);
     opacity: 0.45;
   }
+  /* Power and other pins: an outline keeps them visible on light themes too. */
   .power rect,
   .power circle,
   .other rect,
   .other circle,
   rect.power {
-    fill: var(--vscode-editorWidget-border, #555);
-    opacity: 0.25;
+    fill: color-mix(in srgb, var(--vscode-editorWidget-border, #555) 30%, transparent);
+    stroke: color-mix(in srgb, var(--vscode-descriptionForeground, #888) 45%, transparent);
   }
   .selected rect,
   .selected circle {
@@ -543,6 +565,22 @@
     font-size: 0.9em;
     margin: 4px 0 0;
     min-height: 1.4em;
+  }
+  .unfound {
+    opacity: 0.18;
+  }
+  .found rect,
+  .found circle {
+    stroke: var(--vscode-editor-foreground, #ccc);
+    stroke-width: 1.5;
+  }
+  .find {
+    width: 220px;
+  }
+  .found-count {
+    color: var(--vscode-descriptionForeground);
+    font-size: 0.85em;
+    padding-right: 6px;
   }
   .dimmed {
     opacity: 0.25;
