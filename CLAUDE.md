@@ -39,7 +39,7 @@ CLI output, diagnostics, commit messages, issues.
 
 | Topic | Decision |
 | --- | --- |
-| Hosting | GitHub (private for now). Everything must also work in Azure DevOps (Azure Repos + Azure Pipelines). |
+| Hosting | GitHub, public (`KnoerleMan/pinmapr`). Everything must also work in Azure DevOps (Azure Repos + Azure Pipelines). |
 | Runtime on user machines | Users do not have Node.js (or Python). The CLI ships as a standalone executable; the VS Code extension runs in VS Code's own runtime. Node.js exists only in the dev container and in CI. |
 | Distribution | No package registry. GitHub Release assets: standalone CLI executables built with `bun build --compile` (`pinmapr-windows-x64.exe`, `pinmapr-linux-x64`, `pinmapr-linux-arm64`), data packs (zip), VSIX. `pinmapr.cjs` (single-file bundle) is a secondary artifact for machines that happen to have Node.js. |
 | License | MIT, `Copyright (c) 2026 Manuel Knörle`. README states that generated code and board files belong to the user. |
@@ -113,7 +113,8 @@ pinmapr/
 - **Phase 1 gate.** The old header is not available. Until it is, the gate is: the generated header for
   the example board passes the g++ syntax check against the stub MCAL and `compare-header` works on a
   synthetic old header.
-- The author checks his employment contract regarding side projects before the first public release.
+- Employment contract: checked by the owner, no objection to the project (2026-12-13).
+- The MCAL signature above is adapted by the owner once the real MCAL code is at hand.
 
 ## Background
 

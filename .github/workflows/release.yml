@@ -48,6 +48,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" \
-            --notes "Draft created by the release workflow. Review the assets and SHA256SUMS before publishing." \
+          notes="docs/release-notes/$GITHUB_REF_NAME.md"
+          if [ -f "$notes" ]; then set -- --notes-file "$notes"
+          else set -- --notes "Draft created by the release workflow. Review the assets and SHA256SUMS before publishing."
+          fi
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "pinmapr $GITHUB_REF_NAME" "$@" \
             dist/release/*

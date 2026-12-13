@@ -43,7 +43,7 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
 ![Signal table](images/editor-table.png)
 
 - **Signal table**: signals grouped by peripheral group. Filter at the top, click a column header to
-  sort (sorting removes the grouping). Click a cell to edit: pin, function, pull, speed, output, init,
+  sort (sorting removes the grouping). Double-click a cell (or press Enter) to edit: pin, function, pull, speed, output, init,
   note; the peripheral dropdown on the group row changes the instance (`SPI1` → `SPI2`) and moves the
   signals to valid pins. The icons on the right jump to the YAML or remove the signal.
 - **Signal search** (right): type `usart2 tx` → candidate pins with status and AF. *Assign* proposes

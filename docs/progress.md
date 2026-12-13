@@ -83,6 +83,19 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 
 **Phase 2 complete: ready for the owner review** ([review guide](review-guide.md)).
 
+### Polish after the first owner test (2026-12-13)
+
+- Fixed: *Generate* in the Generated Files view failed ("cannot call joinPath on URI without path"):
+  view title actions pass a tree-view context object, not a URI. The view now refreshes when generated
+  files are written or deleted outside the preview.
+- The name is written `pinmapr` everywhere (UI, docs, generated headers).
+- Package view: Ctrl+wheel/pinch zoom at the cursor, wheel and background-drag pan, zoom toolbar and
+  `+`/`-`/`0`; zoom kept across tabs; the selected signal's possible pins are highlighted; clicking a
+  free pin shows what it can do (assign a function there) and reserves/releases pins.
+- Signal table: group column empty inside group sections; editable cells say how to edit.
+- `docs/showcase.md` (demo script for a machine without Node.js), release notes in
+  `docs/release-notes/` used by the release workflow for the draft.
+
 ## Known gaps
 
 - The dev container was not rebuilt from scratch in this session (the work ran inside an already
@@ -91,10 +104,13 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - This container has a display (`DISPLAY=:0`), so `xvfb-run` was not exercised locally; `xauth`, which
   it needs, was missing and is now in the Dockerfile. The Playwright headless Chromium is installed by
   `postCreateCommand` (without `--with-deps`; the Dockerfile's GUI libraries cover it here).
-- CI definitions have not run on GitHub or Azure yet (no push from the development session).
+- The owner pushed to GitHub; the CI result was not checked from the dev container (no `gh` login). Azure Pipelines has not run yet.
 - `pnpm crosscheck:zephyr` needs network access, so it is not part of `pnpm test`; its report is committed.
 - Only STM32H743 parts are imported (ADR 0005).
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
 - Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
-- The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real (private) GitHub repository or Azure Repos.
+- The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real GitHub repository or Azure Repos.
+- `pinmapr fmt --check` (optional ordering check named in CLAUDE.md) is not implemented.
+- The visual editor cannot rename signals or groups, add an empty group, or edit `ignore:` entries;
+  these need new edit operations in `core` (text editor and quick fixes cover them today).
