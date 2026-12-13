@@ -105,6 +105,9 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   monospace pins, AF badges, init chips, severity stripes, arrow-key selection; package find, arrow-key
   pin navigation and an info line; light theme checked (`pnpm screenshots` renders both).
 - `pinmapr fmt [--check]` (ADR 0018); new rule `i2c-push-pull` with a quick fix.
+- Edit operations `moveSignalToGroup` (keeps the signal's comments) and `setDefault`; the inspector
+  moves a signal to another or a new group, *Defaults* in the toolbar edits board-level pull, speed
+  and output.
 - `pinmapr.dataRepo` defaults to `KnoerleMan/pinmapr`, so New Board finds devices without settings.
 
 ## Known gaps
@@ -121,7 +124,5 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
 - Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
-- The visual editor cannot edit board-level `defaults` or move a signal to another group (rename and
-  remove/assign cover most cases).
 - The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real GitHub repository or Azure Repos.
 

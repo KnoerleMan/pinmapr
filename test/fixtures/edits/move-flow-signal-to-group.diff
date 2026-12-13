@@ -1,0 +1,13 @@
+@@ line 63
+-
+-  ui:
+-    signals:
+-      led_status: { pin: PE1, function: GPIO_Output, init: low }
+-      led_error: { pin: PE2, function: GPIO_Output, init: low }
+-      button: { pin: PC13, function: GPIO_Input, pull: up }
++      button: { pin: PC13, function: GPIO_Input, pull: up }
++
++  ui:
++    signals:
++      led_status: { pin: PE1, function: GPIO_Output, init: low }
++      led_error: { pin: PE2, function: GPIO_Output, init: low }

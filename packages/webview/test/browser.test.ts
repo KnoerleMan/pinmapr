@@ -450,4 +450,39 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
       ['assignSignal', 'usart1', 'tx'],
     ]);
   });
+
+  /** Pick a value in a vscode-single-select (the dropdown list lives in its shadow DOM). */
+  const choose = (page: Page, label: string, v: string) =>
+    page.getByLabel(label, { exact: true }).evaluate((el, v) => {
+      (el as HTMLSelectElement).value = v;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    }, v);
+
+  it('inspector moves a signal to another group and keeps it selected', async () => {
+    const page = await open();
+    await page.locator('tr.signal', { hasText: 'PE3' }).click();
+    const inspector = page.getByRole('region', { name: 'Signal ui.sensor_irq' });
+    await choose(page, 'Move to group', 'imu_spi');
+    await inspector.getByText('Move', { exact: true }).click();
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'moveSignalToGroup', group: 'ui', name: 'sensor_irq', to: 'imu_spi' },
+    });
+  });
+
+  it('board defaults: choosing a value sets it, the built-in entry removes it', async () => {
+    const page = await open();
+    await page.getByText('Defaults', { exact: true }).click();
+    await page.getByRole('form', { name: 'Board defaults' }).waitFor();
+    await choose(page, 'Default speed', 'high');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'setDefault', property: 'speed', value: 'high' },
+    });
+    await choose(page, 'Default output', '');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'setDefault', property: 'output', value: null },
+    });
+  });
 });

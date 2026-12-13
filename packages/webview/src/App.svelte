@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { OUTPUT_VALUES, PULL_VALUES, SPEED_VALUES } from '@pinmapr/model/values';
   import type { BoardState, DeviceView, EditOperation, GroupView, HostMessage } from '@pinmapr/model';
   import { PROTOCOL_VERSION } from '@pinmapr/model/values';
   import { onHostMessage, post } from './host';
@@ -27,6 +28,16 @@
   let planned = $state<string[]>([]);
   /** New group form. */
   let adding = $state<{ name: string; peripheral: string } | null>(null);
+  let showDefaults = $state(false);
+  const DEFAULT_PROPERTIES = [
+    { property: 'pull', label: 'Pull', values: PULL_VALUES, builtin: 'none' },
+    { property: 'speed', label: 'Speed', values: SPEED_VALUES, builtin: 'low' },
+    { property: 'output', label: 'Output', values: OUTPUT_VALUES, builtin: 'push-pull' },
+  ] as const;
+  function setDefault(property: 'pull' | 'speed' | 'output', v: string) {
+    if ((board?.defaults[property] ?? '') === v) return;
+    edit([{ op: 'setDefault', property, value: v || null }]);
+  }
 
   onHostMessage((m: HostMessage) => {
     if (m.type === 'state') {
@@ -209,11 +220,47 @@
           >
             <span class="codicon codicon-expand-all"></span>
           </button>
+          <vscode-button
+            secondary
+            title="Board-wide pull, speed and output type for signals that do not set them"
+            onclick={() => (showDefaults = !showDefaults)}
+          >
+            <span class="codicon codicon-settings" slot="content-before"></span>
+            Defaults
+          </vscode-button>
           <vscode-button secondary onclick={() => (adding = adding ? null : { name: '', peripheral: '' })}>
             <span class="codicon codicon-add" slot="content-before"></span>
             Add group
           </vscode-button>
         </div>
+        {#if showDefaults}
+          <div class="add-group defaults" role="form" aria-label="Board defaults">
+            <span class="muted">Defaults for signals that do not set a value:</span>
+            {#each DEFAULT_PROPERTIES as d (d.property)}
+              <span class="default">
+                <span aria-hidden="true">{d.label}</span>
+                <vscode-single-select
+                  aria-label="Default {d.label.toLowerCase()}"
+                  value={board.defaults[d.property] ?? ''}
+                  onchange={(e: Event) => setDefault(d.property, value(e))}
+                >
+                  <vscode-option value="">{d.builtin} (built-in)</vscode-option>
+                  {#each d.values as v (v)}
+                    <vscode-option value={v}>{v}</vscode-option>
+                  {/each}
+                </vscode-single-select>
+              </span>
+            {/each}
+            <button
+              class="tool"
+              title="Close"
+              aria-label="Close board defaults"
+              onclick={() => (showDefaults = false)}
+            >
+              <span class="codicon codicon-close"></span>
+            </button>
+          </div>
+        {/if}
         {#if adding}
           <div class="add-group" role="form" aria-label="New group">
             <vscode-textfield
@@ -282,6 +329,7 @@
             onedit={edit}
             onclose={() => selectSignal(null)}
             onshowtext={(offset: number) => post({ type: 'showText', offset })}
+            onselect={(id: string) => (selected = id)}
           />
         {/if}
         <SignalSearch
@@ -473,6 +521,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+  }
+  .defaults .default {
+    align-items: center;
+    display: flex;
+    gap: 4px;
   }
   .add-group {
     align-items: center;

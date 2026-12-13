@@ -8,8 +8,15 @@
     onedit: (ops: EditOperation[]) => void;
     onclose: () => void;
     onshowtext: (offset: number) => void;
+    /** The signal got a new id (moved to another group). */
+    onselect: (id: string) => void;
   }
-  let { board, signal, onedit, onclose, onshowtext }: Props = $props();
+  let { board, signal, onedit, onclose, onshowtext, onselect }: Props = $props();
+
+  /** Target group of a move; `NEW` asks for a name. */
+  const NEW = '\u0000new';
+  let target = $state('');
+  let newGroup = $state('');
 
   const diagnostics = $derived(diagnosticsOf(board, signal.id));
   const ignored = $derived(Object.entries(signal.ignore));
@@ -19,7 +26,23 @@
   $effect(() => {
     name = signal.name;
     ignoring = null;
+    target = signal.group;
+    newGroup = '';
   });
+  const moveTo = $derived(target === NEW ? newGroup.trim() : target);
+  const moveProblem = $derived.by(() => {
+    if (target === NEW && !isLogicalName(moveTo)) return 'Letters, digits and _; start with a letter.';
+    const g = board.groups.find((x) => x.name === moveTo);
+    if (g && moveTo !== signal.group && g.signals.some((x) => x.name === signal.name))
+      return `${moveTo} already has a signal ${signal.name}; rename it first.`;
+    return null;
+  });
+
+  function move() {
+    if (moveProblem || !moveTo || moveTo === signal.group) return;
+    onedit([{ op: 'moveSignalToGroup', group: signal.group, name: signal.name, to: moveTo }]);
+    onselect(`${moveTo}.${signal.name}`);
+  }
   const value = (e: Event) => (e.target as HTMLInputElement).value;
   const taken = $derived(
     board.groups.find((g) => g.name === signal.group)?.signals.some((s) => s.name === name.trim()) ?? false,
@@ -88,6 +111,35 @@
     {#if !nameOk}<span class="hint error">
         {taken ? 'Another signal of the group has this name.' : 'Letters, digits and _; start with a letter.'}
       </span>{/if}
+  </div>
+
+  <div class="field">
+    <span class="label">Group</span>
+    <div class="row">
+      <vscode-single-select
+        aria-label="Move to group"
+        value={target}
+        onchange={(e: Event) => (target = value(e))}
+      >
+        {#each board.groups as g (g.name)}
+          <vscode-option value={g.name}>{g.name}{g.peripheral ? ` (${g.peripheral})` : ''}</vscode-option>
+        {/each}
+        <vscode-option value={NEW}>New group…</vscode-option>
+      </vscode-single-select>
+      <vscode-button secondary disabled={!!moveProblem || !moveTo || moveTo === signal.group} onclick={move}>
+        Move
+      </vscode-button>
+    </div>
+    {#if target === NEW}
+      <vscode-textfield
+        aria-label="New group name"
+        placeholder="Group name, e.g. imu_irq"
+        value={newGroup}
+        oninput={(e: Event) => (newGroup = value(e))}
+        onkeydown={(e: KeyboardEvent) => e.key === 'Enter' && move()}
+      ></vscode-textfield>
+    {/if}
+    {#if moveProblem && (target !== NEW || newGroup)}<span class="hint error">{moveProblem}</span>{/if}
   </div>
 
   {#if diagnostics.length}

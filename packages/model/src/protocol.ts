@@ -94,6 +94,20 @@ export const EditOperation = Type.Union([
     { additionalProperties: false },
   ),
   Type.Object({ op: Type.Literal('removeGroup'), group: Name }, { additionalProperties: false }),
+  /** Move a signal (with its comments) into another group; `to` is created if it does not exist. */
+  Type.Object(
+    { op: Type.Literal('moveSignalToGroup'), group: Name, name: Name, to: LogicalNameT },
+    { additionalProperties: false },
+  ),
+  /** Board-level default of an electrical property (`null` removes it). */
+  Type.Object(
+    {
+      op: Type.Literal('setDefault'),
+      property: Type.Union([Type.Literal('pull'), Type.Literal('speed'), Type.Literal('output')]),
+      value: Type.Union([Name, Type.Null()]),
+    },
+    { additionalProperties: false },
+  ),
   Type.Object(
     { op: Type.Literal('setGroupNote'), group: Name, note: Type.Union([Name, Type.Null()]) },
     { additionalProperties: false },
@@ -185,6 +199,8 @@ export interface BoardState {
   part: string | null;
   groups: GroupView[];
   reserved: { pin: string; reason: string }[];
+  /** Board-level `defaults` as written (null: not set, the built-in value applies). */
+  defaults: { pull: string | null; speed: string | null; output: string | null };
   diagnostics: DiagnosticView[];
   /** Why the board cannot be shown as a table (YAML syntax error, not a board). */
   problem: string | null;

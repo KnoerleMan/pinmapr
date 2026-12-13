@@ -1,0 +1,47 @@
+@@ line 47
+-      cs:
+-        pin: PD14
+-        function: GPIO_Output
+-        init: high # chip select is active low
+-        speed: medium
+-
+-  can:
+-    peripheral: FDCAN1
+-    signals:
+-      rx: { pin: PD0, function: FDCAN1_RX }
+-      tx: { pin: PD1, function: FDCAN1_TX }
+-
+-  analog:
+-    signals:
+-      vbat_sense: { pin: PC0, function: ADC1_INP10, note: Divider 1:4 }
+-      dac_out: { pin: PA4, function: DAC1_OUT1 }
+-
+-  ui:
+-    signals:
+-      led_status: { pin: PE1, function: GPIO_Output, init: low }
+-      led_error: { pin: PE2, function: GPIO_Output, init: low }
+-      button: { pin: PC13, function: GPIO_Input, pull: up }
+-      sensor_irq: { pin: PE3, function: GPIO_EXTI, pull: up }
++
++  can:
++    peripheral: FDCAN1
++    signals:
++      rx: { pin: PD0, function: FDCAN1_RX }
++      tx: { pin: PD1, function: FDCAN1_TX }
++
++  analog:
++    signals:
++      vbat_sense: { pin: PC0, function: ADC1_INP10, note: Divider 1:4 }
++      dac_out: { pin: PA4, function: DAC1_OUT1 }
++
++  ui:
++    signals:
++      led_status: { pin: PE1, function: GPIO_Output, init: low }
++      led_error: { pin: PE2, function: GPIO_Output, init: low }
++      button: { pin: PC13, function: GPIO_Input, pull: up }
++      sensor_irq: { pin: PE3, function: GPIO_EXTI, pull: up }
++      cs:
++        pin: PD14
++        function: GPIO_Output
++        init: high # chip select is active low
++        speed: medium

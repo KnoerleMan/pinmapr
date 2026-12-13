@@ -84,6 +84,11 @@ export function boardState(result: ValidationResult, file: string, version: numb
     part: board?.device?.part ?? null,
     groups,
     reserved: Object.entries(board?.reserved ?? {}).map(([pin, reason]) => ({ pin, reason })),
+    defaults: {
+      pull: board?.defaults?.pull ?? null,
+      speed: board?.defaults?.speed ?? null,
+      output: board?.defaults?.output ?? null,
+    },
     diagnostics,
     problem: syntax
       ? `The file has YAML syntax errors (line ${syntax.range.start.line}): ${syntax.message} Fix them in the text editor.`

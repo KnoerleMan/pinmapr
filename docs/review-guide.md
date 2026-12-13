@@ -51,7 +51,8 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
   Enter) to edit: name (renames), pin, function, pull, speed, output, init, note; the peripheral
   dropdown changes the instance (`SPI1` → `SPI2`) and re-routes the functions. Arrow keys move the
   selection, Esc clears it.
-- **Inspector** (right, with a signal selected): rename, the signal's problems with *Ignore with
+- **Defaults** (toolbar): board-wide pull, speed and output for signals that do not set them.
+- **Inspector** (right, with a signal selected): rename, move to another or a new group, the signal's problems with *Ignore with
   reason…*, and its ignored rules with a button to check them again.
 - **Signal search** (right): type `usart2 tx` → candidate pins with status and AF. *Assign* proposes
   a group and name (`usart2.tx`) and writes the signal. Select a row in the table first and the search

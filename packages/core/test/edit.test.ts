@@ -94,6 +94,12 @@ const cases: [string, BoardOperation][] = [
   ['set-group-note-new', { op: 'setGroupNote', group: 'imu_spi', note: 'IMU U4 on SPI1' }],
   ['set-group-note-existing', { op: 'setGroupNote', group: 'sensor_i2c', note: '4k7 pull-ups' }],
   ['remove-group-note', { op: 'setGroupNote', group: 'sensor_i2c', note: null }],
+  ['move-flow-signal-to-group', { op: 'moveSignalToGroup', group: 'ui', name: 'button', to: 'analog' }],
+  ['move-block-signal-to-group', { op: 'moveSignalToGroup', group: 'imu_spi', name: 'cs', to: 'ui' }],
+  ['move-signal-to-new-group', { op: 'moveSignalToGroup', group: 'ui', name: 'sensor_irq', to: 'imu_irq' }],
+  ['set-default-existing', { op: 'setDefault', property: 'speed', value: 'medium' }],
+  ['set-default-new', { op: 'setDefault', property: 'pull', value: 'up' }],
+  ['remove-default', { op: 'setDefault', property: 'output', value: null }],
   ['set-integrity', { op: 'setDevice', field: 'integrity', value: 'sha256:' + '0'.repeat(64) }],
 ];
 
@@ -198,6 +204,28 @@ groups:
         '  spi2:\n    peripheral: SPI2\n    signals:\n' +
         '      sck: { pin: PB13, function: SPI2_SCK }\n      miso: { pin: PB14, function: SPI2_MISO }\n',
     );
+  });
+
+  it('creates a defaults section after device, and removes it with its last entry', () => {
+    const withDefault = editBoard(minimal, { op: 'setDefault', property: 'pull', value: 'up' }).text;
+    expect(withDefault).toBe(
+      minimal.replace('pack: test@2026.01.0 }\n', 'pack: test@2026.01.0 }\n\ndefaults:\n  pull: up\n'),
+    );
+    expect(editBoard(withDefault, { op: 'setDefault', property: 'pull', value: null }).text).toBe(
+      minimal.replace('pack: test@2026.01.0 }\n', 'pack: test@2026.01.0 }\n\n'),
+    );
+  });
+
+  it('moves a signal into an empty group and refuses name collisions', () => {
+    const two = minimal + '  other:\n    signals: {}\n';
+    expect(editBoard(two, { op: 'moveSignalToGroup', group: 'only', name: 'a', to: 'other' }).text).toBe(
+      minimal.replace('    signals:\n      a: { pin: PA0, function: GPIO_Input }\n', '    signals: {}\n') +
+        '  other:\n    signals:\n      a: { pin: PA0, function: GPIO_Input }\n',
+    );
+    const clash = minimal + '  other:\n    signals:\n      a: { pin: PA1, function: GPIO_Input }\n';
+    expect(() =>
+      editBoard(clash, { op: 'moveSignalToGroup', group: 'only', name: 'a', to: 'other' }),
+    ).toThrow(EditError);
   });
 
   it('rejects renaming onto an existing name and missing groups', () => {

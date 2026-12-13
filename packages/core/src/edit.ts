@@ -73,7 +73,7 @@ export class BoardEditor {
     if (this.source.doc.errors.length) throw new EditError('the board file has YAML syntax errors');
   }
 
-  private get indentStep(): string {
+  get indentStep(): string {
     const m = /^\n?( +)\S/m.exec(this.text.slice(this.text.indexOf('\n')));
     return m ? ' '.repeat(Math.min(m[1]!.length, 4)) : '  ';
   }
@@ -284,6 +284,48 @@ export class BoardEditor {
     return this;
   }
 
+  /**
+   * Move the entry at `path` (with the comment lines directly above it) to the end of the block
+   * mapping at `toParent`, re-indented. Falls back to delete + insert of the value (comments inside
+   * the entry are lost) when either side is not a non-empty block mapping.
+   */
+  moveEntry(path: YamlPath, toParent: YamlPath, value: Value): this {
+    const pair = this.source.pair(path);
+    if (!pair) throw new EditError(`${path.join('.')} does not exist`);
+    const key = String(path[path.length - 1]);
+    const from = this.map(path.slice(0, -1))!;
+    const target = this.map(toParent);
+    if (from.flow || !target || target.flow || target.items.length === 0) {
+      this.delete(path);
+      return this.insert(toParent, key, value);
+    }
+    if (target.items.some((p) => isScalar(p.key) && p.key.value === key)) {
+      throw new EditError(`${[...toParent, key].join('.')} already exists`);
+    }
+    const keyStart = (pair.key as Node).range![0];
+    let start = this.lineStart(keyStart);
+    const indent = keyStart - start;
+    while (start > 0) {
+      const prevStart = this.lineStart(start - 1);
+      const line = this.text.slice(prevStart, start - 1);
+      if (/^\s*#/.test(line) && line.length - line.trimStart().length === indent) start = prevStart;
+      else break;
+    }
+    const chunk = this.text.slice(start, this.lineEnd(this.pairEnd(pair)));
+    const targetIndent = this.column((target.items[0]!.key as Node).range![0]);
+    const delta = targetIndent - indent;
+    const moved = chunk
+      .split('\n')
+      .map((l) =>
+        delta >= 0 ? ' '.repeat(delta) + l : l.slice(Math.min(-delta, l.length - l.trimStart().length)),
+      )
+      .join('\n');
+    const last = target.items[target.items.length - 1]!;
+    this.delete(path);
+    this.edits.push({ offset: this.lineEnd(this.pairEnd(last)), length: 0, text: `\n${moved}` });
+    return this;
+  }
+
   result(): { text: string; edits: TextEdit[] } {
     return { text: applyEdits(this.text, this.edits), edits: [...this.edits] };
   }
@@ -296,6 +338,22 @@ export type { SignalProperty } from '@pinmapr/model';
 export type BoardOperation = EditOperation;
 
 const signalPath = (group: string, name: string) => ['groups', group, 'signals', name];
+
+/** One edit that turns `a` into `b` (common prefix and suffix kept). */
+function minimalEdit(a: string, b: string): TextEdit {
+  let start = 0;
+  while (start < a.length && start < b.length && a[start] === b[start]) start++;
+  let end = 0;
+  while (end < a.length - start && end < b.length - start && a[a.length - 1 - end] === b[b.length - 1 - end])
+    end++;
+  return { offset: start, length: a.length - start - end, text: b.slice(start, b.length - end) };
+}
+
+/** The value at `path` as plain data, for re-inserting it elsewhere. */
+function plain(src: SourceDoc, path: string[]): Value {
+  const node = src.node(path);
+  return (node as { toJSON(): Value }).toJSON();
+}
 
 /** Compute the minimal text edits for a board operation. */
 export function editBoard(text: string, operation: BoardOperation): { text: string; edits: TextEdit[] } {
@@ -413,6 +471,47 @@ export function editBoard(text: string, operation: BoardOperation): { text: stri
       ed.insert(['groups'], operation.group, value);
       break;
     }
+    case 'moveSignalToGroup': {
+      const path = signalPath(operation.group, operation.name);
+      if (src.node(path) === undefined)
+        throw new EditError(`signal ${operation.group}.${operation.name} does not exist`);
+      if (operation.to === operation.group) break;
+      if (src.node(['groups', operation.to]) === undefined) {
+        // A new group: create it with the signal (no peripheral; the user may set one). Two passes,
+        // because deleting the last signal of the file and appending the group touch the same spot.
+        const value = plain(src, path);
+        const first = new BoardEditor(text).delete(path).result().text;
+        const second = new BoardEditor(first)
+          .insert(['groups'], operation.to, { signals: { [operation.name]: value } })
+          .result().text;
+        return { text: second, edits: [minimalEdit(text, second)] };
+      }
+      if (src.node([...signalPath(operation.to, operation.name)]) !== undefined) {
+        throw new EditError(`group ${operation.to} already has a signal ${operation.name}`);
+      }
+      ed.moveEntry(path, ['groups', operation.to, 'signals'], plain(src, path));
+      break;
+    }
+    case 'setDefault':
+      if (operation.value === null) {
+        const defaults = src.node(['defaults']);
+        if (isMap(defaults) && defaults.items.length === 1 && src.node(['defaults', operation.property]))
+          ed.delete(['defaults']);
+        else ed.delete(['defaults', operation.property]);
+      } else if (src.node(['defaults']) === undefined) {
+        // `defaults:` goes after `device:`, where the format expects it.
+        const device = src.pair(['device']);
+        if (!device) throw new EditError('the board has no device section');
+        const end = text.indexOf('\n', (device.value as Node).range![1] - 1);
+        const at = end < 0 ? text.length : end + 1;
+        const step = ed.indentStep;
+        ed.edits.push({
+          offset: at,
+          length: 0,
+          text: `\ndefaults:\n${step}${operation.property}: ${formatScalar(operation.value, false)}\n`,
+        });
+      } else ed.set(['defaults', operation.property], operation.value);
+      break;
     case 'removeGroup':
       if (src.node(['groups', operation.group]) === undefined) {
         throw new EditError(`group ${operation.group} does not exist`);
