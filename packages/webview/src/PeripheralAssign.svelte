@@ -95,7 +95,15 @@
     const ops: EditOperation[] = [];
     if (!existingGroup) ops.push({ op: 'addGroup', group: g, peripheral });
     for (const fn of selected) {
-      ops.push({ op: 'assignSignal', group: g, name: names[fn]!.trim(), pin: proposal[fn]!, function: fn });
+      ops.push({
+        op: 'assignSignal',
+        group: g,
+        name: names[fn]!.trim(),
+        pin: proposal[fn]!,
+        function: fn,
+        // I2C lines need open-drain outputs (rule i2c-push-pull).
+        ...(/^(FMP)?I2C\d*_(SCL|SDA|SMBA)$/.test(fn) ? { properties: { output: 'open-drain' } } : {}),
+      });
     }
     onedit(ops);
     onclose();

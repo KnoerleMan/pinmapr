@@ -416,4 +416,38 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
     await find.press('Escape');
     await expect.poll(() => page.locator('g.pin.unfound').count()).toBe(0);
   });
+
+  it('an empty board offers starter peripherals that open the whole-peripheral assign', async () => {
+    const page = await open();
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const text = fs
+      .readFileSync(
+        path.join(
+          import.meta.dirname,
+          '..',
+          '..',
+          '..',
+          'examples',
+          'sensorboard',
+          'sensorboard.pinmap.yaml',
+        ),
+        'utf8',
+      )
+      .replace(/\ngroups:\n[\s\S]*$/, '\ngroups: {}\n');
+    await page.evaluate((ms) => {
+      for (const m of ms) (window as unknown as { __send: (m: unknown) => void }).__send(m);
+    }, exampleMessages(text));
+    const start = page.getByRole('region', { name: 'Get started' });
+    await start.waitFor();
+    expect(await page.locator('table').count()).toBe(0);
+    await start.getByText('USART1').click();
+    await page.getByRole('region', { name: 'Assign USART1' }).getByText('Assign 2 signals').click();
+    const m = (await lastEdit(page)) as { operations: Record<string, unknown>[] };
+    expect(m.operations.map((o) => [o['op'], o['group'], o['name'] ?? null])).toEqual([
+      ['addGroup', 'usart1', null],
+      ['assignSignal', 'usart1', 'rx'],
+      ['assignSignal', 'usart1', 'tx'],
+    ]);
+  });
 });

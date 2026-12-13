@@ -70,6 +70,11 @@ export const RULES: RuleInfo[] = [
     description: 'A GPIO output does not declare `init: low` or `init: high`.',
   },
   {
+    id: 'i2c-push-pull',
+    severity: 'warning',
+    description: 'An I2C line (SCL, SDA, SMBA) is push-pull; the bus needs open-drain outputs.',
+  },
+  {
     id: 'naming',
     severity: 'warning',
     description: 'Group or signal names violate the naming convention or collide in generated code.',
@@ -94,6 +99,9 @@ export interface RuleContext {
 type Emit = (d: Omit<Diagnostic, 'severity' | 'file'>) => void;
 
 const usable = (s: ResolvedSignal) => s.pinName !== TODO;
+
+/** I2C bus lines of any I2C instance (`I2C1_SCL`, `FMPI2C1_SDA`, `I2C4_SMBA`). */
+export const isI2cLine = (fn: string) => /^(FMP)?I2C\d*_(SCL|SDA|SMBA)$/.test(fn);
 
 export function runRules(ctx: RuleContext, emit: Emit): void {
   const { source, board, device, index, signals } = ctx;
@@ -168,6 +176,16 @@ export function runRules(ctx: RuleContext, emit: Emit): void {
         rule: 'output-init-missing',
         message: `${s.id} is an output and must declare init: low or init: high.`,
         range: source.keyRange(s.path),
+        signal: s.id,
+      });
+    }
+
+    if (isI2cLine(s.function) && s.output === 'push-pull') {
+      const explicit = s.raw.output !== undefined;
+      emit({
+        rule: 'i2c-push-pull',
+        message: `${s.id} is an I2C line but ${explicit ? 'set to' : 'defaults to'} push-pull; use output: open-drain.`,
+        range: explicit ? source.valueRange([...s.path, 'output']) : source.keyRange(s.path),
         signal: s.id,
       });
     }

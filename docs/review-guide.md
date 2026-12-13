@@ -42,13 +42,26 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
 
 ![Signal table](images/editor-table.png)
 
-- **Signal table**: signals grouped by peripheral group. Filter at the top, click a column header to
-  sort (sorting removes the grouping). Double-click a cell (or press Enter) to edit: pin, function, pull, speed, output, init,
-  note; the peripheral dropdown on the group row changes the instance (`SPI1` → `SPI2`) and moves the
-  signals to valid pins. The icons on the right jump to the YAML or remove the signal.
+- **Header**: board, part and package, problem count, and buttons for the code preview, the YAML text
+  and **Generate**.
+- **Signal table**: each group is a card with its peripheral, signal count and note; hover the group
+  header to add a signal, add or edit the note, rename or remove the group (two clicks). Groups
+  collapse (chevron, or collapse/expand all in the toolbar); *Add group* creates an empty one. Filter at
+  the top, click a column header to sort (sorting shows a flat list). Double-click a cell (or press
+  Enter) to edit: name (renames), pin, function, pull, speed, output, init, note; the peripheral
+  dropdown changes the instance (`SPI1` → `SPI2`) and re-routes the functions. Arrow keys move the
+  selection, Esc clears it.
+- **Inspector** (right, with a signal selected): rename, the signal's problems with *Ignore with
+  reason…*, and its ignored rules with a button to check them again.
 - **Signal search** (right): type `usart2 tx` → candidate pins with status and AF. *Assign* proposes
   a group and name (`usart2.tx`) and writes the signal. Select a row in the table first and the search
   shows where that signal can move instead (*Move here*).
+- **Whole peripheral**: type `spi2` and pick *SPI2*: SCK, MISO and MOSI are preselected on free pins
+  close together (highlighted in the package view); change a pin and the others adapt, tick NSS if
+  needed, then *Assign 3 signals* creates the group and all signals in one undo step. I2C signals get
+  `output: open-drain`. An empty board offers USART1, SPI1, I2C1, … as starters.
+
+![Whole-peripheral assign](images/editor-peripheral.png)
 
 ![Signal search with a selected signal](images/editor-search.png)
 
@@ -58,13 +71,19 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
   in green without dragging. **Ctrl+mouse wheel** (or pinch) zooms at the cursor, the wheel or a drag on
   the background pans, the toolbar and `+`/`-`/`0` zoom and fit; the zoom survives switching tabs.
   Click a free pin to see what it can do: pick a function to assign it there, or reserve the pin
-  with a reason. A BGA device is drawn as a ball grid.
+  with a reason. *Find* (`usart1 tx`, `PA9`, `imu_spi`) dims every other pin; Enter selects a single
+  match. Arrow keys walk the pins, Enter selects, Esc clears; the line below the drawing describes the
+  hovered pin. A BGA device is drawn as a ball grid.
 
 ![Package view](images/editor-package.png)
 
 ![What can this pin do?](images/editor-package-pin.png)
 
 ![Package view, zoomed in](images/editor-package-zoom.png)
+
+The editor follows the VS Code theme:
+
+![Light theme](images/editor-light.png)
 
 ## 4. Code preview and generation (2 min)
 

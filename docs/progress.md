@@ -96,6 +96,17 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - `docs/showcase.md` (demo script for a machine without Node.js), release notes in
   `docs/release-notes/` used by the release workflow for the draft.
 
+### Second polish round (2026-12-13)
+
+- Core edit operations `renameSignal`, `renameGroup`, `addGroup`, `removeGroup`, `setGroupNote`.
+- Visual editor: whole-peripheral assign with pin proposals close together on the package; signal
+  inspector (rename, ignore with reason, stop ignoring); group cards (rename, note, add signal, remove,
+  collapse); add group; empty-board start card; header with Generate/preview/text buttons; table with
+  monospace pins, AF badges, init chips, severity stripes, arrow-key selection; package find, arrow-key
+  pin navigation and an info line; light theme checked (`pnpm screenshots` renders both).
+- `pinmapr fmt [--check]` (ADR 0018); new rule `i2c-push-pull` with a quick fix.
+- `pinmapr.dataRepo` defaults to `KnoerleMan/pinmapr`, so New Board finds devices without settings.
+
 ## Known gaps
 
 - The dev container was not rebuilt from scratch in this session (the work ran inside an already
@@ -110,5 +121,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
 - Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
+- The visual editor cannot edit board-level `defaults` or move a signal to another group (rename and
+  remove/assign cover most cases).
 - The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real GitHub repository or Azure Repos.
 

@@ -136,6 +136,15 @@
               }
             },
             {
+              "id": "i2c-push-pull",
+              "shortDescription": {
+                "text": "An I2C line (SCL, SDA, SMBA) is push-pull; the bus needs open-drain outputs."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
               "id": "naming",
               "shortDescription": {
                 "text": "Group or signal names violate the naming convention or collide in generated code."
@@ -352,7 +361,7 @@
         },
         {
           "ruleId": "todo",
-          "ruleIndex": 15,
+          "ruleIndex": 16,
           "level": "warning",
           "message": {
             "text": "todo.later: pin is TODO."
@@ -375,7 +384,7 @@
         },
         {
           "ruleId": "todo",
-          "ruleIndex": 15,
+          "ruleIndex": 16,
           "level": "warning",
           "message": {
             "text": "todo.later: function is TODO."

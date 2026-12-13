@@ -34,7 +34,7 @@ describe('pinmapr import csv', () => {
     );
     expect(r.code).toBe(0);
     expect(r.stdout).toContain('wrote old.pinmap.yaml (16 imported, 3 with TODO, 1 skipped, 0 filtered)');
-    expect(r.stdout).toContain('old.pinmap.yaml: 0 errors, 3 warnings');
+    expect(r.stdout).toContain('old.pinmap.yaml: 0 errors, 5 warnings');
     expect(project.read('old.import-report.md')).toContain('| 22 | todo | ui.old_testpoint |');
     expect((await cli(['validate', 'old.pinmap.yaml'], project.dir)).code).toBe(0);
   });

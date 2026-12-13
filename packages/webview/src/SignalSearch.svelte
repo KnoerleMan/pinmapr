@@ -23,7 +23,7 @@
     onedit: (ops: EditOperation[]) => void;
     onclosepin?: () => void;
     /** "Add signal" on a group (a new object each time). */
-    request?: { group: string; peripheral: string | null } | null;
+    request?: { group: string | null; peripheral: string | null } | null;
     /** Pins a whole-peripheral plan would use. */
     onplan?: (pins: string[]) => void;
   }

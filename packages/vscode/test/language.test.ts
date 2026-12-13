@@ -108,6 +108,20 @@ describe('quick fixes', () => {
     expect(fixed).toBe(boardText);
   });
 
+  it('sets open-drain on an I2C line', () => {
+    const text = boardText.replace(
+      'scl: { pin: PB8, function: I2C1_SCL, output: open-drain }',
+      'scl: { pin: PB8, function: I2C1_SCL }',
+    );
+    const { result, diagnostic } = diagnosticsOf(text, 'i2c-push-pull');
+    const fixes = quickFixes(text, diagnostic, result);
+    expect(fixes.map((f) => f.title)).toEqual([
+      'Set output: open-drain on sensor_i2c.scl',
+      'Ignore i2c-push-pull for sensor_i2c.scl (with reason)',
+    ]);
+    expect(applyEdits(text, fixes[0]!.edits)).toBe(boardText);
+  });
+
   it('adds a missing init', () => {
     const text = boardText.replace(
       'led_status: { pin: PE1, function: GPIO_Output, init: low }',

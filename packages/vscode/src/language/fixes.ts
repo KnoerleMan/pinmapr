@@ -77,6 +77,17 @@ export function quickFixes(text: string, diagnostic: Diagnostic, result: Validat
     );
   }
 
+  if (diagnostic.rule === 'i2c-push-pull') {
+    out.push(
+      fix(
+        text,
+        `Set output: open-drain on ${signal.id}`,
+        { op: 'setProperty', group, name, property: 'output', value: 'open-drain' },
+        true,
+      ),
+    );
+  }
+
   const rule = RULES.find((r) => r.id === diagnostic.rule);
   if (rule && !rule.fixed) {
     out.push(

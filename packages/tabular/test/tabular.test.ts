@@ -103,7 +103,13 @@ describe('importCsv', () => {
     const r = run();
     const validation = validateBoard({ boardText: r.boardText, boardFile: 'b.pinmap.yaml', deviceText });
     expect(validation.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    expect(validation.diagnostics.map((d) => d.rule)).toEqual(['todo', 'todo', 'system-pin']);
+    expect(validation.diagnostics.map((d) => d.rule)).toEqual([
+      'i2c-push-pull', // the old sheet only says "OD" in a comment
+      'i2c-push-pull',
+      'todo',
+      'todo',
+      'system-pin',
+    ]);
     // Rows 5..25 except the empty row 24: every one has an outcome.
     expect(r.rows.map((x) => x.row)).toEqual([...Array.from({ length: 19 }, (_, i) => i + 5), 25]);
     expect(r.emptyRows).toBe(1);

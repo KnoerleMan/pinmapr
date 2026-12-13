@@ -33,3 +33,10 @@ M3 lists the rules and the edit operations but leaves details open.
 
 The edit engine is a small amount of custom code; its behaviour is pinned by golden diffs in
 `test/fixtures/edits/`.
+
+## Addendum (2026-12-13): `i2c-push-pull`
+
+Warning when an I2C line (`I2C<n>_SCL`, `_SDA`, `_SMBA`, also `FMPI2C`) resolves to `output: push-pull`
+(explicitly or from `defaults`). Quick fix: *Set output: open-drain*. The visual editor's
+whole-peripheral assign writes `output: open-drain` for I2C signals. A CSV import from an old pin list
+that only notes "OD" in a comment now shows this warning, which is the point.

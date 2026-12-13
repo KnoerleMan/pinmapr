@@ -341,3 +341,16 @@ export const isLogicalName = (s: string) => /^[A-Za-z][A-Za-z0-9_]*$/.test(s);
 /** Name for a new group of a peripheral: the existing group of that peripheral, else derived from it. */
 export const groupNameFor = (state: BoardState, peripheral: string) =>
   state.groups.find((g) => g.peripheral === peripheral)?.name ?? toName(peripheral);
+
+/** A few peripherals to start a new board with: the first free instance of common types. */
+export function starterPeripherals(device: DeviceView, state: BoardState): string[] {
+  const used = new Set(state.groups.map((g) => g.peripheral));
+  const out: string[] = [];
+  for (const prefix of ['USART', 'SPI', 'I2C', 'FDCAN', 'TIM']) {
+    const first = Object.keys(device.peripherals)
+      .filter((p) => p.startsWith(prefix) && /\d$/.test(p) && !used.has(p))
+      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))[0];
+    if (first) out.push(first);
+  }
+  return out;
+}

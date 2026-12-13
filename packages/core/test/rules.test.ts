@@ -132,7 +132,7 @@ describe('validateBoard', () => {
   it('peripheral-split and peripheral-incomplete', () => {
     const r = run(
       board(
-        `  uart:\n    peripheral: USART1\n    signals:\n      tx: { pin: PA9, function: USART1_TX }\n      rx: { pin: PA1, function: USART2_RX }\n  i2c:\n    peripheral: I2C1\n    signals:\n      scl: { pin: PA10, function: I2C1_SDA }\n`,
+        `  uart:\n    peripheral: USART1\n    signals:\n      tx: { pin: PA9, function: USART1_TX }\n      rx: { pin: PA1, function: USART2_RX }\n  i2c:\n    peripheral: I2C1\n    signals:\n      scl: { pin: PA10, function: I2C1_SDA, output: open-drain }\n`,
       ),
     );
     expect(r.diagnostics.map((d) => [d.rule, d.message])).toEqual([
@@ -195,6 +195,23 @@ describe('validateBoard', () => {
     );
     expect(ignored.diagnostics).toEqual([]);
     expect(rules(ignored.suppressed)).toEqual(['output-init-missing']);
+  });
+
+  it('i2c-push-pull: explicit or from defaults; open-drain passes', () => {
+    const i2c = (props: string) =>
+      board(
+        `  i2c:\n    signals:\n      scl: { pin: PB8, function: I2C1_SCL${props} }\n      sda: { pin: PB9, function: FMPI2C1_SDA, output: open-drain }\n`,
+      );
+    const pushPull = (text: string) => run(text).diagnostics.filter((d) => d.rule === 'i2c-push-pull');
+    const fromDefault = pushPull(i2c(''));
+    expect(fromDefault.map((d) => [d.signal, d.severity, at(d)])).toEqual([['i2c.scl', 'warning', '11:7']]);
+    expect(fromDefault[0]!.message).toBe(
+      'i2c.scl is an I2C line but defaults to push-pull; use output: open-drain.',
+    );
+    const explicit = pushPull(i2c(', output: push-pull'));
+    expect(explicit.map((d) => [d.signal, at(d)])).toEqual([['i2c.scl', '11:52']]);
+    expect(pushPull(i2c(', output: open-drain'))).toEqual([]);
+    expect(pushPull(board(`  g:\n    signals:\n      tx: { pin: PA9, function: USART1_TX }\n`))).toEqual([]);
   });
 
   it('naming', () => {

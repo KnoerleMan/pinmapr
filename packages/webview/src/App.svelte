@@ -2,7 +2,7 @@
   import type { BoardState, DeviceView, EditOperation, GroupView, HostMessage } from '@pinmapr/model';
   import { PROTOCOL_VERSION } from '@pinmapr/model/values';
   import { onHostMessage, post } from './host';
-  import { boardDiagnostics, isLogicalName, peripheralOptions } from './logic';
+  import { boardDiagnostics, isLogicalName, peripheralOptions, starterPeripherals } from './logic';
   import SignalTable from './SignalTable.svelte';
   import SignalSearch from './SignalSearch.svelte';
   import SignalInspector from './SignalInspector.svelte';
@@ -22,7 +22,7 @@
   let packageViewport = $state<Viewport | null>(null);
   let collapsed = $state<string[]>([]);
   /** "Add signal" on a group, handed to the search panel. */
-  let request = $state<{ group: string; peripheral: string | null } | null>(null);
+  let request = $state<{ group: string | null; peripheral: string | null } | null>(null);
   /** Pins of a whole-peripheral plan, highlighted in the package view. */
   let planned = $state<string[]>([]);
   /** New group form. */
@@ -240,17 +240,37 @@
             <vscode-button secondary onclick={() => (adding = null)}>Cancel</vscode-button>
           </div>
         {/if}
-        <SignalTable
-          {board}
-          {device}
-          {filter}
-          {selected}
-          bind:collapsed
-          onselect={selectSignal}
-          onedit={edit}
-          onaddsignal={addSignal}
-          onshowtext={(offset: number) => post({ type: 'showText', offset })}
-        />
+        {#if board.groups.length === 0}
+          <section class="start" aria-label="Get started">
+            <h2>An empty board</h2>
+            <p class="muted">
+              Assign a whole peripheral (its signals land on free pins close together), a single function from
+              the search on the right, or start with an empty group.
+            </p>
+            {#if device}
+              <div class="starters">
+                {#each starterPeripherals(device, board) as p (p)}
+                  <vscode-button secondary onclick={() => (request = { group: null, peripheral: p })}>
+                    <span class="codicon codicon-circuit-board" slot="content-before"></span>
+                    {p}
+                  </vscode-button>
+                {/each}
+              </div>
+            {/if}
+          </section>
+        {:else}
+          <SignalTable
+            {board}
+            {device}
+            {filter}
+            {selected}
+            bind:collapsed
+            onselect={selectSignal}
+            onedit={edit}
+            onaddsignal={addSignal}
+            onshowtext={(offset: number) => post({ type: 'showText', offset })}
+          />
+        {/if}
       {/if}
     </section>
     {#if device}
@@ -438,6 +458,21 @@
   }
   .tool:hover {
     background: var(--vscode-toolbar-hoverBackground);
+  }
+  .start {
+    border: 1px dashed var(--vscode-editorWidget-border, var(--vscode-editorGroup-border));
+    border-radius: 6px;
+    margin-top: 12px;
+    padding: 12px 16px;
+  }
+  .start h2 {
+    font-size: 1.1em;
+    margin: 0 0 4px;
+  }
+  .starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .add-group {
     align-items: center;

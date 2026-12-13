@@ -29,17 +29,23 @@ Open `sensorboard.pinmap.yaml`: readable YAML, one line per signal, comments sur
 - Change `rx: { pin: PA10` to `PA9`: a pin conflict appears while typing. Ctrl+. → *Move debug_uart.rx
   to … (free)*. Only that value changes.
 - Delete `init: low` from `led_status`: outputs must declare their reset level; the quick fix adds it.
+- Delete `output: open-drain` from `sensor_i2c.scl`: I2C needs open-drain; the quick fix puts it back.
 
 ## 3. The visual editor (5 min)
 
 Editor title button **pinmapr: Open Visual Editor** (split it next to the YAML to show both stay in sync).
 
-- Signal table: filter, sort, double-click a cell to edit; the peripheral dropdown moves a group from
-  `SPI1` to `SPI2` and re-routes its pins.
-- Signal search: `usart2 tx` → free pins with AF → *Assign* writes a new signal with a proposed name.
+- Signal table: groups as cards; filter, sort, double-click a cell to edit (also the name: rename);
+  the peripheral dropdown moves a group from `SPI1` to `SPI2` and re-routes its functions.
+- **Whole peripheral** (the highlight): type `spi2` in the search, pick *SPI2*. SCK/MISO/MOSI land on
+  free pins next to each other, shown in purple in the package; change one pin, the rest adapt;
+  *Assign 3 signals* writes the group in one step.
+- Select a signal: the inspector shows its problems with *Ignore with reason…*.
 - Package tab: the LQFP144 coloured by status. Ctrl+mouse wheel zooms at the cursor, drag the
   background to pan. Select `debug_uart.tx` in the table: its possible pins light up green; drag it
   to one. Click a free pin: *what can this pin do?*, assign a function there or reserve the pin.
+  *Find* `usart1 tx` shows every pin that can carry it.
+- **Generate** in the editor header writes the files.
 - Ctrl+Z undoes in either view; the YAML diff stays minimal.
 
 ## 4. Generated code (3 min)
@@ -59,6 +65,7 @@ In a terminal in the demo folder:
 ..\pinmapr.exe validate
 ..\pinmapr.exe pack verify
 ..\pinmapr.exe generate --check   # fails when someone forgot to regenerate
+..\pinmapr.exe fmt --check        # optional: canonical key order
 ..\pinmapr.exe report sensorboard.pinmap.yaml --format html -o pins.html
 ```
 
