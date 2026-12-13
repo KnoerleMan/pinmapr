@@ -145,5 +145,50 @@ export function editorTests(): void {
       await vscode.commands.executeCommand('workbench.action.files.save');
       await vscode.workspace.fs.delete(uri);
     });
+
+    it('applies a whole-peripheral assign and group edits in one undo step; header commands work', async () => {
+      const uri = boardUri();
+      const editor = await openVisual(uri);
+      const document = await vscode.workspace.openTextDocument(uri);
+      const before = document.getText();
+      await waitFor('state', () => editor.stateOf(uri));
+      await editor.receive(uri, {
+        type: 'edits',
+        operations: [
+          { op: 'addGroup', group: 'spi2', peripheral: 'SPI2' },
+          { op: 'assignSignal', group: 'spi2', name: 'sck', pin: 'PB13', function: 'SPI2_SCK' },
+          { op: 'assignSignal', group: 'spi2', name: 'miso', pin: 'PB14', function: 'SPI2_MISO' },
+          { op: 'assignSignal', group: 'spi2', name: 'mosi', pin: 'PB15', function: 'SPI2_MOSI' },
+          { op: 'renameGroup', group: 'ui', to: 'hmi' },
+          { op: 'setGroupNote', group: 'can', note: 'Transceiver U9' },
+        ],
+      });
+      await waitFor('edits applied', () => (document.getText().includes('spi2:') ? true : undefined));
+      const { removed, added } = lineDiff(before, document.getText());
+      assert.deepEqual(removed, ['  ui:']);
+      assert.deepEqual(added, [
+        '    note: Transceiver U9',
+        '  hmi:',
+        '  spi2:',
+        '    peripheral: SPI2',
+        '      sck: { pin: PB13, function: SPI2_SCK }',
+        '      miso: { pin: PB14, function: SPI2_MISO }',
+        '      mosi: { pin: PB15, function: SPI2_MOSI }',
+      ]);
+      const state = await waitFor('new state', () => {
+        const st = editor.stateOf(uri);
+        return st?.groups.some((g) => g.name === 'spi2') ? st : undefined;
+      });
+      assert.deepEqual(state.diagnostics, []);
+      await vscode.commands.executeCommand('undo');
+      await waitFor('undone', () => (document.getText() === before ? true : undefined));
+
+      await editor.receive(uri, { type: 'command', command: 'openText' });
+      await waitFor('text editor', () =>
+        vscode.window.tabGroups.activeTabGroup.activeTab?.input instanceof vscode.TabInputText
+          ? true
+          : undefined,
+      );
+    });
   });
 }

@@ -77,7 +77,7 @@ export function packTests(): void {
 
     after(async () => {
       server.close();
-      await set('dataRepo', undefined);
+      await set('dataRepo', '');
       await set('githubApiUrl', undefined);
     });
     afterEach(revertAll);
@@ -129,7 +129,7 @@ export function packTests(): void {
       } finally {
         await vscode.workspace.fs.writeFile(board, originalBoard);
         await vscode.workspace.fs.writeFile(device, originalDevice);
-        await set('dataRepo', undefined);
+        await set('dataRepo', '');
         await set('githubApiUrl', undefined);
       }
     });
@@ -168,7 +168,7 @@ export function packTests(): void {
         assert.deepEqual(analysis.result.diagnostics, []);
       } finally {
         await set('dataPath', dataPath);
-        await set('dataRepo', undefined);
+        await set('dataRepo', '');
         if (uri) await vscode.workspace.fs.delete(uri);
         await vscode.workspace.fs.delete(device).then(undefined, () => undefined);
         rmSync(repo, { recursive: true, force: true });

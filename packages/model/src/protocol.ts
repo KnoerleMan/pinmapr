@@ -209,5 +209,17 @@ export const WebviewMessage = Type.Union([
     { type: Type.Literal('showText'), offset: Type.Integer({ minimum: 0 }) },
     { additionalProperties: false },
   ),
+  /** Run an extension command for this board (header buttons of the editor). */
+  Type.Object(
+    {
+      type: Type.Literal('command'),
+      command: Type.Union([
+        Type.Literal('generate'),
+        Type.Literal('showCodePreview'),
+        Type.Literal('openText'),
+      ]),
+    },
+    { additionalProperties: false },
+  ),
 ]);
 export type WebviewMessage = Static<typeof WebviewMessage>;

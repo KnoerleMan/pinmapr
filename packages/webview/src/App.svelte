@@ -113,6 +113,34 @@
   {:else if board && !board.problem}
     <span class="pill ok"><span class="codicon codicon-pass"></span> no problems</span>
   {/if}
+  {#if board && !board.problem}
+    <span class="actions">
+      <button
+        class="tool"
+        title="Live preview of the generated files"
+        aria-label="Show code preview"
+        onclick={() => post({ type: 'command', command: 'showCodePreview' })}
+      >
+        <span class="codicon codicon-open-preview"></span>
+      </button>
+      <button
+        class="tool"
+        title="Open the YAML text"
+        aria-label="Open text editor"
+        onclick={() => post({ type: 'command', command: 'openText' })}
+      >
+        <span class="codicon codicon-go-to-file"></span>
+      </button>
+      <vscode-button
+        title="Write the generated files (pinmapr generate)"
+        disabled={counts.errors > 0}
+        onclick={() => post({ type: 'command', command: 'generate' })}
+      >
+        <span class="codicon codicon-run-all" slot="content-before"></span>
+        Generate
+      </vscode-button>
+    </span>
+  {/if}
 </header>
 
 {#if failure}
@@ -323,6 +351,11 @@
   }
   .stat {
     color: var(--vscode-descriptionForeground);
+  }
+  .actions {
+    align-items: center;
+    display: flex;
+    gap: 2px;
   }
   .pill {
     align-items: center;

@@ -44,7 +44,8 @@ cpSync(join(repoRoot, 'examples', 'sensorboard'), join(workspace, 'sensorboard')
 cpSync(join(repoRoot, 'examples', 'generators'), join(workspace, 'generators'), { recursive: true });
 writeFileSync(
   join(workspace, '.vscode', 'settings.json'),
-  JSON.stringify({ 'pinmapr.dataPath': join(repoRoot, 'data') }, null, 2),
+  // No remote packs by default: the tests that need them set pinmapr.dataRepo themselves.
+  JSON.stringify({ 'pinmapr.dataPath': join(repoRoot, 'data'), 'pinmapr.dataRepo': '' }, null, 2),
 );
 
 let extensionPath = pkgDir;

@@ -223,8 +223,8 @@
         },
         "pinmapr.dataRepo": {
           "type": "string",
-          "default": "",
-          "markdownDescription": "Repository with the data packs, used when a device is not in `#pinmapr.dataPath#` and by **pinmapr: Upgrade Pack**: `owner/repo` or a GitHub URL (release assets of the newest release; private repositories use your VS Code GitHub sign-in), or any git URL such as Azure Repos (sparse checkout of `data/` at the newest version tag, with your git credentials)."
+          "default": "KnoerleMan/pinmapr",
+          "markdownDescription": "Repository with the data packs, used when a device is not in `#pinmapr.dataPath#` and by **pinmapr: Upgrade Pack**: `owner/repo` or a GitHub URL (release assets of the newest release; private repositories use your VS Code GitHub sign-in), or any git URL such as Azure Repos (sparse checkout of `data/` at the newest version tag, with your git credentials). Defaults to the public pinmapr repository; set it to an empty string to work offline with local packs only."
         },
         "pinmapr.codegenConfig": {
           "type": "string",

@@ -117,6 +117,14 @@ export class BoardEditorProvider implements vscode.CustomTextEditorProvider {
         if (!ok) session.post({ type: 'editFailed', message: 'The edit could not be applied.' });
         return;
       }
+      case 'command': {
+        const uri = session.document.uri;
+        if (message.command === 'generate') await vscode.commands.executeCommand('pinmapr.generate', uri);
+        else if (message.command === 'showCodePreview')
+          await vscode.commands.executeCommand('pinmapr.showCodePreview');
+        else await vscode.commands.executeCommand('pinmapr.openTextEditor', uri);
+        return;
+      }
       case 'showText': {
         const position = session.document.positionAt(message.offset);
         await vscode.window.showTextDocument(session.document, {
