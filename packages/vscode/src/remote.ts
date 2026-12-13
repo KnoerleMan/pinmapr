@@ -28,7 +28,7 @@ export class PackSources {
     const repo = parseDataRepo(vscode.workspace.getConfiguration('pinmapr').get<string>('dataRepo', ''));
     if (!repo) return [];
     return vscode.window.withProgress(
-      { location: vscode.ProgressLocation.Notification, title: 'PinmapR: fetching data packs' },
+      { location: vscode.ProgressLocation.Notification, title: 'pinmapr: fetching data packs' },
       async () => {
         if (repo.kind === 'github') {
           try {
@@ -52,7 +52,7 @@ export class PackSources {
     } catch (e) {
       output().appendLine(`Remote data packs unavailable: ${(e as Error).message}`);
       void vscode.window.showWarningMessage(
-        `PinmapR: remote data packs unavailable: ${(e as Error).message}`,
+        `pinmapr: remote data packs unavailable: ${(e as Error).message}`,
       );
     }
     const seen = new Set(local.map((p) => `${p.pack.name}@${p.pack.version}`));

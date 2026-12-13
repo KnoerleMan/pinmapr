@@ -88,7 +88,7 @@ export function boardState(result: ValidationResult, file: string, version: numb
     problem: syntax
       ? `The file has YAML syntax errors (line ${syntax.range.start.line}): ${syntax.message} Fix them in the text editor.`
       : board === undefined
-        ? 'The file is not a PinmapR board file.'
+        ? 'The file is not a pinmapr board file.'
         : null,
   };
 }

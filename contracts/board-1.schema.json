@@ -2,7 +2,7 @@
   "$id": "urn:pinmapr:schema:board-1",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
-  "description": "PinmapR board file (`*.pinmap.yaml`).",
+  "description": "pinmapr board file (`*.pinmap.yaml`).",
   "properties": {
     "board": {
       "additionalProperties": false,
@@ -265,6 +265,6 @@
     "device",
     "groups"
   ],
-  "title": "PinmapR board-1",
+  "title": "pinmapr board-1",
   "type": "object"
 }

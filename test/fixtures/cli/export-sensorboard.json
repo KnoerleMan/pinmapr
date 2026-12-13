@@ -1,6 +1,6 @@
 {
   "board": {
-    "description": "Example board for PinmapR",
+    "description": "Example board for pinmapr",
     "designator": "U1",
     "file": "sensorboard.pinmap.yaml",
     "name": "sensorboard",
@@ -361,7 +361,7 @@
       ]
     }
   ],
-  "hash": "sha256:2af33e85e6a3e7f8712b3823616e66db5ae31870a18b960d7202c423a9d315b3",
+  "hash": "sha256:780a5c2af717806f9a89a3a78e2540896c1ba2f11cd7721a1dc06d01bc6b753d",
   "pins": [
     {
       "index": 2,

@@ -7,7 +7,7 @@ M10: a visual editor for `*.pinmap.yaml` that never becomes a second source of t
 ## Decision
 
 - `CustomTextEditorProvider` `pinmapr.boardEditor`, `priority: "option"`: the text editor stays the
-  default; the visual editor is opened with **PinmapR: Open Visual Editor**, the editor title button
+  default; the visual editor is opened with **pinmapr: Open Visual Editor**, the editor title button
   or "Open With…".
 - **The TextDocument is the only model.** The host analyzes the document (same cached analysis as the
   language features) and sends a `BoardState` (groups, signals with effective and explicit values,

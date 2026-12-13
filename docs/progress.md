@@ -65,12 +65,12 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   diagnostics; all edits are minimal `WorkspaceEdit`s on the TextDocument (undo, save, split view and git
   work natively). Integration tests edit the example board through webview messages (only the expected
   lines change, comments stay) and rebuild the example board from an empty one.
-- M11: live code preview: "PinmapR Generated Files" view with per-generator status, read-only preview
+- M11: live code preview: "pinmapr Generated Files" view with per-generator status, read-only preview
   documents updated from unsaved edits, diff against the committed files, external generators on
-  demand (trusted workspaces). **PinmapR: Show Code Preview**. 16 integration tests in total.
+  demand (trusted workspaces). **pinmapr: Show Code Preview**. 16 integration tests in total.
 - M12: data packs in the extension: New Board wizard (family → device/package → name) over local packs,
   GitHub release assets (VS Code GitHub sign-in for private repositories) and a git sparse checkout of the
-  newest tag (Azure Repos); **PinmapR: Upgrade Pack** with a per-board impact report before writing.
+  newest tag (Azure Repos); **pinmapr: Upgrade Pack** with a per-board impact report before writing.
 - M13: package view in the visual editor: quad packages (LQFP) and ball grids (BGA) drawn from the
   device data, pins coloured by state, click selects, drag moves a signal (valid targets highlighted).
   The webview is tested in headless Chromium (Playwright): rendering, filter/sort, remove, assign and

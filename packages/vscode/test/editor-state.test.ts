@@ -56,7 +56,7 @@ describe('boardState', () => {
 
   it('explains files that cannot be shown', () => {
     expect(boardState(validate('groups: [\n'), 'b', 1).problem).toMatch(/YAML syntax errors \(line \d+\)/);
-    expect(boardState(validate('- a\n'), 'b', 1).problem).toBe('The file is not a PinmapR board file.');
+    expect(boardState(validate('- a\n'), 'b', 1).problem).toBe('The file is not a pinmapr board file.');
   });
 });
 

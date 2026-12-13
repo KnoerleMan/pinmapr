@@ -1,6 +1,6 @@
 # Code generation
 
-PinmapR generates code and documentation from a board file. Generated files are committed; CI runs
+pinmapr generates code and documentation from a board file. Generated files are committed; CI runs
 `pinmapr generate --check`, which fails when any generated file is missing or differs from what the
 current inputs produce.
 

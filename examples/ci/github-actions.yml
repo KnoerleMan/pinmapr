@@ -1,4 +1,4 @@
-# Example workflow for a firmware repository that vendors the PinmapR executables under tools/pinmapr/
+# Example workflow for a firmware repository that vendors the pinmapr executables under tools/pinmapr/
 # (pinmapr-linux-x64 and pinmapr-windows-x64.exe from a release, committed with Git LFS or plainly).
 # No Node.js and no network access to data packs are needed: device files live in .pinmapr/devices/.
 name: pinmap

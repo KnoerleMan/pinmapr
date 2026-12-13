@@ -120,6 +120,6 @@ export const Board = Type.Object(
       description: 'Signal groups by logical name.',
     }),
   },
-  { additionalProperties: false, description: 'PinmapR board file (`*.pinmap.yaml`).' },
+  { additionalProperties: false, description: 'pinmapr board file (`*.pinmap.yaml`).' },
 );
 export type Board = Static<typeof Board>;

@@ -1,9 +1,9 @@
-# PinmapR
+# pinmapr
 
 Vendor-neutral pin planning for microcontroller boards: a board file in git, validated MCU data,
 user-customizable code generation and a cross-check against the schematic.
 
-PinmapR is **not** a CubeMX clone. Out of scope: clock tree, peripheral parameters, middleware,
+pinmapr is **not** a CubeMX clone. Out of scope: clock tree, peripheral parameters, middleware,
 DMA/IRQ configuration (for now), project generation.
 
 ## Language

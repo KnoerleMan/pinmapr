@@ -1,7 +1,7 @@
 # Migrating from the Excel pin list
 
 1. Export the pin list sheet as CSV (any delimiter, UTF-8 or Windows-1252).
-2. Let PinmapR guess a mapping profile and review it:
+2. Let pinmapr guess a mapping profile and review it:
 
    ```sh
    pinmapr import csv pins.csv --init-profile pins.profile.yaml

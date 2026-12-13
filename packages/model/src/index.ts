@@ -31,7 +31,7 @@ export function toJsonSchema(name: string, schema: TSchema): Record<string, unkn
   return {
     $schema: 'http://json-schema.org/draft-07/schema#',
     $id: `urn:pinmapr:schema:${name}`,
-    title: `PinmapR ${name}`,
+    title: `pinmapr ${name}`,
     ...JSON.parse(JSON.stringify(schema)),
   };
 }

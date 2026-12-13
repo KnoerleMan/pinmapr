@@ -252,7 +252,7 @@ export async function upgradePackCommand(
   const plan = await planUpgrade(sources);
   if (!plan.impacts.length) {
     void vscode.window.showInformationMessage(
-      'PinmapR: every board already uses the newest available data pack.',
+      'pinmapr: every board already uses the newest available data pack.',
     );
     return plan;
   }
@@ -275,7 +275,7 @@ export async function upgradePackCommand(
   }
   if (apply) {
     await applyUpgrade(plan);
-    void vscode.window.showInformationMessage(`PinmapR: upgraded ${plan.boards.length} board(s).`);
+    void vscode.window.showInformationMessage(`pinmapr: upgraded ${plan.boards.length} board(s).`);
   }
   return plan;
 }

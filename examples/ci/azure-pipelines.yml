@@ -1,4 +1,4 @@
-# Example pipeline for a firmware repository (Azure Repos) that vendors the PinmapR executables
+# Example pipeline for a firmware repository (Azure Repos) that vendors the pinmapr executables
 # under tools/pinmapr/. No Node.js and no network access to data packs are needed.
 trigger: [main]
 pr: [main]
@@ -22,7 +22,7 @@ jobs:
         inputs:
           testResultsFormat: JUnit
           testResultsFiles: $(Build.ArtifactStagingDirectory)/pinmapr.xml
-          testRunTitle: PinmapR
+          testRunTitle: pinmapr
 
   - job: pinmap_windows
     pool:

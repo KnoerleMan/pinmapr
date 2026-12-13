@@ -59,7 +59,7 @@
     <p class="failure">
       The vendored device file for {board.part ?? 'this board'} is missing. Run <code>pinmapr pack add</code>
       or
-      <em>PinmapR: New Board</em>; until then values cannot be checked.
+      <em>pinmapr: New Board</em>; until then values cannot be checked.
     </p>
   {/if}
   {#if boardDiagnostics(board).length}

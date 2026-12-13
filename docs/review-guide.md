@@ -20,7 +20,7 @@ decision log: [progress.md](progress.md), [decisions/](decisions/).
 
 ## 2. Board file and editor support (4 min)
 
-Press **F5** (*Run PinmapR extension*). A second VS Code window (Extension Development Host) opens the
+Press **F5** (*Run pinmapr extension*). A second VS Code window (Extension Development Host) opens the
 `examples/` folder. Open `sensorboard/sensorboard.pinmap.yaml`.
 
 - **Hover** over `PA9`: pin position, status (used by `debug_uart.tx`), the functions it offers.
@@ -36,8 +36,8 @@ Press **F5** (*Run PinmapR extension*). A second VS Code window (Extension Devel
 
 ## 3. Visual editor (4 min)
 
-With the board file open, click the **PinmapR: Open Visual Editor** button in the editor title (or
-*Open With… → PinmapR Board Editor*). The text editor stays the default; both views edit the same
+With the board file open, click the **pinmapr: Open Visual Editor** button in the editor title (or
+*Open With… → pinmapr Board Editor*). The text editor stays the default; both views edit the same
 document, so try split view: changes appear in the YAML immediately, and Ctrl+Z works in either.
 
 ![Signal table](images/editor-table.png)
@@ -60,14 +60,14 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
 
 ## 4. Code preview and generation (2 min)
 
-- In the Explorer, the **PinmapR Generated Files** view lists the outputs of
+- In the Explorer, the **pinmapr Generated Files** view lists the outputs of
   `sensorboard/pinmapr.codegen.yaml` (`pins.hpp`, `pins.h`, `pinout.md`), each marked *up to date* or
   *out of date*. They are rendered live from the open, unsaved board file.
 - Change a pin in the board file: the entries turn *out of date*. Click one for the preview,
   *Compare with Committed File* for the diff.
-- **PinmapR: Generate** writes the files. External generators (`pinmapr.codegen.external.yaml`, Python
+- **pinmapr: Generate** writes the files. External generators (`pinmapr.codegen.external.yaml`, Python
   and CMake in `examples/generators/`) only run in a trusted workspace.
-- **PinmapR: New Board** (family → device → name) and **PinmapR: Upgrade Pack** work against the local
+- **pinmapr: New Board** (family → device → name) and **pinmapr: Upgrade Pack** work against the local
   data in `data/` here (`examples/.vscode/settings.json`); `pinmapr.dataRepo` points them at the
   release assets or tags of a repository instead.
 
@@ -88,7 +88,7 @@ pinmapr --help
 ```
 
 Migrating from the Excel pin list (CSV import with a mapping profile): [examples/migration](../examples/migration).
-Using PinmapR in a firmware repository's CI: [examples/ci](../examples/ci).
+Using pinmapr in a firmware repository's CI: [examples/ci](../examples/ci).
 
 ## 6. Decisions for the owner
 

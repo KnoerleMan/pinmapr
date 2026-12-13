@@ -4,7 +4,7 @@ import { BOARD_PATTERN, isBoard, type Analyzer } from './analysis';
 export const VIEW_TYPE = 'pinmapr.boardEditor';
 
 export function output(): vscode.OutputChannel {
-  return (outputChannel ??= vscode.window.createOutputChannel('PinmapR'));
+  return (outputChannel ??= vscode.window.createOutputChannel('pinmapr'));
 }
 let outputChannel: vscode.OutputChannel | undefined;
 

@@ -30,7 +30,7 @@ export function packFromReader(
     throw new PackError(`${location}: pack.yaml is not valid YAML (${(e as Error).message}).`);
   }
   if (!pack || typeof pack.name !== 'string' || !Array.isArray(pack.devices)) {
-    throw new PackError(`${location}: pack.yaml is not a PinmapR data pack.`);
+    throw new PackError(`${location}: pack.yaml is not a pinmapr data pack.`);
   }
   return { location, pack, read };
 }

@@ -6,7 +6,7 @@ board:
   name: sensorboard
   revision: B
   designator: U1
-  description: Example board for PinmapR
+  description: Example board for pinmapr
 
 device:
   part: STM32H743ZITx

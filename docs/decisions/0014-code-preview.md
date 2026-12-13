@@ -7,13 +7,13 @@ preview against the committed generated files.
 
 ## Decision
 
-- **Native VS Code UI instead of a second webview**: a tree view "PinmapR Generated Files" in the
+- **Native VS Code UI instead of a second webview**: a tree view "pinmapr Generated Files" in the
   Explorer lists every generator with its status (`up to date`, `out of date`, `missing`, `not run`).
   Each output has a read-only, live-updating preview document (`pinmapr-preview:` URIs with the real
   file path, so syntax highlighting matches) and "Compare with Committed File" opens VS Code's own diff
   editor. Clicking an out-of-date entry opens the diff directly.
 - **Rendering happens in the extension host**, not in the webview: `codegen` is pure, so the host
-  renders with exactly the code the CLI and **PinmapR: Generate** use (`generation.ts` → `generateAll`),
+  renders with exactly the code the CLI and **pinmapr: Generate** use (`generation.ts` → `generateAll`),
   from the unsaved board text, 300 ms after each analysis. This avoids a second copy of LiquidJS in the
   webview bundle and guarantees that preview and `generate --check` agree. (The backlog suggested
   rendering in the webview; the result for the user is the same.)

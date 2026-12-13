@@ -16,7 +16,7 @@ export function deviceBoardSchema(device: Device): Json {
   const index = new DeviceIndex(device);
   const schema = toJsonSchema('board-1', Board) as Json;
   schema['$id'] = `urn:pinmapr:schema:board-1:${device.part}`;
-  schema['title'] = `PinmapR board for ${device.part} (${device.package})`;
+  schema['title'] = `pinmapr board for ${device.part} (${device.package})`;
 
   const props = schema['properties'] as Record<string, Json>;
   const deviceProps = props['device']!['properties'] as Record<string, Json>;

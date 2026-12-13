@@ -13,7 +13,7 @@ integration test), and `docs/review-guide.md` lets a reviewer try everything in 
   diagnostics from `core` (on open and change, debounced), completion of pin names and functions
   from the vendored device file, hover with pin details (position, traits, all signals),
   quick fixes (move to a free pin that offers the signal, add missing `init`, add `ignore` with reason).
-- Commands: `PinmapR: Validate`, `PinmapR: Generate`, `PinmapR: Open Visual Editor`, `PinmapR: New Board`.
+- Commands: `pinmapr: Validate`, `pinmapr: Generate`, `pinmapr: Open Visual Editor`, `pinmapr: New Board`.
 - Settings: `pinmapr.dataRepo`, `pinmapr.dataPath`, `pinmapr.codegenConfig`.
 
 Acceptance: integration tests (@vscode/test-electron under xvfb) for diagnostics, completion and quick fixes.
@@ -42,11 +42,11 @@ diff touches only the expected lines and keeps comments.
 
 ## M12 – Data packs from the extension
 
-- `PinmapR: New Board` wizard: choose vendor family, device and package; vendors the device file.
+- `pinmapr: New Board` wizard: choose vendor family, device and package; vendors the device file.
 - Sources in this order: local `pinmapr.dataPath`; GitHub Release assets (authenticate with the VS Code
   GitHub session when the repo is private); git sparse checkout of the pack tag as fallback
   (works for GitHub and Azure Repos with existing git credentials).
-- `PinmapR: Upgrade Pack` shows the per-board impact before writing.
+- `pinmapr: Upgrade Pack` shows the per-board impact before writing.
 
 ## M13 – Package view (last)
 

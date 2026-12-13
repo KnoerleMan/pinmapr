@@ -1,17 +1,17 @@
-# PinmapR
+# pinmapr
 
 Vendor-neutral pin planning for microcontroller boards: a board file in git, validated MCU data,
 user-customizable code generation and (later) a cross-check against the schematic.
 
 > Status: in development. See [docs/progress.md](docs/progress.md).
 
-PinmapR is **not** a CubeMX clone. It does not configure clocks, peripheral parameters, middleware,
+pinmapr is **not** a CubeMX clone. It does not configure clocks, peripheral parameters, middleware,
 DMA or interrupts, and it does not generate projects. It manages one thing well: which signal goes to
 which pin, with which electrical settings, and the code and documentation derived from that.
 
 ## Quick start
 
-PinmapR is a single executable. No Node.js, Python or other runtime is needed.
+pinmapr is a single executable. No Node.js, Python or other runtime is needed.
 
 1. Download from the release: the executable for your machine (`pinmapr-windows-x64.exe`,
    `pinmapr-linux-x64` or `pinmapr-linux-arm64`), the data pack (`pinmapr-data-stm32h7-<version>.zip`)
@@ -60,14 +60,14 @@ check failed, 2 usage error, 3 internal error.
 ## VS Code extension
 
 `pinmapr-vscode-<version>.vsix` from the release: in VS Code run **Extensions: Install from VSIX…**.
-It brings its own copy of PinmapR; no CLI or Node.js is needed.
+It brings its own copy of pinmapr; no CLI or Node.js is needed.
 
 - Problems, completion, hover and quick fixes in `*.pinmap.yaml` while you type.
-- A visual editor (*Open With… → PinmapR Board Editor*): signal table, signal search ("where can
+- A visual editor (*Open With… → pinmapr Board Editor*): signal table, signal search ("where can
   USART2_TX go?") and a package view with drag and drop. Every change is a minimal edit of the YAML
   text, so comments, undo and git diffs stay clean. The text editor stays the default.
-- Live preview of the generated files with a diff against the committed ones; **PinmapR: Generate**.
-- **PinmapR: New Board** and **PinmapR: Upgrade Pack** from local data packs or the release assets of a
+- Live preview of the generated files with a diff against the committed ones; **pinmapr: Generate**.
+- **pinmapr: New Board** and **pinmapr: Upgrade Pack** from local data packs or the release assets of a
   repository (`pinmapr.dataPath`, `pinmapr.dataRepo`).
 
 ![Signal table and search](docs/images/editor-search.png)
@@ -76,8 +76,8 @@ It brings its own copy of PinmapR; no CLI or Node.js is needed.
 
 ## Ownership of your files
 
-PinmapR is MIT licensed (see [LICENSE](LICENSE)). Board files you write and code PinmapR generates
-for you belong to you; PinmapR places no license terms on them.
+pinmapr is MIT licensed (see [LICENSE](LICENSE)). Board files you write and code pinmapr generates
+for you belong to you; pinmapr places no license terms on them.
 
 ## Development
 

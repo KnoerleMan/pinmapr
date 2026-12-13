@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Example external generator for PinmapR: renders a Jinja2 template with the generator context.
+"""Example external generator for pinmapr: renders a Jinja2 template with the generator context.
 
 Usage (from pinmapr.codegen.yaml):
     command: python3 ../generators/python/generate.py {context} {output}
 
-PinmapR replaces {context} with the path of a JSON file that follows contracts/context-1.schema.json
+pinmapr replaces {context} with the path of a JSON file that follows contracts/context-1.schema.json
 and {output} with the file to write. Requirements: see requirements.txt (Jinja2).
 """
 import json
