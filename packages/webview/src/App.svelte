@@ -13,6 +13,10 @@
   let failure = $state<string | null>(null);
   let filter = $state('');
   let selected = $state<string | null>(null);
+  /** A pin without a signal, selected in the package view. */
+  let pin = $state<string | null>(null);
+  const selectSignal = (id: string | null) => ((selected = id), (pin = null));
+  const selectPin = (name: string | null) => ((pin = name), (selected = null));
   let view = $state<'table' | 'package'>('table');
   let packageViewport = $state<Viewport | null>(null);
 
@@ -23,7 +27,7 @@
       if (selected && !m.state.groups.some((g) => g.signals.some((s) => s.id === selected))) selected = null;
     } else if (m.type === 'device') device = m.device;
     else if (m.type === 'editFailed') failure = m.message;
-    else if (m.type === 'focus' && m.signal) selected = m.signal;
+    else if (m.type === 'focus' && m.signal) selectSignal(m.signal);
   });
   post({ type: 'ready', protocol: PROTOCOL_VERSION });
 
@@ -100,8 +104,10 @@
           {board}
           {device}
           {selected}
+          {pin}
           bind:viewport={packageViewport}
-          onselect={(id: string | null) => (selected = id)}
+          onselect={selectSignal}
+          onpinselect={selectPin}
           onedit={edit}
         />
       {:else}
@@ -117,7 +123,7 @@
           {device}
           {filter}
           {selected}
-          onselect={(id: string | null) => (selected = id)}
+          onselect={selectSignal}
           onedit={edit}
           onshowtext={(offset: number) => post({ type: 'showText', offset })}
         />
@@ -125,7 +131,14 @@
     </section>
     {#if device}
       <aside>
-        <SignalSearch {board} {device} {selected} onedit={edit} />
+        <SignalSearch
+          {board}
+          {device}
+          {selected}
+          pin={view === 'package' ? pin : null}
+          onedit={edit}
+          onclosepin={() => (pin = null)}
+        />
       </aside>
     {/if}
   </div>

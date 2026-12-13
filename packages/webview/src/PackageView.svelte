@@ -21,11 +21,24 @@
     device: DeviceView;
     selected: string | null;
     onselect: (id: string | null) => void;
+    /** A pin without a signal was clicked (null: clicked away). */
+    onpinselect: (pin: string | null) => void;
+    /** Selected pin without a signal. */
+    pin?: string | null;
     onedit: (ops: EditOperation[]) => void;
     /** Zoom and position; kept by the parent so switching tabs does not reset it. */
     viewport?: Viewport | null;
   }
-  let { board, device, selected, onselect, onedit, viewport = $bindable(null) }: Props = $props();
+  let {
+    board,
+    device,
+    selected,
+    onselect,
+    onpinselect,
+    pin = null,
+    onedit,
+    viewport = $bindable(null),
+  }: Props = $props();
 
   const layout = $derived(layoutPackage(device));
   const states = $derived(pinStates(device, board));
@@ -134,6 +147,7 @@
     if (s) lines.push(`${s.function}${s.af !== null ? ` AF${s.af}` : ''}`);
     if (s) lines.push('Drag to another pin to move the signal.');
     else if (candidates.has(pin)) lines.push('Possible pin for the selected signal: drag it here.');
+    else lines.push('Click to see what this pin can do.');
     return lines.join('\n');
   }
 
@@ -156,15 +170,17 @@
     if (d.targets.has(pin)) onedit([{ op: 'moveSignal', group: d.signal.group, name: d.signal.name, pin }]);
   }
 
-  function click(pin: string) {
+  function click(name: string) {
     if (drag) return;
-    const s = signalOn(pin);
-    onselect(s ? s.id : null);
+    const s = signalOn(name);
+    if (s) onselect(s.id);
+    else onpinselect(pin === name ? null : name);
   }
 
+  const pinSelected = $derived(pin);
   const cls = (pin: string, state: PinState | undefined) => {
     const c: string[] = [state ?? 'other'];
-    if (pin === selectedPin) c.push('selected');
+    if (pin === selectedPin || pin === pinSelected) c.push('selected');
     if (drag)
       c.push(drag.targets.has(pin) ? (states.get(pin) === 'free' ? 'target-free' : 'target-used') : 'dimmed');
     else if (candidates.has(pin)) c.push('candidate');
@@ -205,7 +221,7 @@
   </div>
 </div>
 <p class="hint muted">
-  {device.package} · click a pin to select its signal, drag it to move · Ctrl+wheel to zoom, drag the background
+  {device.package} · click a pin to select it, drag a signal to move it · Ctrl+wheel to zoom, drag the background
   or use the wheel to pan
 </p>
 

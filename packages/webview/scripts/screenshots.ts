@@ -36,8 +36,14 @@ try {
   await page.keyboard.up('Control');
   await page.waitForTimeout(200);
   await page.screenshot({ path: join(out, 'editor-package-zoom.png') });
+
+  // "What can this pin do?" for a free pin.
+  await page.getByRole('button', { name: 'Fit' }).click();
+  await page.locator('g.pin[data-pin="PA0"] rect').click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: join(out, 'editor-package-pin.png') });
   if (errors.length) throw new Error(`errors in the page:\n${errors.join('\n')}`);
-  console.log(`wrote ${out}/editor-{table,search,package,package-zoom}.png`);
+  console.log(`wrote ${out}/editor-{table,search,package,package-zoom,package-pin}.png`);
 } finally {
   await browser.close();
   server.close();

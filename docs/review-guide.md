@@ -57,9 +57,12 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
   free, yellow used), dropping moves the signal. With a signal selected, its possible pins are shown
   in green without dragging. **Ctrl+mouse wheel** (or pinch) zooms at the cursor, the wheel or a drag on
   the background pans, the toolbar and `+`/`-`/`0` zoom and fit; the zoom survives switching tabs.
-  A BGA device is drawn as a ball grid.
+  Click a free pin to see what it can do: pick a function to assign it there, or reserve the pin
+  with a reason. A BGA device is drawn as a ball grid.
 
 ![Package view](images/editor-package.png)
+
+![What can this pin do?](images/editor-package-pin.png)
 
 ![Package view, zoomed in](images/editor-package-zoom.png)
 

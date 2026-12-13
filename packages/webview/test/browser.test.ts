@@ -224,4 +224,29 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
       operation: { op: 'moveSignal', group: 'debug_uart', name: 'tx', pin: 'PB6' },
     });
   });
+
+  it('package view: a free pin shows what it can do; assign a function there or reserve it', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    await page.locator('g.pin[data-pin="PA0"] rect').click();
+    const card = page.getByRole('region', { name: 'Pin PA0' });
+    await card.waitFor();
+    expect(await card.textContent()).toContain('free');
+    await card.getByRole('button', { name: /^USART2_CTS/ }).click();
+    await page.getByText('Assign USART2_CTS to PA0').click();
+    expect((await posted(page)).at(-1)).toMatchObject({
+      type: 'edit',
+      operation: { op: 'assignSignal', pin: 'PA0', function: 'USART2_CTS', group: 'usart2', name: 'cts' },
+    });
+
+    await card.getByLabel('Reserve reason').locator('input').fill('test point');
+    await card.getByText('Reserve', { exact: true }).click();
+    expect((await posted(page)).at(-1)).toEqual({
+      type: 'edit',
+      operation: { op: 'setReserved', pin: 'PA0', reason: 'test point' },
+    });
+    // Clicking an assigned pin selects its signal instead.
+    await page.locator('g.pin[data-pin="PA9"] rect').click();
+    expect(await page.getByRole('region', { name: 'Pin PA0' }).count()).toBe(0);
+  });
 });

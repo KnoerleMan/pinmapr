@@ -1,15 +1,49 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { BoardState, DeviceView, EditOperation } from '@pinmapr/model';
   import { LEVEL_VALUES } from '@pinmapr/model/values';
-  import { pinsOffering, searchFunctions, statusText, suggestNames, type PinOption } from './logic';
+  import {
+    muxText,
+    pinsOffering,
+    pinStatus,
+    searchFunctions,
+    statusText,
+    suggestNames,
+    type PinOption,
+  } from './logic';
 
   interface Props {
     board: BoardState;
     device: DeviceView;
     selected: string | null;
+    /** Pin without a signal selected in the package view: "what can this pin do?". */
+    pin?: string | null;
     onedit: (ops: EditOperation[]) => void;
+    onclosepin?: () => void;
   }
-  let { board, device, selected, onedit }: Props = $props();
+  let { board, device, selected, pin = null, onedit, onclosepin }: Props = $props();
+
+  const pinView = $derived(pin ? (device.pins.find((p) => p.name === pin) ?? null) : null);
+  const pinState = $derived(pin ? pinStatus(board, pin) : null);
+  let reason = $state('');
+  // A newly selected pin starts with a clean search.
+  $effect(() => {
+    if (!pin) return;
+    untrack(() => {
+      reason = '';
+      query = '';
+      chosen = null;
+      assigning = null;
+    });
+  });
+
+  /** Assign a function to the selected pin: the form opens next to that pin in the list below. */
+  function assignHere(fn: string) {
+    choose(fn);
+    startAssign(pin!);
+  }
+
+  const reserve = (r: string | null) => onedit([{ op: 'setReserved', pin: pin!, reason: r }]);
 
   let query = $state('');
   let chosen = $state<string | null>(null);
@@ -69,6 +103,50 @@
   const NAME = /^[a-z][a-z0-9_]*$/;
   const value = (e: Event) => (e.target as HTMLInputElement).value;
 </script>
+
+{#if pinView && !selectedSignal}
+  <section class="pin-card" aria-label="Pin {pinView.name}">
+    <h2>
+      {pinView.name}
+      <span class="muted">pin {pinView.position} · {pinState ? statusText(pinState) : ''}</span>
+      <span class="spacer"></span>
+      <button class="close" title="Close" aria-label="Close pin details" onclick={() => onclosepin?.()}>
+        <span class="codicon codicon-close"></span>
+      </button>
+    </h2>
+    {#if pinView.type === 'io' && pinView.functions.length}
+      <p class="muted">What can this pin do? Pick a function to assign it here.</p>
+      <ul class="chips">
+        {#each pinView.functions as fn (fn)}
+          <li>
+            <button class:active={chosen === fn} onclick={() => assignHere(fn)}>
+              {fn}{#if muxText(pinView, fn) && muxText(pinView, fn) !== 'GPIO'}<span class="muted">
+                  {muxText(pinView, fn)}
+                </span>{/if}
+            </button>
+          </li>
+        {/each}
+      </ul>
+      {#if pinState?.kind === 'reserved'}
+        <vscode-button secondary onclick={() => reserve(null)}>Unreserve</vscode-button>
+      {:else}
+        <div class="reserve">
+          <vscode-textfield
+            placeholder="Reason, e.g. test point"
+            aria-label="Reserve reason"
+            value={reason}
+            oninput={(e: Event) => (reason = value(e))}
+          ></vscode-textfield>
+          <vscode-button secondary disabled={!reason.trim()} onclick={() => reserve(reason.trim())}>
+            Reserve
+          </vscode-button>
+        </div>
+      {/if}
+    {:else}
+      <p class="muted">A {pinView.type} pin: nothing to assign.</p>
+    {/if}
+  </section>
+{/if}
 
 <h2>Signal search</h2>
 <p class="muted">
@@ -161,6 +239,58 @@
 <style>
   h2 {
     font-size: 1.1em;
+  }
+  .pin-card h2 {
+    align-items: baseline;
+    display: flex;
+    gap: 8px;
+  }
+  .pin-card h2 .muted {
+    font-size: 0.85em;
+    font-weight: normal;
+  }
+  .pin-card {
+    border-bottom: 1px solid var(--vscode-editorGroup-border);
+    padding-bottom: 12px;
+  }
+  .spacer {
+    flex: 1;
+  }
+  .close {
+    background: none;
+    border: none;
+    color: var(--vscode-icon-foreground, var(--vscode-foreground));
+    cursor: pointer;
+    padding: 2px;
+    line-height: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .chips button {
+    background: var(--vscode-badge-background);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--vscode-badge-foreground);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9em;
+    padding: 1px 8px;
+  }
+  .chips button:hover,
+  .chips button.active {
+    border-color: var(--vscode-focusBorder);
+  }
+  .chips .muted {
+    color: inherit;
+    margin-left: 4px;
+    opacity: 0.7;
+  }
+  .reserve {
+    display: flex;
+    gap: 4px;
   }
   h3 {
     font-size: 1em;
