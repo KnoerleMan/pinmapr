@@ -85,6 +85,15 @@ const cases: [string, BoardOperation][] = [
   ],
   ['reserve-pin', { op: 'setReserved', pin: 'PB2', reason: 'BOOT1 strap' }],
   ['unreserve-pin', { op: 'setReserved', pin: 'PH1', reason: null }],
+  ['rename-flow-signal', { op: 'renameSignal', group: 'debug_uart', name: 'tx', to: 'txd' }],
+  ['rename-block-signal', { op: 'renameSignal', group: 'imu_spi', name: 'cs', to: 'ncs' }],
+  ['rename-group', { op: 'renameGroup', group: 'imu_spi', to: 'imu' }],
+  ['add-group', { op: 'addGroup', group: 'motor_pwm', peripheral: 'TIM1', note: 'Gate driver U7' }],
+  ['add-group-bare', { op: 'addGroup', group: 'spare' }],
+  ['remove-group', { op: 'removeGroup', group: 'can' }],
+  ['set-group-note-new', { op: 'setGroupNote', group: 'imu_spi', note: 'IMU U4 on SPI1' }],
+  ['set-group-note-existing', { op: 'setGroupNote', group: 'sensor_i2c', note: '4k7 pull-ups' }],
+  ['remove-group-note', { op: 'setGroupNote', group: 'sensor_i2c', note: null }],
   ['set-integrity', { op: 'setDevice', field: 'integrity', value: 'sha256:' + '0'.repeat(64) }],
 ];
 
@@ -166,6 +175,40 @@ groups:
 
   it('is a no-op when the value does not change', () => {
     expect(editBoard(minimal, { op: 'moveSignal', group: 'only', name: 'a', pin: 'PA0' }).edits).toEqual([]);
+  });
+
+  it('adds a group and assigns into it (whole-peripheral assign)', () => {
+    let text = editBoard(minimal, { op: 'addGroup', group: 'spi2', peripheral: 'SPI2' }).text;
+    text = editBoard(text, {
+      op: 'assignSignal',
+      group: 'spi2',
+      name: 'sck',
+      pin: 'PB13',
+      function: 'SPI2_SCK',
+    }).text;
+    text = editBoard(text, {
+      op: 'assignSignal',
+      group: 'spi2',
+      name: 'miso',
+      pin: 'PB14',
+      function: 'SPI2_MISO',
+    }).text;
+    expect(text).toBe(
+      minimal +
+        '  spi2:\n    peripheral: SPI2\n    signals:\n' +
+        '      sck: { pin: PB13, function: SPI2_SCK }\n      miso: { pin: PB14, function: SPI2_MISO }\n',
+    );
+  });
+
+  it('rejects renaming onto an existing name and missing groups', () => {
+    const two = minimal + '      b: { pin: PA1, function: GPIO_Input }\n';
+    expect(() => editBoard(two, { op: 'renameSignal', group: 'only', name: 'a', to: 'b' })).toThrow(
+      EditError,
+    );
+    expect(() => editBoard(two, { op: 'renameGroup', group: 'nope', to: 'x' })).toThrow(EditError);
+    expect(() => editBoard(two, { op: 'removeGroup', group: 'nope' })).toThrow(EditError);
+    expect(() => editBoard(two, { op: 'addGroup', group: 'only' })).toThrow(EditError);
+    expect(editBoard(two, { op: 'renameSignal', group: 'only', name: 'a', to: 'a' }).edits).toEqual([]);
   });
 
   it('rejects operations on missing signals', () => {

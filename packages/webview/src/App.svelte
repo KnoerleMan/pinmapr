@@ -1,10 +1,11 @@
 <script lang="ts">
-  import type { BoardState, DeviceView, EditOperation, HostMessage } from '@pinmapr/model';
+  import type { BoardState, DeviceView, EditOperation, GroupView, HostMessage } from '@pinmapr/model';
   import { PROTOCOL_VERSION } from '@pinmapr/model/values';
   import { onHostMessage, post } from './host';
-  import { boardDiagnostics } from './logic';
+  import { boardDiagnostics, isLogicalName, peripheralOptions } from './logic';
   import SignalTable from './SignalTable.svelte';
   import SignalSearch from './SignalSearch.svelte';
+  import SignalInspector from './SignalInspector.svelte';
   import PackageView from './PackageView.svelte';
   import type { Viewport } from './package';
 
@@ -19,6 +20,13 @@
   const selectPin = (name: string | null) => ((pin = name), (selected = null));
   let view = $state<'table' | 'package'>('table');
   let packageViewport = $state<Viewport | null>(null);
+  let collapsed = $state<string[]>([]);
+  /** "Add signal" on a group, handed to the search panel. */
+  let request = $state<{ group: string; peripheral: string | null } | null>(null);
+  /** Pins of a whole-peripheral plan, highlighted in the package view. */
+  let planned = $state<string[]>([]);
+  /** New group form. */
+  let adding = $state<{ name: string; peripheral: string } | null>(null);
 
   onHostMessage((m: HostMessage) => {
     if (m.type === 'state') {
@@ -36,33 +44,88 @@
     else if (operations.length > 1) post({ type: 'edits', operations });
   }
 
+  const signals = $derived(board?.groups.flatMap((g) => g.signals) ?? []);
+  const selectedSignal = $derived(signals.find((s) => s.id === selected) ?? null);
   const counts = $derived({
-    signals: board?.groups.reduce((n, g) => n + g.signals.length, 0) ?? 0,
+    signals: signals.length,
     errors: board?.diagnostics.filter((d) => d.severity === 'error').length ?? 0,
     warnings: board?.diagnostics.filter((d) => d.severity === 'warning').length ?? 0,
   });
+  const newGroupOk = $derived(
+    !!adding &&
+      isLogicalName(adding.name.trim()) &&
+      !board?.groups.some((g) => g.name === adding!.name.trim()),
+  );
+
+  function addGroup() {
+    if (!adding || !newGroupOk) return;
+    edit([{ op: 'addGroup', group: adding.name.trim(), peripheral: adding.peripheral || null }]);
+    adding = null;
+  }
+
+  function addSignal(g: GroupView) {
+    selectSignal(null);
+    request = { group: g.name, peripheral: g.peripheral };
+  }
+
+  const value = (e: Event) => (e.target as HTMLInputElement).value;
 </script>
 
-<header>
-  <h1>{board?.name ?? 'Board'}</h1>
-  {#if board?.part}<span class="muted">{board.part}{device ? ` · ${device.package}` : ''}</span>{/if}
+<header class="top">
+  <div class="title">
+    <span class="codicon codicon-circuit-board"></span>
+    <h1>{board?.name ?? 'Board'}</h1>
+    {#if board?.part}
+      <span class="chip mono">{board.part}</span>
+      {#if device}<span class="chip">{device.package}</span>{/if}
+    {/if}
+  </div>
+  <div class="tabs" role="tablist">
+    <button
+      role="tab"
+      aria-selected={view === 'table'}
+      class:active={view === 'table'}
+      onclick={() => (view = 'table')}
+    >
+      <span class="codicon codicon-table"></span> Signals
+    </button>
+    <button
+      role="tab"
+      aria-selected={view === 'package'}
+      class:active={view === 'package'}
+      disabled={!device}
+      onclick={() => (view = 'package')}
+    >
+      <span class="codicon codicon-circuit-board"></span> Package
+    </button>
+  </div>
   <span class="spacer"></span>
-  <span class="muted">{counts.signals} signals</span>
-  <vscode-badge variant="counter" title="errors">{counts.errors} errors</vscode-badge>
-  <vscode-badge variant="counter" title="warnings">{counts.warnings} warnings</vscode-badge>
+  <span class="stat">{counts.signals} signals</span>
+  {#if counts.errors || counts.warnings}
+    {#if counts.errors}<span class="pill error" title="errors">
+        <span class="codicon codicon-error"></span>
+        {counts.errors} errors
+      </span>{/if}
+    {#if counts.warnings}<span class="pill warning" title="warnings">
+        <span class="codicon codicon-warning"></span>
+        {counts.warnings} warnings
+      </span>{/if}
+  {:else if board && !board.problem}
+    <span class="pill ok"><span class="codicon codicon-pass"></span> no problems</span>
+  {/if}
 </header>
 
 {#if failure}
-  <p class="failure"><span class="codicon codicon-error"></span> {failure}</p>
+  <p class="banner failure"><span class="codicon codicon-error"></span> {failure}</p>
 {/if}
 
 {#if !board}
   <p class="muted">Loading…</p>
 {:else if board.problem}
-  <p class="failure">{board.problem}</p>
+  <p class="banner failure">{board.problem}</p>
 {:else}
   {#if !device}
-    <p class="failure">
+    <p class="banner failure">
       The vendored device file for {board.part ?? 'this board'} is missing. Run <code>pinmapr pack add</code>
       or
       <em>pinmapr: New Board</em>; until then values cannot be checked.
@@ -79,64 +142,108 @@
     </ul>
   {/if}
   <div class="layout">
-    <section class="table">
-      <div class="views" role="tablist">
-        <button
-          role="tab"
-          aria-selected={view === 'table'}
-          class:active={view === 'table'}
-          onclick={() => (view = 'table')}
-        >
-          <span class="codicon codicon-table"></span> Signals
-        </button>
-        <button
-          role="tab"
-          aria-selected={view === 'package'}
-          class:active={view === 'package'}
-          disabled={!device}
-          onclick={() => (view = 'package')}
-        >
-          <span class="codicon codicon-circuit-board"></span> Package
-        </button>
-      </div>
+    <section class="main">
       {#if view === 'package' && device}
         <PackageView
           {board}
           {device}
           {selected}
           {pin}
+          highlight={planned}
           bind:viewport={packageViewport}
           onselect={selectSignal}
           onpinselect={selectPin}
           onedit={edit}
         />
       {:else}
-        <vscode-textfield
-          placeholder="Filter signals (group, name, pin, function, …)"
-          value={filter}
-          oninput={(e: Event) => (filter = (e.target as HTMLInputElement).value)}
-        >
-          <span slot="content-before" class="codicon codicon-filter"></span>
-        </vscode-textfield>
+        <div class="toolbar">
+          <vscode-textfield
+            class="filter"
+            placeholder="Filter signals (group, name, pin, function, …)"
+            value={filter}
+            oninput={(e: Event) => (filter = value(e))}
+          >
+            <span slot="content-before" class="codicon codicon-filter"></span>
+          </vscode-textfield>
+          <button
+            class="tool"
+            title="Collapse all groups"
+            aria-label="Collapse all groups"
+            onclick={() => (collapsed = board!.groups.map((g) => g.name))}
+          >
+            <span class="codicon codicon-collapse-all"></span>
+          </button>
+          <button
+            class="tool"
+            title="Expand all groups"
+            aria-label="Expand all groups"
+            onclick={() => (collapsed = [])}
+          >
+            <span class="codicon codicon-expand-all"></span>
+          </button>
+          <vscode-button secondary onclick={() => (adding = adding ? null : { name: '', peripheral: '' })}>
+            <span class="codicon codicon-add" slot="content-before"></span>
+            Add group
+          </vscode-button>
+        </div>
+        {#if adding}
+          <div class="add-group" role="form" aria-label="New group">
+            <vscode-textfield
+              aria-label="New group name"
+              placeholder="Group name, e.g. motor_pwm"
+              value={adding.name}
+              oninput={(e: Event) => (adding!.name = value(e))}
+              onkeydown={(e: KeyboardEvent) =>
+                e.key === 'Enter' ? addGroup() : e.key === 'Escape' && (adding = null)}
+            ></vscode-textfield>
+            {#if device}
+              <vscode-single-select
+                aria-label="New group peripheral"
+                value={adding.peripheral}
+                onchange={(e: Event) => (adding!.peripheral = value(e))}
+              >
+                <vscode-option value="">no peripheral</vscode-option>
+                {#each peripheralOptions(device, null) as p (p)}
+                  <vscode-option value={p}>{p}</vscode-option>
+                {/each}
+              </vscode-single-select>
+            {/if}
+            <vscode-button disabled={!newGroupOk} onclick={addGroup}>Create</vscode-button>
+            <vscode-button secondary onclick={() => (adding = null)}>Cancel</vscode-button>
+          </div>
+        {/if}
         <SignalTable
           {board}
           {device}
           {filter}
           {selected}
+          bind:collapsed
           onselect={selectSignal}
           onedit={edit}
+          onaddsignal={addSignal}
           onshowtext={(offset: number) => post({ type: 'showText', offset })}
         />
       {/if}
     </section>
     {#if device}
       <aside>
+        {#if selectedSignal}
+          <SignalInspector
+            {board}
+            signal={selectedSignal}
+            onedit={edit}
+            onclose={() => selectSignal(null)}
+            onshowtext={(offset: number) => post({ type: 'showText', offset })}
+          />
+        {/if}
         <SignalSearch
           {board}
           {device}
           {selected}
+          {request}
           pin={view === 'package' ? pin : null}
           onedit={edit}
+          onplan={(pins: string[]) => (planned = pins)}
           onclosepin={() => (pin = null)}
         />
       </aside>
@@ -145,38 +252,128 @@
 {/if}
 
 <style>
-  header {
+  header.top {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
     position: sticky;
     top: 0;
     background: var(--vscode-editor-background);
     padding: 8px 0;
-    z-index: 2;
+    z-index: 3;
+    border-bottom: 1px solid var(--vscode-editorGroup-border);
+    margin-bottom: 8px;
+    height: 28px;
+  }
+  .title {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+  }
+  .title > .codicon {
+    color: var(--vscode-textLink-foreground);
+    font-size: 18px;
   }
   h1 {
-    font-size: 1.3em;
+    font-size: 1.25em;
     margin: 0;
+  }
+  .chip {
+    background: var(--vscode-badge-background);
+    color: var(--vscode-badge-foreground);
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 0.85em;
+  }
+  .mono {
+    font-family: var(--vscode-editor-font-family, monospace);
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--vscode-input-background);
+    border-radius: 6px;
+    padding: 2px;
+  }
+  .tabs button {
+    align-items: center;
+    display: inline-flex;
+    gap: 4px;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: var(--vscode-descriptionForeground);
+    cursor: pointer;
+    font: inherit;
+    padding: 3px 10px;
+  }
+  .tabs button.active {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+  }
+  .tabs button:not(.active):not(:disabled):hover {
+    color: var(--vscode-foreground);
+  }
+  .tabs button:disabled {
+    opacity: 0.5;
+    cursor: default;
   }
   .spacer {
     flex: 1;
   }
+  .stat {
+    color: var(--vscode-descriptionForeground);
+  }
+  .pill {
+    align-items: center;
+    border-radius: 10px;
+    display: inline-flex;
+    gap: 4px;
+    padding: 1px 8px;
+    font-size: 0.9em;
+  }
+  .pill.error {
+    background: color-mix(in srgb, var(--vscode-errorForeground) 18%, transparent);
+    color: var(--vscode-errorForeground);
+  }
+  .pill.warning {
+    background: color-mix(in srgb, var(--vscode-editorWarning-foreground) 18%, transparent);
+    color: var(--vscode-editorWarning-foreground);
+  }
+  .pill.ok {
+    background: color-mix(in srgb, var(--vscode-testing-iconPassed, #73c991) 16%, transparent);
+    color: var(--vscode-testing-iconPassed, #73c991);
+  }
   .muted {
     color: var(--vscode-descriptionForeground);
   }
+  .banner {
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
   .failure {
+    background: color-mix(in srgb, var(--vscode-errorForeground) 12%, transparent);
     color: var(--vscode-errorForeground);
   }
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
     align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: 56px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
   }
   @media (max-width: 900px) {
     .layout {
       grid-template-columns: 1fr;
+    }
+    aside {
+      position: static;
+      max-height: none;
     }
   }
   .board-diagnostics {
@@ -189,29 +386,36 @@
   .board-diagnostics .warning .codicon {
     color: var(--vscode-editorWarning-foreground);
   }
-  .views {
+  .toolbar {
+    align-items: center;
     display: flex;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: 6px;
   }
-  .views button {
+  .filter {
+    flex: 1;
+  }
+  .tool {
     background: none;
     border: none;
-    border-bottom: 2px solid transparent;
-    color: var(--vscode-foreground);
+    border-radius: 4px;
+    color: var(--vscode-icon-foreground, var(--vscode-foreground));
     cursor: pointer;
-    padding: 4px 8px;
-    font: inherit;
+    line-height: 0;
+    padding: 4px;
   }
-  .views button.active {
-    border-bottom-color: var(--vscode-focusBorder);
+  .tool:hover {
+    background: var(--vscode-toolbar-hoverBackground);
   }
-  .views button:disabled {
-    opacity: 0.5;
-    cursor: default;
+  .add-group {
+    align-items: center;
+    border: 1px solid var(--vscode-focusBorder);
+    border-radius: 6px;
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 8px;
   }
-  vscode-textfield {
-    width: 100%;
-    margin-bottom: 8px;
+  .add-group vscode-textfield {
+    flex: 1;
   }
 </style>

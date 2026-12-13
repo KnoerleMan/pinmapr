@@ -14,7 +14,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(url);
-  await page.waitForSelector('table tbody tr');
+  await page.waitForSelector('tr.signal');
   await page.screenshot({ path: join(out, 'editor-table.png') });
 
   // Select a signal: the search shows where else it can go.
@@ -42,8 +42,15 @@ try {
   await page.locator('g.pin[data-pin="PA0"] rect').click();
   await page.waitForTimeout(200);
   await page.screenshot({ path: join(out, 'editor-package-pin.png') });
+
+  // Whole peripheral: the plan is highlighted in the package.
+  await page.locator('g.pin[data-pin="PA0"] rect').click();
+  await page.getByLabel('Function search').locator('input').fill('spi2');
+  await page.getByRole('button', { name: 'Assign whole SPI2' }).click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: join(out, 'editor-peripheral.png') });
   if (errors.length) throw new Error(`errors in the page:\n${errors.join('\n')}`);
-  console.log(`wrote ${out}/editor-{table,search,package,package-zoom,package-pin}.png`);
+  console.log(`wrote ${out}/editor-{table,search,package,package-zoom,package-pin,peripheral}.png`);
 } finally {
   await browser.close();
   server.close();

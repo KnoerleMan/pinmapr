@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from 'playwright';
-import { startHarness } from '../scripts/harness';
+import { exampleMessages, startHarness } from '../scripts/harness';
 
 const built = existsSync(join(import.meta.dirname, '..', 'dist', 'main.js'));
 const browserOk = await chromium.launch().then(
@@ -46,17 +46,17 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
   it('handshakes and renders all signals grouped', async () => {
     const page = await open();
     expect((await posted(page))[0]).toEqual({ type: 'ready', protocol: 1 });
-    expect(await page.locator('tbody tr:not(.group-row)').count()).toBe(16);
+    expect(await page.locator('tr.signal').count()).toBe(16);
     expect(await page.locator('tr.group-row').count()).toBe(6);
   });
 
   it('filters and sorts', async () => {
     const page = await open();
     await page.locator('vscode-textfield').first().locator('input').fill('gpio_output');
-    await expect.poll(() => page.locator('tbody tr:not(.group-row)').count()).toBe(3);
+    await expect.poll(() => page.locator('tr.signal').count()).toBe(3);
     await page.locator('vscode-textfield').first().locator('input').fill('');
     await page.getByTitle('Sort by Pin').click();
-    const firstPin = await page.locator('tbody tr').first().locator('td').nth(3).textContent();
+    const firstPin = await page.locator('tr.signal').first().locator('td').nth(3).textContent();
     expect(firstPin?.trim()).toBe('PA4');
     expect(await page.locator('tr.group-row').count()).toBe(0);
   });
@@ -248,5 +248,159 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
     // Clicking an assigned pin selects its signal instead.
     await page.locator('g.pin[data-pin="PA9"] rect').click();
     expect(await page.getByRole('region', { name: 'Pin PA0' }).count()).toBe(0);
+  });
+
+  const lastEdit = async (page: Page) =>
+    (await posted(page)).filter((m) => (m as { type: string }).type !== 'ready').at(-1);
+
+  it('whole peripheral: SPI2 proposes three free pins close together and assigns them in one step', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    await page.getByLabel('Function search').locator('input').fill('spi2');
+    await page.getByRole('button', { name: 'Assign whole SPI2' }).click();
+    const card = page.getByRole('region', { name: 'Assign SPI2' });
+    await card.waitFor();
+    // The plan is shown in the package view.
+    await expect.poll(() => page.locator('g.pin.planned').count()).toBe(3);
+    await card.getByText('Assign 3 signals').click();
+    const m = (await lastEdit(page)) as { type: string; operations: Record<string, unknown>[] };
+    expect(m.type).toBe('edits');
+    expect(m.operations[0]).toEqual({ op: 'addGroup', group: 'spi2', peripheral: 'SPI2' });
+    const assigns = m.operations.slice(1);
+    expect(assigns.map((o) => [o['op'], o['group'], o['name'], o['function']])).toEqual([
+      ['assignSignal', 'spi2', 'miso', 'SPI2_MISO'],
+      ['assignSignal', 'spi2', 'mosi', 'SPI2_MOSI'],
+      ['assignSignal', 'spi2', 'sck', 'SPI2_SCK'],
+    ]);
+    expect(new Set(assigns.map((o) => o['pin'])).size).toBe(3);
+    expect(await page.locator('g.pin.planned').count()).toBe(0);
+  });
+
+  it('groups: add, rename, note, remove (with confirmation) and add a signal into a group', async () => {
+    const page = await open();
+    await page.getByText('Add group').click();
+    await page.getByLabel('New group name').locator('input').fill('motor');
+    await page.getByText('Create', { exact: true }).click();
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'addGroup', group: 'motor', peripheral: null },
+    });
+
+    await page.getByLabel('Rename imu_spi').click();
+    const field = page.getByLabel('Group name').locator('input');
+    await field.fill('imu');
+    await field.press('Enter');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'renameGroup', group: 'imu_spi', to: 'imu' },
+    });
+
+    await page.getByLabel('Add note to can').click();
+    const note = page.getByLabel('Group note').locator('input');
+    await note.fill('Transceiver U9');
+    await note.press('Enter');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'setGroupNote', group: 'can', note: 'Transceiver U9' },
+    });
+
+    const before = (await posted(page)).length;
+    await page.getByLabel('Remove group can').click();
+    expect((await posted(page)).length).toBe(before);
+    await page.getByText('Remove 2 signals?').click();
+    expect(await lastEdit(page)).toEqual({ type: 'edit', operation: { op: 'removeGroup', group: 'can' } });
+
+    // "Add signal" on a group without a peripheral assigns into that group.
+    await page.getByLabel('Add signal to ui').click();
+    await page.getByLabel('Function search').locator('input').fill('GPIO_Output');
+    await page.getByRole('button', { name: 'GPIO_Output', exact: true }).click();
+    await page.getByText('Assign', { exact: true }).first().click();
+    expect(await page.getByLabel('Group').locator('input').inputValue()).toBe('ui');
+  });
+
+  it('collapses groups; arrow keys move the selection; the inspector renames a signal', async () => {
+    const page = await open();
+    await page.getByLabel('Collapse debug_uart').click();
+    expect(await page.locator('tr.signal').count()).toBe(14);
+    await page.getByLabel('Expand debug_uart').click();
+    await page.locator('tr.signal', { hasText: 'USART1_TX' }).click();
+    await page.keyboard.press('ArrowDown');
+    await expect
+      .poll(() => page.locator('tr.signal.selected').getAttribute('data-signal'))
+      .toBe('debug_uart.rx');
+    const inspector = page.getByRole('region', { name: 'Signal debug_uart.rx' });
+    const name = inspector.getByLabel('Signal name').locator('input');
+    await name.fill('rxd');
+    await inspector.getByText('Rename').click();
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'renameSignal', group: 'debug_uart', name: 'rx', to: 'rxd' },
+    });
+    await name.fill('tx');
+    expect(await inspector.getByText('Another signal of the group has this name.').count()).toBe(1);
+    await page.keyboard.press('Escape');
+  });
+
+  it('inspector: ignore a problem with a reason, and stop ignoring', async () => {
+    const page = await open();
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const text = fs
+      .readFileSync(
+        path.join(
+          import.meta.dirname,
+          '..',
+          '..',
+          '..',
+          'examples',
+          'sensorboard',
+          'sensorboard.pinmap.yaml',
+        ),
+        'utf8',
+      )
+      .replace('rx: { pin: PA10', 'rx: { pin: PA9')
+      .replace(
+        'led_status: { pin: PE1, function: GPIO_Output, init: low }',
+        'led_status: { pin: PE1, function: GPIO_Output, init: low, ignore: { pin-conflict: test } }',
+      );
+    await page.evaluate((ms) => {
+      for (const m of ms) (window as unknown as { __send: (m: unknown) => void }).__send(m);
+    }, exampleMessages(text));
+    await page.locator('tr.signal', { hasText: 'USART1_RX' }).click();
+    const inspector = page.getByRole('region', { name: 'Signal debug_uart.rx' });
+    await inspector.getByText('Ignore with reason…').first().click();
+    await inspector.getByLabel('Reason for ignoring pin-conflict').locator('input').fill('shared on purpose');
+    await inspector.getByText('Ignore', { exact: true }).click();
+    const m = (await lastEdit(page)) as { operation: Record<string, unknown> };
+    expect(m.operation).toMatchObject({
+      op: 'setIgnore',
+      group: 'debug_uart',
+      name: 'rx',
+      reason: 'shared on purpose',
+    });
+
+    await page.locator('tr.signal', { hasText: 'led_status' }).click();
+    await page.getByLabel('Stop ignoring pin-conflict').click();
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'setIgnore', group: 'ui', name: 'led_status', rule: 'pin-conflict', reason: null },
+    });
+  });
+
+  it('package view: arrow keys walk the pins, Enter selects, the info line describes the pin', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    await page.locator('svg.package').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(() => page.locator('g.pin.focused').getAttribute('data-pin')).toBe('PE2');
+    expect(await page.locator('p.info').textContent()).toContain('PE2 · pin 1 · used by ui.led_error');
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.getByRole('region', { name: 'Signal ui.led_error' }).count()).toBe(1);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.getByRole('region', { name: 'Pin PE4' }).waitFor();
+    await page.keyboard.press('Escape');
+    expect(await page.getByRole('region', { name: 'Pin PE4' }).count()).toBe(0);
   });
 });

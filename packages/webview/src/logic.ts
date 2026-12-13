@@ -98,6 +98,7 @@ export function suggestNames(
   device: DeviceView,
   state: BoardState,
   fn: string,
+  intoGroup?: string,
 ): { group: string; name: string } {
   const peripheral = peripheralOf(device, fn);
   let group: string;
@@ -113,6 +114,7 @@ export function suggestNames(
     group = peripheral ? toName(peripheral) : 'misc';
     name = toName(fn);
   }
+  if (intoGroup) group = intoGroup;
   const taken = new Set(state.groups.find((g) => g.name === group)?.signals.map((s) => s.name) ?? []);
   let unique = name;
   for (let i = 2; taken.has(unique); i++) unique = `${name}_${i}`;
@@ -206,3 +208,136 @@ export function peripheralOptions(device: DeviceView, current: string | null): s
     .filter((p) => !type || device.peripherals[p] === type)
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 }
+
+// --- whole-peripheral assign ---------------------------------------------------------------------
+
+/** Peripheral instances whose name contains every term of `query` (`spi` → SPI1 … SPI6). */
+export function searchPeripherals(device: DeviceView, query: string, limit = 12): string[] {
+  const terms = query.toUpperCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  const exact = query.trim().toUpperCase();
+  return Object.keys(device.peripherals)
+    .filter((p) => terms.every((t) => p.toUpperCase().includes(t)))
+    .sort(
+      (a, b) =>
+        Number(b.toUpperCase() === exact) - Number(a.toUpperCase() === exact) ||
+        Number(b.toUpperCase().startsWith(terms[0]!)) - Number(a.toUpperCase().startsWith(terms[0]!)) ||
+        a.localeCompare(b, 'en', { numeric: true }),
+    )
+    .slice(0, limit);
+}
+
+/** Signals selected by default when assigning a whole peripheral, by peripheral type prefix. */
+const ESSENTIAL: [RegExp, string[]][] = [
+  [/^(USART|UART|LPUART)/, ['TX', 'RX']],
+  [/^SPI/, ['SCK', 'MISO', 'MOSI']],
+  [/^I2C/, ['SCL', 'SDA']],
+  [/^FDCAN/, ['TX', 'RX']],
+  [/^QUADSPI/, ['CLK', 'BK1_NCS', 'BK1_IO0', 'BK1_IO1', 'BK1_IO2', 'BK1_IO3']],
+  [/^SDMMC/, ['CK', 'CMD', 'D0', 'D1', 'D2', 'D3']],
+  [/^USB_OTG/, ['DM', 'DP']],
+];
+
+export interface PeripheralFunction {
+  function: string;
+  /** Proposed signal name: the part after the instance, lower case (`SPI2_SCK` → `sck`). */
+  name: string;
+  /** Signal that already uses this function, if any. */
+  assigned: string | null;
+  /** Selected by default. */
+  essential: boolean;
+}
+
+/** Every function of a peripheral instance, in natural order. */
+export function peripheralFunctions(
+  device: DeviceView,
+  state: BoardState,
+  peripheral: string,
+): PeripheralFunction[] {
+  const names = new Set<string>();
+  for (const pin of device.pins) {
+    if (pin.type !== 'io') continue;
+    for (const s of pin.signals) if (s.peripheral === peripheral) names.add(s.name);
+  }
+  const type = device.peripherals[peripheral] ?? peripheral;
+  const essential = ESSENTIAL.find(([re]) => re.test(type) || re.test(peripheral))?.[1];
+  const signals = state.groups.flatMap((g) => g.signals);
+  const fns = [...names].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  return fns.map((fn) => {
+    const suffix = fn.startsWith(`${peripheral}_`) ? fn.slice(peripheral.length + 1) : fn;
+    return {
+      function: fn,
+      name: toName(suffix),
+      assigned: signals.find((s) => s.function === fn)?.id ?? null,
+      // Without a known essential set, small peripherals are taken whole; timers, ADCs etc. are picked.
+      essential: essential ? essential.includes(suffix) : fns.length <= 4,
+    };
+  });
+}
+
+/**
+ * Proposed pins for `functions` (free pins only), kept close together on the package.
+ * `fixed` are choices the user made; they are kept and count as taken. `position` gives a pin's
+ * location in the package drawing. Every anchor of the most constrained function is tried, the others
+ * are added greedily nearest to the pins chosen so far.
+ */
+export function proposePins(
+  device: DeviceView,
+  state: BoardState,
+  functions: string[],
+  position: (pin: string) => { x: number; y: number } | undefined,
+  fixed: Record<string, string> = {},
+): Record<string, string | null> {
+  const freeFor = (fn: string) =>
+    pinsOffering(device, state, fn)
+      .filter((o) => o.free)
+      .map((o) => o.pin);
+  const open = functions.filter((f) => !fixed[f]);
+  const candidates = new Map(open.map((f) => [f, freeFor(f)]));
+  const order = [...open].sort((a, b) => candidates.get(a)!.length - candidates.get(b)!.length);
+  const dist = (a: string, b: string) => {
+    const p = position(a);
+    const q = position(b);
+    return p && q ? Math.hypot(p.x - q.x, p.y - q.y) : 0;
+  };
+  const complete = (anchor: string | null) => {
+    const taken = new Set(Object.values(fixed));
+    const chosen: Record<string, string | null> = {};
+    let score = 0;
+    for (const fn of order) {
+      const placed = [...taken];
+      const options = candidates.get(fn)!.filter((p) => !taken.has(p));
+      let best: string | null = null;
+      if (fn === order[0] && anchor) best = anchor;
+      else {
+        let bestCost = Infinity;
+        for (const p of options) {
+          const cost = placed.reduce((sum, q) => sum + dist(p, q), 0);
+          if (cost < bestCost) [best, bestCost] = [p, cost];
+        }
+      }
+      chosen[fn] = best;
+      if (best) {
+        score += placed.reduce((sum, q) => sum + dist(best!, q), 0);
+        taken.add(best);
+      } else score += 1e9;
+    }
+    return { chosen, score };
+  };
+  const anchors = order.length ? candidates.get(order[0]!)! : [];
+  let best = complete(null);
+  for (const a of anchors) {
+    const c = complete(a);
+    if (c.score < best.score) best = c;
+  }
+  const out: Record<string, string | null> = {};
+  for (const fn of functions) out[fn] = fixed[fn] ?? best.chosen[fn] ?? null;
+  return out;
+}
+
+/** Group and signal names: letters, digits and underscores, starting with a letter (board schema). */
+export const isLogicalName = (s: string) => /^[A-Za-z][A-Za-z0-9_]*$/.test(s);
+
+/** Name for a new group of a peripheral: the existing group of that peripheral, else derived from it. */
+export const groupNameFor = (state: BoardState, peripheral: string) =>
+  state.groups.find((g) => g.peripheral === peripheral)?.name ?? toName(peripheral);

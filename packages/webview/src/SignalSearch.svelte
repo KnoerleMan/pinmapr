@@ -2,11 +2,13 @@
   import { untrack } from 'svelte';
   import type { BoardState, DeviceView, EditOperation } from '@pinmapr/model';
   import { LEVEL_VALUES } from '@pinmapr/model/values';
+  import PeripheralAssign from './PeripheralAssign.svelte';
   import {
     muxText,
     pinsOffering,
     pinStatus,
     searchFunctions,
+    searchPeripherals,
     statusText,
     suggestNames,
     type PinOption,
@@ -20,8 +22,36 @@
     pin?: string | null;
     onedit: (ops: EditOperation[]) => void;
     onclosepin?: () => void;
+    /** "Add signal" on a group (a new object each time). */
+    request?: { group: string; peripheral: string | null } | null;
+    /** Pins a whole-peripheral plan would use. */
+    onplan?: (pins: string[]) => void;
   }
-  let { board, device, selected, pin = null, onedit, onclosepin }: Props = $props();
+  let { board, device, selected, pin = null, onedit, onclosepin, request = null, onplan }: Props = $props();
+
+  /** Whole-peripheral assign in progress. */
+  let peripheralMode = $state<{ peripheral: string; group: string | null } | null>(null);
+  /** Group new signals go to (from "Add signal" on a group). */
+  let targetGroup = $state<string | null>(null);
+  let searchField = $state<HTMLElement | null>(null);
+
+  $effect(() => {
+    const r = request;
+    if (!r) return;
+    untrack(() => {
+      targetGroup = r.group;
+      chosen = null;
+      assigning = null;
+      if (r.peripheral) {
+        peripheralMode = { peripheral: r.peripheral, group: r.group };
+        query = '';
+      } else {
+        peripheralMode = null;
+        query = '';
+        requestAnimationFrame(() => searchField?.focus());
+      }
+    });
+  });
 
   const pinView = $derived(pin ? (device.pins.find((p) => p.name === pin) ?? null) : null);
   const pinState = $derived(pin ? pinStatus(board, pin) : null);
@@ -62,6 +92,7 @@
   });
 
   const matches = $derived(searchFunctions(device, query));
+  const peripheralMatches = $derived(chosen ? [] : searchPeripherals(device, query, 6));
   const pins = $derived<PinOption[]>(chosen ? pinsOffering(device, board, chosen, selectedSignal?.id) : []);
 
   function choose(fn: string) {
@@ -71,7 +102,7 @@
   }
 
   function startAssign(pin: string) {
-    const names = suggestNames(device, board, chosen!);
+    const names = suggestNames(device, board, chosen!, targetGroup ?? undefined);
     assigning = { pin, ...names, init: 'low' };
   }
 
@@ -148,29 +179,65 @@
   </section>
 {/if}
 
+{#if peripheralMode}
+  <PeripheralAssign
+    {board}
+    {device}
+    peripheral={peripheralMode.peripheral}
+    group={peripheralMode.group}
+    {onedit}
+    {onplan}
+    onclose={() => ((peripheralMode = null), (targetGroup = null))}
+  />
+{/if}
+
 <h2>Signal search</h2>
 <p class="muted">
   {#if selectedSignal}
     Where else can <strong>{selectedSignal.id}</strong> go? Pick a pin to move it.
+  {:else if targetGroup}
+    Add a signal to <strong>{targetGroup}</strong>: type a function, e.g. <code>GPIO_Output</code>.
+    <button class="link" onclick={() => (targetGroup = null)}>Any group</button>
   {:else}
-    Where can a signal go? Type a function, e.g. <code>USART2_TX</code>.
+    Type a function (<code>USART2_TX</code>) or a peripheral (<code>SPI2</code>) to assign it whole.
   {/if}
 </p>
 <vscode-textfield
-  placeholder="Function, e.g. USART2 TX"
+  bind:this={searchField}
+  placeholder="Function or peripheral, e.g. USART2 TX, SPI2"
   value={query}
   aria-label="Function search"
   oninput={(e: Event) => ((query = value(e)), (chosen = null))}
-></vscode-textfield>
+>
+  <span slot="content-before" class="codicon codicon-search"></span>
+</vscode-textfield>
 
+{#if !chosen && peripheralMatches.length}
+  <h3 class="section">Whole peripheral</h3>
+  <ul class="chips peripherals">
+    {#each peripheralMatches as p (p)}
+      <li>
+        <button
+          aria-label="Assign whole {p}"
+          title="Assign several signals of {p} at once"
+          onclick={() => (peripheralMode = { peripheral: p, group: targetGroup })}
+        >
+          <span class="codicon codicon-circuit-board"></span>
+          {p}
+        </button>
+      </li>
+    {/each}
+  </ul>
+{/if}
 {#if !chosen && matches.length}
+  {#if peripheralMatches.length}<h3 class="section">Functions</h3>{/if}
   <ul class="functions">
     {#each matches as fn (fn)}
       <li><button onclick={() => choose(fn)}>{fn}</button></li>
     {/each}
   </ul>
-{:else if !chosen && query.trim()}
-  <p class="muted">No function of {device.part} matches.</p>
+{:else if !chosen && query.trim() && !peripheralMatches.length}
+  <p class="muted">No function or peripheral of {device.part} matches.</p>
 {/if}
 
 {#if chosen}
@@ -291,6 +358,25 @@
   .reserve {
     display: flex;
     gap: 4px;
+  }
+  .section {
+    color: var(--vscode-descriptionForeground);
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    margin: 12px 0 4px;
+    text-transform: uppercase;
+  }
+  .peripherals .codicon {
+    font-size: 12px;
+    vertical-align: -2px;
+  }
+  .link {
+    background: none;
+    border: none;
+    color: var(--vscode-textLink-foreground);
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
   }
   h3 {
     font-size: 1em;

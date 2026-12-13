@@ -221,3 +221,40 @@ export function revealPoint(
   if (px >= v.x + mx && px <= v.x + v.w - mx && py >= v.y + my && py <= v.y + v.h - my) return v;
   return clampViewport(layout, { ...v, x: px - v.w / 2, y: py - v.h / 2 });
 }
+
+/**
+ * Position of the pin an arrow key leads to from position `from` (`null`: the first pin). Positions,
+ * not names: ball grids have many balls of the same name (VSS). Quad packages walk along the
+ * outline (down/right: next pin number, up/left: previous); ball grids move by row and column.
+ */
+export function neighbourPin(
+  layout: PackageLayout,
+  from: string | null,
+  key: 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight',
+): string | null {
+  const pins = layout.pins;
+  if (!pins.length) return null;
+  const i = from ? pins.findIndex((p) => p.pin.position === from) : -1;
+  if (i < 0) return pins[0]!.pin.position;
+  if (layout.kind === 'quad') {
+    const byNumber = [...pins].sort((a, b) => Number(a.pin.position) - Number(b.pin.position));
+    const j = byNumber.indexOf(pins[i]!);
+    const step = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
+    return byNumber[(j + step + byNumber.length) % byNumber.length]!.pin.position;
+  }
+  const cur = pins[i]!;
+  const [dx, dy] = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[key];
+  // Nearest ball in that direction (same row/column first).
+  let best: PinShape | null = null;
+  let bestCost = Infinity;
+  for (const p of pins) {
+    const ox = p.x - cur.x;
+    const oy = p.y - cur.y;
+    const along = ox * dx! + oy * dy!;
+    if (along <= 0) continue;
+    const across = Math.abs(dx ? oy : ox);
+    const cost = along + across * 4;
+    if (cost < bestCost) [best, bestCost] = [p, cost];
+  }
+  return (best ?? cur).pin.position;
+}

@@ -19,6 +19,8 @@ export const SignalProperty = Type.Union(SIGNAL_PROPERTIES.map((p) => Type.Liter
 export type SignalProperty = Static<typeof SignalProperty>;
 
 const Name = Type.String({ minLength: 1 });
+/** Group and signal names (as `LogicalName` in the board schema). */
+const LogicalNameT = Type.String({ pattern: '^[A-Za-z][A-Za-z0-9_]*$' });
 const Scalar = Type.Union([Type.String(), Type.Boolean()]);
 
 /** Targeted board edits. Applied by `core.editBoard`; every operation changes as few lines as possible. */
@@ -72,6 +74,28 @@ export const EditOperation = Type.Union([
   ),
   Type.Object(
     { op: Type.Literal('setReserved'), pin: Name, reason: Type.Union([Name, Type.Null()]) },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    { op: Type.Literal('renameSignal'), group: Name, name: Name, to: LogicalNameT },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    { op: Type.Literal('renameGroup'), group: Name, to: LogicalNameT },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    {
+      op: Type.Literal('addGroup'),
+      group: LogicalNameT,
+      peripheral: Type.Optional(Type.Union([Name, Type.Null()])),
+      note: Type.Optional(Type.Union([Name, Type.Null()])),
+    },
+    { additionalProperties: false },
+  ),
+  Type.Object({ op: Type.Literal('removeGroup'), group: Name }, { additionalProperties: false }),
+  Type.Object(
+    { op: Type.Literal('setGroupNote'), group: Name, note: Type.Union([Name, Type.Null()]) },
     { additionalProperties: false },
   ),
   Type.Object(

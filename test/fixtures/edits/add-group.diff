@@ -1,0 +1,6 @@
+@@ line 71
++  motor_pwm:
++    peripheral: TIM1
++    note: Gate driver U7
++    signals: {}
++

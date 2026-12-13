@@ -1,0 +1,3 @@
+@@ line 31
+-      tx: { pin: PA9, function: USART1_TX }
++      txd: { pin: PA9, function: USART1_TX }

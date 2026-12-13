@@ -11,6 +11,7 @@ import {
   fitViewport,
   layoutPackage,
   MAX_ZOOM,
+  neighbourPin,
   panViewport,
   pinStates,
   revealPoint,
@@ -115,5 +116,23 @@ describe('package viewport', () => {
     const v = zoomViewport(layout, fit, 4, 0, 0);
     expect(revealPoint(layout, v, 100, 100)).toBe(v);
     expect(revealPoint(layout, v, 500, 400)).toEqual({ x: 375, y: 300, w: 250, h: 200 });
+  });
+});
+
+describe('keyboard navigation', () => {
+  it('quad: walks along the outline and wraps', () => {
+    const layout = layoutPackage(viewOf('STM32H743ZITx'));
+    expect(neighbourPin(layout, null, 'ArrowDown')).toBe(layout.pins[0]!.pin.position);
+    expect(neighbourPin(layout, '1', 'ArrowDown')).toBe('2');
+    expect(neighbourPin(layout, '2', 'ArrowLeft')).toBe('1');
+    expect(neighbourPin(layout, '1', 'ArrowUp')).toBe('144');
+  });
+
+  it('grid: moves by row and column, stays at the edge', () => {
+    const layout = layoutPackage(viewOf('STM32H743VIHx'));
+    expect(neighbourPin(layout, 'B2', 'ArrowRight')).toBe('B3');
+    expect(neighbourPin(layout, 'B2', 'ArrowDown')).toBe('C2');
+    expect(neighbourPin(layout, 'B2', 'ArrowUp')).toBe('A2');
+    expect(neighbourPin(layout, 'A1', 'ArrowUp')).toBe('A1');
   });
 });

@@ -11,6 +11,7 @@
     zoomOf,
     zoomViewport,
     MAX_ZOOM,
+    neighbourPin,
     type PinState,
     type Viewport,
   } from './package';
@@ -25,6 +26,8 @@
     onpinselect: (pin: string | null) => void;
     /** Selected pin without a signal. */
     pin?: string | null;
+    /** Pins to highlight (a whole-peripheral plan). */
+    highlight?: string[];
     onedit: (ops: EditOperation[]) => void;
     /** Zoom and position; kept by the parent so switching tabs does not reset it. */
     viewport?: Viewport | null;
@@ -36,6 +39,7 @@
     onselect,
     onpinselect,
     pin = null,
+    highlight = [],
     onedit,
     viewport = $bindable(null),
   }: Props = $props();
@@ -133,12 +137,47 @@
     pan = null;
   }
 
+  /** Position of the pin under keyboard focus (arrow keys). */
+  let focusPos = $state<string | null>(null);
+  const focusPin = $derived(layout.pins.find((p) => p.pin.position === focusPos)?.pin.name ?? null);
+  const positionOf = (name: string | null) =>
+    name ? (layout.pins.find((p) => p.pin.name === name)?.pin.position ?? null) : null;
+  /** Pin described in the info line: hovered, else keyboard focus, else the selection. */
+  const infoPin = $derived(over ?? focusPin ?? selectedPin ?? pin);
+
   function key(e: KeyboardEvent) {
     if (e.key === '+' || e.key === '=') zoomBy(1.5);
     else if (e.key === '-') zoomBy(1 / 1.5);
     else if (e.key === '0') viewport = fitViewport(layout);
-    else return;
+    else if (
+      e.key === 'ArrowUp' ||
+      e.key === 'ArrowDown' ||
+      e.key === 'ArrowLeft' ||
+      e.key === 'ArrowRight'
+    ) {
+      focusPos = neighbourPin(layout, focusPos ?? positionOf(selectedPin ?? pin), e.key);
+      const shape = layout.pins.find((p) => p.pin.position === focusPos);
+      if (shape && zoom > 1)
+        viewport = revealPoint(layout, view, shape.x + shape.w / 2, shape.y + shape.h / 2);
+    } else if ((e.key === 'Enter' || e.key === ' ') && focusPin) click(focusPin);
+    else if (e.key === 'Escape') {
+      focusPos = null;
+      onselect(null);
+      onpinselect(null);
+    } else return;
     e.preventDefault();
+  }
+
+  function info(name: string): string {
+    const shape =
+      (name === focusPin ? layout.pins.find((p) => p.pin.position === focusPos) : undefined) ??
+      layout.pins.find((p) => p.pin.name === name);
+    const s = signalOn(name);
+    const parts = [name, shape ? `pin ${shape.pin.position}` : '', statusText(pinStatus(board, name))];
+    if (s) parts.push(`${s.function}${s.af !== null ? ` AF${s.af}` : ''}`);
+    else if (shape?.pin.type === 'io') parts.push(`${shape.pin.functions.length} functions`);
+    else if (shape) parts.push(shape.pin.type);
+    return parts.filter(Boolean).join(' · ');
   }
 
   function tooltip(pin: string, position: string): string {
@@ -178,12 +217,14 @@
   }
 
   const pinSelected = $derived(pin);
+  const planSet = $derived(new Set(highlight));
   const cls = (pin: string, state: PinState | undefined) => {
     const c: string[] = [state ?? 'other'];
     if (pin === selectedPin || pin === pinSelected) c.push('selected');
     if (drag)
       c.push(drag.targets.has(pin) ? (states.get(pin) === 'free' ? 'target-free' : 'target-used') : 'dimmed');
     else if (candidates.has(pin)) c.push('candidate');
+    if (planSet.has(pin)) c.push('planned');
     if (over === pin) c.push('over');
     return c.join(' ');
   };
@@ -194,6 +235,11 @@
     {#each ['assigned', 'conflict', 'reserved', 'free', 'power'] as s (s)}
       <span><svg width="12" height="12"><rect class={s} width="12" height="12" /></svg> {s}</span>
     {/each}
+    {#if highlight.length}
+      <span>
+        <svg width="12" height="12"><rect class="planned-key" width="12" height="12" /></svg> proposed
+      </span>
+    {/if}
     {#if candidates.size}
       <span>
         <svg width="12" height="12"><rect class="free candidate-key" width="12" height="12" /></svg> possible for
@@ -268,6 +314,7 @@
     {@const s = signalOn(p.pin.name)}
     <g
       class="pin {cls(p.pin.name, states.get(p.pin.name))}"
+      class:focused={p.pin.position === focusPos}
       data-pin={p.pin.name}
       role="button"
       tabindex="-1"
@@ -299,6 +346,11 @@
     </g>
   {/each}
 </svg>
+<p class="info" aria-live="polite">
+  {#if infoPin}{info(infoPin)}{:else}<span class="muted">
+      Hover a pin for details · arrow keys walk the pins, Enter selects, Esc clears
+    </span>{/if}
+</p>
 
 <style>
   svg.package {
@@ -470,6 +522,27 @@
   rect.candidate-key {
     fill: var(--vscode-charts-green, #89d185);
     opacity: 0.7;
+  }
+  rect.planned-key,
+  .planned rect,
+  .planned circle {
+    fill: var(--vscode-charts-purple, #b180d7);
+    opacity: 1;
+    stroke: var(--vscode-foreground);
+    stroke-dasharray: 2 1;
+    stroke-width: 1;
+  }
+  .focused rect,
+  .focused circle {
+    stroke: var(--vscode-focusBorder);
+    stroke-width: 2;
+    stroke-dasharray: 3 2;
+  }
+  .info {
+    font-family: var(--vscode-editor-font-family, monospace);
+    font-size: 0.9em;
+    margin: 4px 0 0;
+    min-height: 1.4em;
   }
   .dimmed {
     opacity: 0.25;

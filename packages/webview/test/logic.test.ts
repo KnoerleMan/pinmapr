@@ -4,12 +4,16 @@ import { describe, expect, it } from 'vitest';
 import { validateBoard } from '@pinmapr/core';
 import { repoRoot } from '../../../test/helpers/golden';
 import { boardState, deviceView } from '../../vscode/src/editor/state';
+import { layoutPackage } from '../src/package';
 import {
   filterSignals,
   functionOptions,
   peripheralOptions,
+  peripheralFunctions,
   pinsOffering,
   pinStatus,
+  proposePins,
+  searchPeripherals,
   searchFunctions,
   sortSignals,
   statusText,
@@ -83,5 +87,50 @@ describe('table', () => {
     expect(byPin.slice(0, 4)).toEqual(['PA4', 'PA5', 'PA6', 'PA9']);
     expect(sortSignals(all, null, false)).toBe(all);
     expect(sortSignals(all, 'pin', true)[0]!.pin).toBe('PE3');
+  });
+});
+
+describe('whole-peripheral assign', () => {
+  const layout = layoutPackage(device);
+  const position = (pin: string) => {
+    const p = layout.pins.find((x) => x.pin.name === pin);
+    return p && { x: p.x + p.w / 2, y: p.y + p.h / 2 };
+  };
+
+  it('finds peripheral instances, exact match first', () => {
+    expect(searchPeripherals(device, 'spi').slice(0, 3)).toEqual(['SPI1', 'SPI2', 'SPI3']);
+    expect(searchPeripherals(device, 'usart2')[0]).toBe('USART2');
+    expect(searchPeripherals(device, ' ')).toEqual([]);
+  });
+
+  it('lists the functions of an instance with names, essentials and existing assignments', () => {
+    const spi2 = peripheralFunctions(device, state, 'SPI2');
+    expect(spi2.filter((f) => f.essential).map((f) => f.name)).toEqual(['miso', 'mosi', 'sck']);
+    expect(spi2.find((f) => f.function === 'SPI2_NSS')).toMatchObject({ name: 'nss', essential: false });
+    const spi1 = peripheralFunctions(device, state, 'SPI1');
+    expect(spi1.find((f) => f.function === 'SPI1_SCK')!.assigned).toBe('imu_spi.sck');
+    // Timers have many functions: nothing is preselected.
+    expect(peripheralFunctions(device, state, 'TIM1').some((f) => f.essential)).toBe(false);
+  });
+
+  it('proposes distinct free pins close together and keeps fixed choices', () => {
+    const fns = ['SPI2_SCK', 'SPI2_MISO', 'SPI2_MOSI'];
+    const pins = proposePins(device, state, fns, position);
+    const chosen = fns.map((f) => pins[f]!);
+    expect(new Set(chosen).size).toBe(3);
+    for (const [fn, pin] of Object.entries(pins)) {
+      const option = pinsOffering(device, state, fn).find((o) => o.pin === pin)!;
+      expect(option.free).toBe(true);
+    }
+    // Close together: no two pins further apart than a quarter of the package outline.
+    const span = Math.max(
+      ...chosen.flatMap((a) =>
+        chosen.map((b) => Math.hypot(position(a)!.x - position(b)!.x, position(a)!.y - position(b)!.y)),
+      ),
+    );
+    expect(span).toBeLessThan(layout.width / 4);
+    const fixed = proposePins(device, state, fns, position, { SPI2_SCK: 'PA9' });
+    expect(fixed['SPI2_SCK']).toBe('PA9');
+    expect(Object.values(fixed)).not.toContain(null);
   });
 });

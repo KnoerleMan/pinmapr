@@ -1,0 +1,6 @@
+@@ line 53
+-  can:
+-    peripheral: FDCAN1
+-    signals:
+-      rx: { pin: PD0, function: FDCAN1_RX }
+-      tx: { pin: PD1, function: FDCAN1_TX }

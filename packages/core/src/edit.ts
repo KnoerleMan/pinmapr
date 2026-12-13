@@ -55,7 +55,7 @@ function formatBlock(
   const lines: string[] = [];
   for (const [k, v] of Object.entries(value)) {
     const key = formatScalar(k, false);
-    if (typeof v === 'object' && flowDepth > 0) {
+    if (typeof v === 'object' && flowDepth > 0 && Object.keys(v).length > 0) {
       lines.push(`${indent}${key}:`, ...formatBlock(v, indent + step, flowDepth - 1, step));
     } else {
       lines.push(`${indent}${key}: ${typeof v === 'object' ? formatFlow(v) : formatScalar(v, false)}`);
@@ -266,6 +266,24 @@ export class BoardEditor {
     return this;
   }
 
+  /** Rename the key of an existing entry (the value, comments and position stay). */
+  renameKey(path: YamlPath, to: string): this {
+    const pair = this.source.pair(path);
+    if (!pair) throw new EditError(`${path.join('.')} does not exist`);
+    const last = String(path[path.length - 1]);
+    if (last === to) return this;
+    if (this.source.node([...path.slice(0, -1), to]) !== undefined) {
+      throw new EditError(`${[...path.slice(0, -1), to].join('.')} already exists`);
+    }
+    const key = pair.key as Node;
+    this.edits.push({
+      offset: key.range![0],
+      length: key.range![1] - key.range![0],
+      text: formatScalar(to, this.inFlow(path)),
+    });
+    return this;
+  }
+
   result(): { text: string; edits: TextEdit[] } {
     return { text: applyEdits(this.text, this.edits), edits: [...this.edits] };
   }
@@ -378,6 +396,48 @@ export function editBoard(text: string, operation: BoardOperation): { text: stri
     case 'setDevice':
       ed.set(['device', operation.field], operation.value);
       break;
+    case 'renameSignal':
+      ed.renameKey(signalPath(operation.group, operation.name), operation.to);
+      break;
+    case 'renameGroup':
+      ed.renameKey(['groups', operation.group], operation.to);
+      break;
+    case 'addGroup': {
+      if (src.node(['groups', operation.group]) !== undefined) {
+        throw new EditError(`group ${operation.group} already exists`);
+      }
+      const value: Record<string, Value> = {};
+      if (operation.peripheral) value['peripheral'] = operation.peripheral;
+      if (operation.note) value['note'] = operation.note;
+      value['signals'] = {};
+      ed.insert(['groups'], operation.group, value);
+      break;
+    }
+    case 'removeGroup':
+      if (src.node(['groups', operation.group]) === undefined) {
+        throw new EditError(`group ${operation.group} does not exist`);
+      }
+      ed.delete(['groups', operation.group]);
+      break;
+    case 'setGroupNote': {
+      const gPath = ['groups', operation.group];
+      if (src.node(gPath) === undefined) throw new EditError(`group ${operation.group} does not exist`);
+      if (operation.note === null) ed.delete([...gPath, 'note']);
+      else if (src.node([...gPath, 'note']) !== undefined) ed.set([...gPath, 'note'], operation.note);
+      else {
+        // Insert before `signals:` so the note reads as part of the group header.
+        const group = src.node(gPath) as YAMLMap<Node, Node | null>;
+        const signals = group.items.find((p) => isScalar(p.key) && p.key.value === 'signals');
+        const keyStart = ((signals ?? group.items[0])!.key as Node).range![0];
+        const entry = `note: ${formatScalar(operation.note, group.flow ?? false)}`;
+        if (group.flow) ed.edits.push({ offset: keyStart, length: 0, text: `${entry}, ` });
+        else {
+          const indent = ' '.repeat(keyStart - (text.lastIndexOf('\n', keyStart - 1) + 1));
+          ed.edits.push({ offset: keyStart, length: 0, text: `${entry}\n${indent}` });
+        }
+      }
+      break;
+    }
   }
   return ed.result();
 }
