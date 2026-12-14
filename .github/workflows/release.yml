@@ -52,5 +52,15 @@ jobs:
           if [ -f "$notes" ]; then set -- --notes-file "$notes"
           else set -- --notes "Draft created by the release workflow. Review the assets and SHA256SUMS before publishing."
           fi
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "pinmapr $GITHUB_REF_NAME" "$@" \
-            dist/release/*
+          # A re-pushed tag of an unpublished version refreshes its draft; a published release is never touched.
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$draft" != "true" ]; then
+              echo "Release $GITHUB_REF_NAME is already published; bump the version instead."
+              exit 1
+            fi
+            gh release edit "$GITHUB_REF_NAME" --title "pinmapr $GITHUB_REF_NAME" "$@"
+            gh release upload "$GITHUB_REF_NAME" --clobber dist/release/*
+          else
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "pinmapr $GITHUB_REF_NAME" "$@" \
+              dist/release/*
+          fi
