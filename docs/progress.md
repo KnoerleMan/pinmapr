@@ -131,6 +131,12 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   on the Windows bind mount), `safe.directory` for the bind-mounted workspace and submodule. Rebuilt
   from scratch with the Dev Containers CLI; `pnpm lint`, `pnpm test`, `pnpm build` and
   `pnpm test:integration` pass inside it.
+- **Preview code** with several generators asks which file to preview (status per file, or all of
+  them).
+- Key completion in the YAML text (Ctrl+Space): missing keys of the mapping at the cursor with their
+  schema description, also in `{ … }` flow maps and while the YAML does not parse yet; the unassigned
+  signals of a group's peripheral as complete entries on free pins; pins under `reserved:`, rule ids
+  under `ignore:`. Choosing a key with a value list opens the values right away.
 
 ## Known gaps
 

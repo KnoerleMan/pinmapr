@@ -197,20 +197,41 @@ export class Preview
     return entry.content;
   }
 
-  async open(entry: PreviewEntry): Promise<void> {
+  async open(entry: PreviewEntry, preview = true): Promise<void> {
     const document = await vscode.workspace.openTextDocument(entry.previewUri);
-    await vscode.window.showTextDocument(document, { preview: true, viewColumn: vscode.ViewColumn.Beside });
+    await vscode.window.showTextDocument(document, { preview, viewColumn: vscode.ViewColumn.Beside });
   }
 
   /**
-   * Open the preview of the first rendered file next to the active editor (the visual editor's "Preview
-   * code" button), so the result is visible right away; the view lists the other files.
+   * The visual editor's "Preview code" button: open the live preview next to the active editor. With
+   * several generated files the user picks one (or all) in a quick pick showing their status.
    */
   private async openFirst(): Promise<void> {
     await this.running;
-    const entry = this.entries.find((e) => e.content !== undefined);
-    if (entry) {
-      await this.open(entry);
+    const rendered = this.entries.filter((e) => e.content !== undefined);
+    if (rendered.length === 1) {
+      await this.open(rendered[0]!);
+      return;
+    }
+    if (rendered.length > 1) {
+      type Item = vscode.QuickPickItem & { entries: PreviewEntry[] };
+      const items: Item[] = rendered.map((e) => ({
+        label: `$(file-code) ${vscode.workspace.asRelativePath(e.uri)}`,
+        description: e.status,
+        detail: `${e.name}: ${e.generator.template ?? e.generator.command}`,
+        entries: [e],
+      }));
+      items.push({
+        label: '$(files) All generated files',
+        description: `${rendered.length} files`,
+        entries: rendered,
+      });
+      const pick = await vscode.window.showQuickPick(items, {
+        title: 'pinmapr: Preview Generated Code',
+        placeHolder: 'Pick the generated file to preview; it follows every edit of the board',
+        matchOnDetail: true,
+      });
+      for (const e of pick?.entries ?? []) await this.open(e, pick!.entries.length === 1);
       return;
     }
     const why =

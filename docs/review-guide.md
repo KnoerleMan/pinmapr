@@ -27,6 +27,12 @@ Press **F5** (*Run pinmapr extension*). A second VS Code window (Extension Devel
 - **Completion**: in `rx: { pin: PA10, … }` replace `PA10` and press Ctrl+Space: pins come with their
   status (free, used by …, reserved). Do the same on `function:` to see the functions of the pin with
   their AF number.
+- **Key completion**: Ctrl+Space where a key goes offers the keys that are still missing there, with
+  their description (required ones first; `init` is required for a `GPIO_Output`). After
+  `rx: { pin: PA10, function: USART1_RX, pull: up, ` it offers `speed`, `output`, …; picking `speed`
+  inserts `speed: ` and lists the values right away. On a new line under `signals:` of `debug_uart`
+  it offers the unassigned USART1 functions (`cts`, `rts`, …) as complete signals on a free pin, plus a
+  *new signal* template; under `reserved:` the pins, under `ignore:` the rule ids.
 - **Problems**: change `rx` to `pin: PA9`. Both signals get a pin-conflict error, in the editor and in
   the Problems view, while you type.
 - **Quick fixes**: on the error, press Ctrl+. → *Move debug_uart.rx to PB7 (free)* (or another free pin
@@ -43,8 +49,9 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
 ![Signal table](images/editor-table.png)
 
 - **Header**: board name with part and package, problem count, an *Unsaved* marker with **Save**
-  while the file has unsaved edits, and buttons for the YAML text, **Preview code** (opens the live
-  preview of the first generated file next to the editor) and **Generate**. Below it, the *Signals*
+  while the file has unsaved edits, and buttons for the YAML text, **Preview code** (asks which
+  generated file to preview when there are several, then opens its live preview next to the editor)
+  and **Generate**. Below it, the *Signals*
   and *Package* tabs (arrow keys switch them).
 - **Signal table**: each group is a card with its peripheral, signal count and note; hover the group
   header to add a signal, add or edit the note (click the note to edit it), rename or remove the group

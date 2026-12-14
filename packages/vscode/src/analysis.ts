@@ -54,7 +54,14 @@ export class Analyzer implements vscode.Disposable {
   }
 
   private async run(document: vscode.TextDocument): Promise<Analysis> {
-    const text = document.getText();
+    const version = document.version;
+    const analysis = await this.analyzeText(document, document.getText());
+    if (document.version === version && !document.isClosed) this.publish(document, analysis);
+    return analysis;
+  }
+
+  /** Validate `text` as the content of `document` (not cached, nothing published). */
+  async analyzeText(document: vscode.TextDocument, text: string): Promise<Analysis> {
     const version = document.version;
     const root = await findProjectRoot(document.uri);
     const part = partOf(text);
@@ -67,9 +74,7 @@ export class Analyzer implements vscode.Disposable {
       configText,
       configFile: CONFIG_FILE,
     });
-    const analysis = { uri: document.uri, version, text, root, deviceText, result };
-    if (document.version === version && !document.isClosed) this.publish(document, analysis);
-    return analysis;
+    return { uri: document.uri, version, text, root, deviceText, result };
   }
 
   private publish(document: vscode.TextDocument, analysis: Analysis): void {

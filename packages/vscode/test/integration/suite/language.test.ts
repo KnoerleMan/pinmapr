@@ -55,6 +55,41 @@ export function languageTests(): void {
       assert.equal(tx?.detail, 'AF7');
     });
 
+    it('Ctrl+Space where a key goes: missing keys of a half-typed signal and its peripheral', async () => {
+      const editor = await openBoard();
+      const text = editor.document.getText();
+      // A half-typed key in a flow map: the YAML does not parse while typing.
+      await openBoard(
+        text.replace(
+          'rx: { pin: PA10, function: USART1_RX, pull: up }',
+          'rx: { pin: PA10, function: USART1_RX, pull: up, sp }',
+        ),
+      );
+      const list = await vscode.commands.executeCommand<vscode.CompletionList>(
+        'vscode.executeCompletionItemProvider',
+        boardUri(),
+        positionOf(editor.document, 'pull: up, sp| }'),
+      );
+      const speed = list.items.find((i) => i.label === 'speed')!;
+      assert.equal(speed.kind, vscode.CompletionItemKind.Property);
+      assert.equal((speed.insertText as vscode.SnippetString).value, 'speed: ');
+      assert.equal(speed.command?.command, 'editor.action.triggerSuggest');
+      // New signals of the group's peripheral (USART1), each on a free pin.
+      await openBoard(
+        text.replace(
+          '      tx: { pin: PA9, function: USART1_TX }\n',
+          '      tx: { pin: PA9, function: USART1_TX }\n      ct\n',
+        ),
+      );
+      const signals = await vscode.commands.executeCommand<vscode.CompletionList>(
+        'vscode.executeCompletionItemProvider',
+        boardUri(),
+        positionOf(editor.document, '      ct|\n'),
+      );
+      const cts = signals.items.find((i) => i.label === 'cts');
+      assert.match(String(cts?.insertText), /^cts: \{ pin: P[A-Z]\d+, function: USART1_CTS \}$/);
+    });
+
     it('shows pin details on hover', async () => {
       const editor = await openBoard();
       const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(

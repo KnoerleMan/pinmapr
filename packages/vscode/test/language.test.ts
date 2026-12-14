@@ -3,7 +3,14 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { applyEdits, validateBoard } from '@pinmapr/core';
 import { repoRoot } from '../../../test/helpers/golden';
-import { completions, hover, IGNORE_REASON_PLACEHOLDER, locate, quickFixes } from '../src/language';
+import {
+  completions,
+  hover,
+  IGNORE_REASON_PLACEHOLDER,
+  keyContext,
+  locate,
+  quickFixes,
+} from '../src/language';
 
 const dir = join(repoRoot, 'examples', 'sensorboard');
 const boardText = readFileSync(join(dir, 'sensorboard.pinmap.yaml'), 'utf8');
@@ -73,6 +80,86 @@ describe('completion', () => {
     const items = completions(text, text.length, validate(text));
     expect(items.length).toBeGreaterThan(100);
     expect(items[0]).toMatchObject({ start: text.length, end: text.length });
+  });
+});
+
+describe('key completion (Ctrl+Space where a key goes)', () => {
+  /** Labels offered at `|` in the text after replacing `find` with `replace` (which contains `|`). */
+  const keysAt = (find: string, replace: string) => {
+    const marked = boardText.replace(find, replace);
+    const offset = marked.indexOf('|');
+    const text = marked.replace('|', '');
+    // Like the provider: a half-typed key is removed before validating.
+    const ctx = keyContext(text, offset);
+    const result = validate(ctx ? text.slice(0, ctx.start) + text.slice(ctx.end) : text);
+    return completions(text, offset, result);
+  };
+
+  it('block signal: the missing keys, required first, with schema docs and value retrigger', () => {
+    const items = keysAt('        speed: medium\n', '        speed: medium\n        |\n');
+    expect(items.map((i) => i.label)).toEqual(['pull', 'output', 'note', 'fiveVolt', 'ignore']);
+    expect(items.find((i) => i.label === 'pull')).toMatchObject({ insertText: 'pull: ', retrigger: true });
+    expect(items.find((i) => i.label === 'ignore')?.insertText).toBe('ignore:\n          ');
+  });
+
+  it('a half-typed key is replaced; flow maps get `key: ` and see their siblings', () => {
+    const items = keysAt(
+      'rx: { pin: PA10, function: USART1_RX, pull: up }',
+      'rx: { pin: PA10, function: USART1_RX, pull: up, sp| }',
+    );
+    expect(items.map((i) => i.label)).toEqual(['speed', 'output', 'init', 'note', 'fiveVolt', 'ignore']);
+    const ignore = items.find((i) => i.label === 'ignore')!;
+    expect(ignore.insertText).toBe('ignore: { $1 }');
+    const text = boardText.replace('pull: up }', 'pull: up, sp }');
+    expect(text.slice(items[0]!.start, items[0]!.end)).toBe('sp');
+  });
+
+  it('init is marked required for a GPIO output without it', () => {
+    const items = keysAt(
+      'led_status: { pin: PE1, function: GPIO_Output, init: low }',
+      'led_status: { pin: PE1, function: GPIO_Output, | }',
+    );
+    expect(items.find((i) => i.label === 'init')).toMatchObject({
+      detail: 'required',
+      sortText: expect.stringMatching(/^0/),
+    });
+  });
+
+  it('signals of a group with a peripheral: its unassigned functions on free pins', () => {
+    const items = keysAt(
+      '      tx: { pin: PA9, function: USART1_TX }\n',
+      '      tx: { pin: PA9, function: USART1_TX }\n      c|\n',
+    );
+    const cts = items.find((i) => i.label === 'cts')!;
+    expect(cts.insertText).toMatch(/^cts: \{ pin: P[A-Z]\d+, function: USART1_CTS \}$/);
+    expect(items.some((i) => i.label === 'tx' || i.label === 'rx')).toBe(false);
+    expect(items.some((i) => i.label === 'new signal')).toBe(true);
+  });
+
+  it('root, group, ignore and reserved levels', () => {
+    // Every root key is already there.
+    expect(keysAt('\ngroups:\n', '\n|\ngroups:\n').map((i) => i.label)).toEqual([]);
+    expect(keysAt('  analog:\n', '  analog:\n    |\n').map((i) => i.label)).toEqual(['peripheral', 'note']);
+    const ignore = keysAt(
+      'function: GPIO_EXTI, pull: up }',
+      'function: GPIO_EXTI, pull: up, ignore: { | } }',
+    );
+    expect(ignore.map((i) => i.label)).toContain('pin-conflict');
+    expect(ignore.map((i) => i.label)).not.toContain('schema');
+    const reserved = keysAt('  PH1: HSE crystal\n', '  PH1: HSE crystal\n  |\n').sort((a, b) =>
+      a.sortText.localeCompare(b.sortText),
+    );
+    expect(reserved[0]).toMatchObject({ detail: 'free', insertText: `${reserved[0]!.label}: \${1:reason}` });
+    expect(reserved.some((i) => i.label === 'PA13')).toBe(false);
+  });
+
+  it('no keys while typing a value, and a typed space in block indentation does not pop them up', () => {
+    const [text, offset] = at(boardText, 'pin: PD1|4');
+    expect(completions(text, offset, validate(text))[0]?.kind).toBe('pin');
+    const t = boardText.replace('  analog:\n', '  analog:\n    \n');
+    const o = t.indexOf('  analog:\n') + 14;
+    expect(completions(t, o, validate(t), ' ')).toEqual([]);
+    expect(completions(t, o, validate(t)).length).toBe(2);
   });
 });
 

@@ -5,7 +5,9 @@ Pin planning for microcontroller boards in `*.pinmap.yaml` board files.
 - **Problems as you type**: pin conflicts, functions not available on a pin, missing `init` for outputs,
   peripherals split across instances, 5 V tolerance, naming, `TODO`s.
 - **Completion and hover**: pins with their status (free, used by …, reserved) and the functions they
-  offer, functions of the current pin with their AF number, pin details on hover.
+  offer, functions of the current pin with their AF number, pin details on hover. Ctrl+Space where a
+  key goes offers the missing keys of that mapping (with their description), the unassigned signals of
+  a group's peripheral on free pins, pins under `reserved:` and rule ids under `ignore:`.
 - **Quick fixes**: move a signal to a free pin that offers its function, add `init: low|high`, ignore
   a rule for one signal with a reason.
 - **Visual editor** (*Open With… → pinmapr Board Editor*, or the button in the editor title): signal

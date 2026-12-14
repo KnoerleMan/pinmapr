@@ -216,10 +216,19 @@ export function editorTests(): void {
       await waitFor('undone', () => (document.getText() === before ? true : undefined));
       await document.save();
 
-      // "Preview code" opens the live preview of the first generated file, not only the view.
-      await editor.receive(uri, { type: 'command', command: 'showCodePreview' });
+      // "Preview code" asks which generated file to show (three generators) and opens its live preview.
+      const shown = editor.receive(uri, { type: 'command', command: 'showCodePreview' });
+      let done = false;
+      void shown.then(() => (done = true));
+      for (let i = 0; i < 50 && !done; i++) {
+        await new Promise((r) => setTimeout(r, 200));
+        await vscode.commands.executeCommand('workbench.action.acceptSelectedQuickOpenItem');
+      }
+      await shown;
       await waitFor('preview document', () =>
-        vscode.window.visibleTextEditors.some((e) => e.document.uri.scheme === 'pinmapr-preview')
+        vscode.window.visibleTextEditors.some(
+          (e) => e.document.uri.scheme === 'pinmapr-preview' && e.document.uri.path.endsWith('/pins.hpp'),
+        )
           ? true
           : undefined,
       );

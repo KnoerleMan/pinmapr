@@ -1,13 +1,15 @@
 import * as vscode from 'vscode';
 import type { TextEdit } from '@pinmapr/core';
 import { coreDiagnostic, type Analyzer } from './analysis';
-import { completions, hover, quickFixes, type CompletionEntry } from './language';
+import { completions, hover, keyContext, quickFixes, type CompletionEntry } from './language';
 
 const KIND: Record<CompletionEntry['kind'], vscode.CompletionItemKind> = {
   pin: vscode.CompletionItemKind.Value,
   function: vscode.CompletionItemKind.Function,
   value: vscode.CompletionItemKind.EnumMember,
   peripheral: vscode.CompletionItemKind.Module,
+  property: vscode.CompletionItemKind.Property,
+  snippet: vscode.CompletionItemKind.Snippet,
 };
 
 const range = (document: vscode.TextDocument, start: number, end: number) =>
@@ -28,16 +30,32 @@ export class CompletionProvider implements vscode.CompletionItemProvider {
   async provideCompletionItems(
     document: vscode.TextDocument,
     position: vscode.Position,
+    _token?: vscode.CancellationToken,
+    context?: vscode.CompletionContext,
   ): Promise<vscode.CompletionItem[]> {
     const analysis = await this.analyzer.analyze(document);
-    return completions(analysis.text, document.offsetAt(position), analysis.result).map((e) => {
+    const offset = document.offsetAt(position);
+    let result = analysis.result;
+    // A half-typed key breaks the YAML; check the board without it to know groups, pins and device.
+    const keys = keyContext(analysis.text, offset);
+    if (keys && !result.loaded.board) {
+      const text = analysis.text.slice(0, keys.start) + analysis.text.slice(keys.end);
+      result = (await this.analyzer.analyzeText(document, text)).result;
+    }
+    return completions(analysis.text, offset, result, context?.triggerCharacter).map((e) => {
       const item = new vscode.CompletionItem(e.label, KIND[e.kind]);
       item.detail = e.detail;
-      if (e.documentation) item.documentation = e.documentation;
+      if (e.documentation) item.documentation = new vscode.MarkdownString(e.documentation);
       item.sortText = e.sortText;
       item.range = range(document, e.start, e.end);
-      // Keep the editor's own fuzzy filtering, but on the label only.
-      item.filterText = e.label;
+      if (e.insertText !== undefined)
+        item.insertText = e.snippet ? new vscode.SnippetString(e.insertText) : e.insertText;
+      if (e.retrigger) item.command = { command: 'editor.action.triggerSuggest', title: 'Suggest' };
+      // Keep the editor's own fuzzy filtering on the label; templates match whatever is typed.
+      item.filterText =
+        e.kind === 'snippet' && e.label.startsWith('new ')
+          ? document.getText(item.range as vscode.Range)
+          : e.label;
       return item;
     });
   }
