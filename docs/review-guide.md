@@ -42,21 +42,26 @@ document, so try split view: changes appear in the YAML immediately, and Ctrl+Z 
 
 ![Signal table](images/editor-table.png)
 
-- **Header**: board, part and package, problem count, and buttons for the code preview, the YAML text
-  and **Generate**.
+- **Header**: board name with part and package, problem count, an *Unsaved* marker with **Save**
+  while the file has unsaved edits, and buttons for the YAML text, **Preview code** (opens the live
+  preview of the first generated file next to the editor) and **Generate**. Below it, the *Signals*
+  and *Package* tabs (arrow keys switch them).
 - **Signal table**: each group is a card with its peripheral, signal count and note; hover the group
-  header to add a signal, add or edit the note, rename or remove the group (two clicks). Groups
-  collapse (chevron, or collapse/expand all in the toolbar); *Add group* creates an empty one. Filter at
-  the top, click a column header to sort (sorting shows a flat list). Double-click a cell (or press
-  Enter) to edit: name (renames), pin, function, pull, speed, output, init, note; the peripheral
-  dropdown changes the instance (`SPI1` → `SPI2`) and re-routes the functions. Arrow keys move the
-  selection, Esc clears it.
+  header to add a signal, add or edit the note (click the note to edit it), rename or remove the group
+  (two clicks). Groups collapse (chevron, or collapse/expand all in the toolbar); *Add group* creates an
+  empty one. Filter at the top, click a column header to sort (sorting shows a flat list). The peripheral
+  dropdown changes the instance (`SPI1` → `SPI2`) and re-routes the functions. Click a row to edit it in
+  the inspector; arrow keys move the selection, Esc clears it.
 - **Defaults** (toolbar): board-wide pull, speed and output for signals that do not set them.
-- **Inspector** (right, with a signal selected): rename, move to another or a new group, the signal's problems with *Ignore with
-  reason…*, and its ignored rules with a button to check them again.
+- **Inspector** (right, with a signal selected): edit name, group (or a new one), pin, function, pull,
+  speed, output, init and note. Dropdowns apply when you pick a value, text fields on Enter or when you
+  leave them (Esc restores). It also lists the signal's problems with *Ignore with reason…*, and its
+  ignored rules with a button to check them again.
 - **Signal search** (right): type `usart2 tx` → candidate pins with status and AF. *Assign* proposes
-  a group and name (`usart2.tx`) and writes the signal. Select a row in the table first and the search
-  shows where that signal can move instead (*Move here*).
+  a group and name (`usart2.tx`) and writes the signal. If the function belongs to a peripheral that
+  needs more signals (SPI2_SCK → MISO, MOSI), the form offers *Configure all of SPI2…*, keeping the
+  chosen pin; after a single assign the same offer stays above the search. Select a row in the table
+  first and the search shows where that signal can move instead (*Move here*).
 - **Whole peripheral**: type `spi2` and pick *SPI2*: SCK, MISO and MOSI are preselected on free pins
   close together (highlighted in the package view); change a pin and the others adapt, tick NSS if
   needed, then *Assign 3 signals* creates the group and all signals in one undo step. I2C signals get

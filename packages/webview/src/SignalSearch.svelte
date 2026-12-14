@@ -3,7 +3,9 @@
   import type { BoardState, DeviceView, EditOperation } from '@pinmapr/model';
   import { LEVEL_VALUES } from '@pinmapr/model/values';
   import PeripheralAssign from './PeripheralAssign.svelte';
+  import { changed } from './events';
   import {
+    missingFunctions,
     muxText,
     pinsOffering,
     pinStatus,
@@ -30,7 +32,13 @@
   let { board, device, selected, pin = null, onedit, onclosepin, request = null, onplan }: Props = $props();
 
   /** Whole-peripheral assign in progress. */
-  let peripheralMode = $state<{ peripheral: string; group: string | null } | null>(null);
+  let peripheralMode = $state<{
+    peripheral: string;
+    group: string | null;
+    pinned?: Record<string, string>;
+  } | null>(null);
+  /** After assigning one function of a peripheral: the rest it still needs. */
+  let followUp = $state<{ peripheral: string; group: string; functions: string[] } | null>(null);
   /** Group new signals go to (from "Add signal" on a group). */
   let targetGroup = $state<string | null>(null);
   let searchField = $state<HTMLElement | null>(null);
@@ -42,6 +50,7 @@
       targetGroup = r.group;
       chosen = null;
       assigning = null;
+      followUp = null;
       if (r.peripheral) {
         peripheralMode = { peripheral: r.peripheral, group: r.group };
         query = '';
@@ -64,6 +73,7 @@
       query = '';
       chosen = null;
       assigning = null;
+      followUp = null;
     });
   });
 
@@ -104,6 +114,10 @@
   function startAssign(pin: string) {
     const names = suggestNames(device, board, chosen!, targetGroup ?? undefined);
     assigning = { pin, ...names, init: 'low' };
+    followUp = null;
+    requestAnimationFrame(() =>
+      document.querySelector('.pins li.form')?.scrollIntoView?.({ block: 'nearest' }),
+    );
   }
 
   function move(pin: string) {
@@ -128,8 +142,20 @@
         ...(chosen === 'GPIO_Output' ? { properties: { init } } : {}),
       },
     ]);
+    const missing = missingFunctions(device, board, chosen);
+    followUp = missing ? { ...missing, group } : null;
     assigning = null;
   }
+
+  /** Assign the rest of the peripheral of the chosen function, keeping the pin picked for it. */
+  function wholePeripheral(peripheral: string, group: string | null, pinned: Record<string, string> = {}) {
+    peripheralMode = { peripheral, group, pinned };
+    assigning = null;
+    followUp = null;
+  }
+  const missing = $derived(assigning && chosen ? missingFunctions(device, board, chosen) : null);
+  const short = (fn: string, peripheral: string) =>
+    fn.startsWith(`${peripheral}_`) ? fn.slice(peripheral.length + 1) : fn;
 
   const NAME = /^[a-z][a-z0-9_]*$/;
   const value = (e: Event) => (e.target as HTMLInputElement).value;
@@ -185,10 +211,25 @@
     {device}
     peripheral={peripheralMode.peripheral}
     group={peripheralMode.group}
+    pinned={peripheralMode.pinned}
     {onedit}
     {onplan}
     onclose={() => ((peripheralMode = null), (targetGroup = null))}
   />
+{:else if followUp}
+  <section class="offer card" aria-label="Complete {followUp.peripheral}">
+    <span class="codicon codicon-lightbulb"></span>
+    <div>
+      {followUp.peripheral} usually also needs
+      <strong>{followUp.functions.map((f) => short(f, followUp!.peripheral)).join(', ')}</strong>.
+      <div class="offer-actions">
+        <vscode-button onclick={() => wholePeripheral(followUp!.peripheral, followUp!.group)}>
+          Configure the rest of {followUp.peripheral}…
+        </vscode-button>
+        <vscode-button secondary onclick={() => (followUp = null)}>Not now</vscode-button>
+      </div>
+    </div>
+  </section>
 {/if}
 
 <h2>Signal search</h2>
@@ -260,6 +301,23 @@
       </li>
       {#if assigning?.pin === p.pin}
         <li class="form">
+          {#if missing}
+            <div class="offer">
+              <span class="codicon codicon-lightbulb"></span>
+              <div>
+                {chosen} is part of {missing.peripheral}, which usually also needs
+                <strong>{missing.functions.map((f) => short(f, missing.peripheral)).join(', ')}</strong>.
+                <div class="offer-actions">
+                  <vscode-button
+                    onclick={() =>
+                      wholePeripheral(missing.peripheral, targetGroup, { [chosen!]: assigning!.pin })}
+                  >
+                    Configure all of {missing.peripheral}…
+                  </vscode-button>
+                </div>
+              </div>
+            </div>
+          {/if}
           <div class="field">
             Group
             <vscode-textfield
@@ -282,7 +340,7 @@
               <vscode-single-select
                 aria-label="Init"
                 value={assigning.init}
-                onchange={(e: Event) => (assigning!.init = value(e))}
+                {@attach changed((v) => assigning && (assigning.init = v))}
               >
                 {#each LEVEL_VALUES as v (v)}<vscode-option value={v}>{v}</vscode-option>{/each}
               </vscode-single-select>
@@ -414,6 +472,28 @@
     flex-direction: column;
     gap: 4px;
     align-items: stretch;
+  }
+  .offer {
+    background: color-mix(in srgb, var(--vscode-focusBorder) 10%, transparent);
+    border: 1px solid var(--vscode-focusBorder);
+    border-radius: 6px;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 16px 1fr;
+    padding: 8px 10px;
+  }
+  .offer > .codicon {
+    color: var(--vscode-editorLightBulb-foreground, var(--vscode-editorWarning-foreground));
+    margin-top: 2px;
+  }
+  .offer.card {
+    margin-bottom: 16px;
+  }
+  .offer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
   }
   .muted {
     color: var(--vscode-descriptionForeground);

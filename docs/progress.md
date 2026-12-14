@@ -113,11 +113,29 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   `pinmapr.codegen.yaml`; Generate without a config offers to create one; no device data offers
   *Choose Data Pack…*; column and default-value tooltips.
 
+### Owner feedback round (2026-12-14)
+
+- Fixed: no dropdown in the visual editor applied anything. VSCode Elements fire `change` without
+  bubbling and Svelte delegates `onchange`; all controls now use the `changed` attachment (ADR 0019).
+  The browser tests fire non-bubbling events and click real dropdown options.
+- Signals are edited in the inspector (name, group, pin, function, pull, speed, output, init, note)
+  instead of double-click cell editors; text applies on Enter or blur. Signal notes are editable there
+  and shown in the package tooltips; group notes are edited with a click.
+- Header: part and package as plain text, underlined *Signals*/*Package* tabs on their own row,
+  *Unsaved* marker with **Save**, labeled **Preview code** that opens the preview of the first generated
+  file beside the editor (or explains why there is none). Error banner can be dismissed.
+- Assigning one function of a peripheral (e.g. `SPI2_SCK` on a pin in the package view) offers
+  *Configure all of SPI2…* with that pin kept; after a single assign the offer stays above the search.
+- Dev container: optional extra root CAs from `.devcontainer/certs/*.crt` (TLS-inspecting proxies
+  broke the GitHub CLI feature download), `node_modules` on a named volume (pnpm failed with `EACCES`
+  on the Windows bind mount), `safe.directory` for the bind-mounted workspace and submodule. Rebuilt
+  from scratch with the Dev Containers CLI; `pnpm lint`, `pnpm test`, `pnpm build` and
+  `pnpm test:integration` pass inside it.
+
 ## Known gaps
 
-- The dev container was not rebuilt from scratch in this session (the work ran inside an already
-  running container); all required tools (`node`, `pnpm`, `python3`, `g++`, `xvfb-run`, `gh`,
-  `claude`) were verified to be present.
+- The dev container was rebuilt from scratch on 2026-12-14 (Windows host, Docker Desktop, behind a
+  TLS-inspecting proxy); all required tools were present and the integration tests ran under `xvfb-run`.
 - This container has a display (`DISPLAY=:0`), so `xvfb-run` was not exercised locally; `xauth`, which
   it needs, was missing and is now in the Dockerfile. The Playwright headless Chromium is installed by
   `postCreateCommand` (without `--with-deps`; the Dockerfile's GUI libraries cover it here).
@@ -131,6 +149,5 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   Seen in CI and reproducible under heavy CPU load when visual editors open and close in quick
   succession; closing all editors and reopening fixes it. The integration tests do exactly that
   (`waitForVisualEditor`); users who see an empty visual editor can do the same.
-- Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
 - The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real GitHub repository or Azure Repos.
 

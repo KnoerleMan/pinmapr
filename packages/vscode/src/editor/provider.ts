@@ -61,6 +61,9 @@ export class BoardEditorProvider implements vscode.CustomTextEditorProvider {
       vscode.workspace.onDidChangeTextDocument((e) => {
         if (e.document === document) this.analyzer.schedule(document, true);
       }),
+      vscode.workspace.onDidSaveTextDocument((d) => {
+        if (d === document && session.ready) session.post({ type: 'dirty', dirty: document.isDirty });
+      }),
     ];
     panel.onDidDispose(() => {
       this.sessions.delete(session);
@@ -121,7 +124,8 @@ export class BoardEditorProvider implements vscode.CustomTextEditorProvider {
         const uri = session.document.uri;
         if (message.command === 'generate') await vscode.commands.executeCommand('pinmapr.generate', uri);
         else if (message.command === 'showCodePreview')
-          await vscode.commands.executeCommand('pinmapr.showCodePreview');
+          await vscode.commands.executeCommand('pinmapr.showCodePreview', { open: true });
+        else if (message.command === 'save') await session.document.save();
         else await vscode.commands.executeCommand('pinmapr.openTextEditor', uri);
         return;
       }
@@ -150,6 +154,7 @@ export class BoardEditorProvider implements vscode.CustomTextEditorProvider {
       const file = analysis.uri.path.slice(analysis.uri.path.lastIndexOf('/') + 1);
       session.lastState = boardState(analysis.result, file, analysis.version);
       session.post({ type: 'state', state: session.lastState });
+      session.post({ type: 'dirty', dirty: session.document.isDirty });
     }
   }
 

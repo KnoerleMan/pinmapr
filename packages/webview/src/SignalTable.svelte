@@ -1,18 +1,15 @@
 <script lang="ts">
   import type { BoardState, DeviceView, EditOperation, GroupView, SignalView } from '@pinmapr/model';
-  import { LEVEL_VALUES, OUTPUT_VALUES, PULL_VALUES, SPEED_VALUES, TODO_VALUE } from '@pinmapr/model/values';
+  import { TODO_VALUE } from '@pinmapr/model/values';
+  import { changed } from './events';
   import {
-    applies,
     cellText,
     COLUMNS,
     diagnosticsOf,
     filterSignals,
-    functionOptions,
     isLogicalName,
     peripheralOptions,
-    pinsOffering,
     sortSignals,
-    statusText,
     worstSeverity,
     type Column,
   } from './logic';
@@ -44,7 +41,6 @@
 
   let sortColumn = $state<Column | null>(null);
   let descending = $state(false);
-  let editing = $state<{ id: string; column: Column } | null>(null);
   /** Group header field being edited. */
   let editingGroup = $state<{ group: string; field: 'name' | 'note' } | null>(null);
   /** Group whose remove button was clicked once (the second click removes it). */
@@ -80,12 +76,6 @@
     output: 'Output driver: push-pull or open-drain. Grey values come from the board Defaults',
     init: 'Level a GPIO output is set to at initialization (required for outputs)',
   };
-  const ENUMS: Partial<Record<Column, readonly string[]>> = {
-    pull: PULL_VALUES,
-    speed: SPEED_VALUES,
-    output: OUTPUT_VALUES,
-    init: LEVEL_VALUES,
-  };
 
   function sortBy(c: Column) {
     if (sortColumn !== c) {
@@ -95,57 +85,8 @@
     else sortColumn = null;
   }
 
-  function editable(s: SignalView, c: Column): boolean {
-    if (c === 'group' || c === 'af') return false;
-    if (c === 'name') return true;
-    if (!applies(s, c) && !s.explicit.includes(c)) return false;
-    if (c === 'init') return s.function === 'GPIO_Output' || s.init !== null;
-    if ((c === 'pin' || c === 'function') && !device) return false;
-    return true;
-  }
-
-  const value = (e: Event) => (e.target as HTMLInputElement).value;
-
-  function commit(s: SignalView, c: Column, v: string) {
-    editing = null;
-    if (c === 'name') {
-      const to = v.trim();
-      if (to !== s.name && isLogicalName(to))
-        onedit([{ op: 'renameSignal', group: s.group, name: s.name, to }]);
-      return;
-    }
-    const property = c as Exclude<Column, 'group' | 'name' | 'af'>;
-    if (c === 'pin') {
-      if (v !== s.pin) onedit([{ op: 'moveSignal', group: s.group, name: s.name, pin: v }]);
-      return;
-    }
-    if (c === 'note') {
-      const note = v.trim();
-      if (note !== (s.note ?? '')) {
-        onedit([{ op: 'setProperty', group: s.group, name: s.name, property: 'note', value: note || null }]);
-      }
-      return;
-    }
-    if (c === 'function') {
-      if (v === s.function) return;
-      const ops: EditOperation[] = [
-        { op: 'setProperty', group: s.group, name: s.name, property: 'function', value: v },
-      ];
-      // Outputs need an initial level; start with the safe default the user can change.
-      if (v === 'GPIO_Output' && s.init === null) {
-        ops.push({ op: 'setProperty', group: s.group, name: s.name, property: 'init', value: 'low' });
-      }
-      onedit(ops);
-      return;
-    }
-    // Enumerations: '' means "use the default" (remove the explicit value).
-    const next = v === '' ? null : v;
-    const explicit = s.explicit.includes(property);
-    if ((next === null && !explicit) || (explicit && next === cellText(s, c))) return;
-    onedit([{ op: 'setProperty', group: s.group, name: s.name, property, value: next }]);
-  }
-
   function commitGroup(g: GroupView, field: 'name' | 'note', v: string) {
+    if (editingGroup?.group !== g.name || editingGroup.field !== field) return;
     editingGroup = null;
     const text = v.trim();
     if (field === 'name') {
@@ -155,17 +96,16 @@
     }
   }
 
-  function pinChoices(s: SignalView) {
-    if (!device) return [];
-    const offering = s.function === TODO_VALUE ? [] : pinsOffering(device, board, s.function, s.id);
-    const list = offering.map((o) => ({
-      value: o.pin,
-      label: `${o.pin} · ${o.mux} · ${statusText(o.status)}`,
-    }));
-    if (!offering.some((o) => o.pin === s.pin)) list.unshift({ value: s.pin, label: `${s.pin} (current)` });
-    if (s.pin !== TODO_VALUE) list.push({ value: TODO_VALUE, label: 'TODO (open decision)' });
-    return list;
+  /** Group header text fields: Enter applies (via `change` on blur), Escape cancels. */
+  function groupKeys(e: KeyboardEvent) {
+    if (e.key === 'Enter') (e.currentTarget as HTMLElement).blur();
+    else if (e.key === 'Escape') editingGroup = null;
   }
+
+  /** Focus a text field as soon as it is rendered. */
+  const autofocus = (el: HTMLElement) => {
+    requestAnimationFrame(() => el.focus());
+  };
 
   function changePeripheral(group: string, current: string | null, v: string) {
     const next = v === '' ? null : v;
@@ -196,7 +136,7 @@
 
   function key(e: KeyboardEvent) {
     const target = e.target as HTMLElement;
-    if (target.closest('vscode-textfield, vscode-single-select, input')) return;
+    if (target.closest('vscode-textfield, vscode-single-select, input, button')) return;
     if (e.key === 'Escape') {
       onselect(null);
       return;
@@ -208,11 +148,11 @@
     const row = order[i < 0 ? 0 : next];
     if (row) {
       onselect(row.id);
-      requestAnimationFrame(() =>
-        document
-          .querySelector(`tr[data-signal="${CSS.escape(row.id)}"]`)
-          ?.scrollIntoView?.({ block: 'nearest' }),
-      );
+      requestAnimationFrame(() => {
+        const tr = document.querySelector<HTMLElement>(`tr[data-signal="${CSS.escape(row.id)}"]`);
+        tr?.scrollIntoView?.({ block: 'nearest' });
+        tr?.focus();
+      });
     }
   }
 
@@ -223,50 +163,7 @@
 </script>
 
 {#snippet cell(s: SignalView, c: Column)}
-  {#if editing?.id === s.id && editing.column === c}
-    {#if c === 'note' || c === 'name'}
-      <vscode-textfield
-        value={c === 'note' ? (s.note ?? '') : s.name}
-        aria-label={LABELS[c]}
-        onchange={(e: Event) => editing && commit(s, c, value(e))}
-        onkeydown={(e: KeyboardEvent) =>
-          e.key === 'Enter' ? commit(s, c, value(e)) : e.key === 'Escape' && (editing = null)}
-      ></vscode-textfield>
-    {:else if c === 'pin'}
-      <vscode-single-select
-        combobox
-        value={s.pin}
-        aria-label="Pin"
-        onchange={(e: Event) => commit(s, c, value(e))}
-      >
-        {#each pinChoices(s) as o (o.value)}
-          <vscode-option value={o.value}>{o.label}</vscode-option>
-        {/each}
-      </vscode-single-select>
-    {:else if c === 'function' && device}
-      <vscode-single-select
-        combobox
-        value={s.function}
-        aria-label="Function"
-        onchange={(e: Event) => commit(s, c, value(e))}
-      >
-        {#each functionOptions(device, s) as f (f)}
-          <vscode-option value={f}>{f}</vscode-option>
-        {/each}
-      </vscode-single-select>
-    {:else}
-      <vscode-single-select
-        value={s.explicit.includes(c) ? cellText(s, c) : ''}
-        aria-label={LABELS[c]}
-        onchange={(e: Event) => commit(s, c, value(e))}
-      >
-        {#if c !== 'init'}<vscode-option value="">(default: {cellText(s, c)})</vscode-option>{/if}
-        {#each ENUMS[c] ?? [] as v (v)}
-          <vscode-option value={v}>{v}</vscode-option>
-        {/each}
-      </vscode-single-select>
-    {/if}
-  {:else if c === 'pin'}
+  {#if c === 'pin'}
     <span class="mono pin" class:todo={s.pin === TODO_VALUE}>{s.pin}</span>
   {:else if c === 'function'}
     <span class="mono" class:todo={s.function === TODO_VALUE}>{s.function}</span>
@@ -288,7 +185,10 @@
     data-signal={s.id}
     class="signal {severity ?? ''}"
     class:selected={selected === s.id}
-    onclick={() => onselect(selected === s.id ? null : s.id)}
+    tabindex="0"
+    aria-selected={selected === s.id}
+    onclick={() => onselect(s.id)}
+    onkeydown={(e: KeyboardEvent) => e.target === e.currentTarget && e.key === 'Enter' && onselect(s.id)}
   >
     <td class="icon" title={diags.map((d) => `${d.message} (${d.rule})`).join('\n')}>
       {#if severity}<span class="codicon codicon-{severity} {severity}"></span>{/if}
@@ -305,15 +205,8 @@
       <td
         class="col-{c}"
         class:inherited={['pull', 'speed', 'output'].includes(c) && !s.explicit.includes(c)}
-        class:editable={editable(s, c)}
-        ondblclick={() => editable(s, c) && (editing = { id: s.id, column: c })}
-        onkeydown={(e: KeyboardEvent) =>
-          e.key === 'Enter' && editable(s, c) && !editing && (editing = { id: s.id, column: c })}
-        tabindex={editable(s, c) ? 0 : -1}
-        title={editable(s, c) && !(editing?.id === s.id && editing.column === c)
-          ? ['pull', 'speed', 'output'].includes(c) && !s.explicit.includes(c)
-            ? 'From the board Defaults. Double-click or press Enter to set it for this signal'
-            : 'Double-click or press Enter to edit'
+        title={['pull', 'speed', 'output'].includes(c) && !s.explicit.includes(c) && cellText(s, c)
+          ? 'From the board Defaults'
           : undefined}
       >
         {@render cell(s, c)}
@@ -385,20 +278,12 @@
                   class="group-name-field"
                   value={g.name}
                   aria-label="Group name"
-                  onchange={(e: Event) => editingGroup && commitGroup(g, 'name', value(e))}
-                  onkeydown={(e: KeyboardEvent) =>
-                    e.key === 'Enter'
-                      ? commitGroup(g, 'name', value(e))
-                      : e.key === 'Escape' && (editingGroup = null)}
+                  onkeydown={groupKeys}
+                  {@attach autofocus}
+                  {@attach changed((v) => commitGroup(g, 'name', v))}
                 ></vscode-textfield>
               {:else}
-                <button
-                  class="group-name"
-                  title="Double-click to rename"
-                  ondblclick={() => (editingGroup = { group: g.name, field: 'name' })}
-                >
-                  {g.name}
-                </button>
+                <span class="group-name">{g.name}</span>
               {/if}
               {#if gSeverity}<span class="codicon codicon-{gSeverity} {gSeverity}"></span>{/if}
               {#if device}
@@ -407,7 +292,7 @@
                   value={g.peripheral ?? ''}
                   aria-label="Peripheral of {g.name}"
                   title="Peripheral instance: changing it re-routes the signals' functions"
-                  onchange={(e: Event) => changePeripheral(g.name, g.peripheral, value(e))}
+                  {@attach changed((v) => changePeripheral(g.name, g.peripheral, v))}
                 >
                   <vscode-option value="">no peripheral</vscode-option>
                   {#each peripheralOptions(device, g.peripheral) as p (p)}
@@ -424,18 +309,17 @@
                   value={g.note ?? ''}
                   placeholder="Group note"
                   aria-label="Group note"
-                  onchange={(e: Event) => editingGroup && commitGroup(g, 'note', value(e))}
-                  onkeydown={(e: KeyboardEvent) =>
-                    e.key === 'Enter'
-                      ? commitGroup(g, 'note', value(e))
-                      : e.key === 'Escape' && (editingGroup = null)}
+                  onkeydown={groupKeys}
+                  {@attach autofocus}
+                  {@attach changed((v) => commitGroup(g, 'note', v))}
                 ></vscode-textfield>
               {:else if g.note}
                 <button
                   class="group-note"
-                  title="Double-click to edit the note"
-                  ondblclick={() => (editingGroup = { group: g.name, field: 'note' })}
+                  title="Edit the note"
+                  onclick={() => (editingGroup = { group: g.name, field: 'note' })}
                 >
+                  <span class="codicon codicon-comment"></span>
                   {g.note}
                 </button>
               {/if}
@@ -531,7 +415,7 @@
   }
   th {
     position: sticky;
-    top: 44px;
+    top: var(--header-height, 44px);
     z-index: 1;
     background: var(--vscode-editor-background);
     border-bottom: 1px solid var(--vscode-editorGroup-border);
@@ -582,12 +466,22 @@
     padding: 0;
   }
   .group-note {
+    align-items: center;
     color: var(--vscode-descriptionForeground);
-    padding: 0;
+    display: inline-flex;
+    gap: 4px;
+    padding: 0 4px;
+    border-radius: 4px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     max-width: 40ch;
+  }
+  .group-note:hover {
+    background: var(--vscode-toolbar-hoverBackground);
+  }
+  .group-note .codicon {
+    font-size: 12px;
   }
   .note-field {
     width: 30ch;
@@ -712,10 +606,10 @@
     color: var(--vscode-descriptionForeground);
     min-width: 12ch;
   }
-  .editable {
-    cursor: text;
+  tr.signal {
+    cursor: pointer;
   }
-  .editable:focus-visible {
+  tr.signal:focus-visible {
     outline: 1px solid var(--vscode-focusBorder);
     outline-offset: -1px;
   }

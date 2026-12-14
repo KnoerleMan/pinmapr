@@ -22,10 +22,11 @@ M10: a visual editor for `*.pinmap.yaml` that never becomes a second source of t
 - **UI**: Svelte 5 + VSCode Elements (`vscode-single-select`, `vscode-textfield`, `vscode-button`,
   `vscode-badge`) and codicons; plain HTML table styled with VS Code theme variables.
   - Signal table: file order with group header rows (peripheral editable), or flat when sorted by a
-    column (click cycles ascending/descending/off); filter across all columns. Double-click or Enter
-    edits a cell with a dropdown limited to valid values: pins offering the function (free first, with
+    column (click cycles ascending/descending/off); filter across all columns. Editing moved from
+    double-click cell editors to the inspector (ADR 0019); its dropdowns are limited to valid values:
+    pins offering the function (free first, with
     status), functions of the pin, enumerations with "(default: …)" to remove an explicit value;
-    `init` only for outputs. Values inherited from `defaults` are shown in italics.
+    `init` only for outputs. Values inherited from `defaults` are shown in grey.
   - Signal search: type a function, see all pins offering it with mux and status (free highlighted);
     "Assign" creates a signal with suggested group/name (existing group of the peripheral, unique
     name); with a signal selected in the table, the search shows where else it can go ("Move here").

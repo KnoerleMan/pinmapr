@@ -69,9 +69,10 @@ export class Preview
       vscode.commands.registerCommand('pinmapr.preview.open', (e: PreviewEntry) => this.open(e)),
       vscode.commands.registerCommand('pinmapr.preview.compare', (e: PreviewEntry) => this.compare(e)),
       vscode.commands.registerCommand('pinmapr.preview.runExternal', (e: PreviewEntry) => this.run(e)),
-      vscode.commands.registerCommand('pinmapr.showCodePreview', async () => {
+      vscode.commands.registerCommand('pinmapr.showCodePreview', async (options?: { open?: boolean }) => {
         await this.follow(true);
         await vscode.commands.executeCommand('pinmapr.generatedFiles.focus');
+        if (options?.open) await this.openFirst();
         return this.snapshot();
       }),
     );
@@ -199,6 +200,25 @@ export class Preview
   async open(entry: PreviewEntry): Promise<void> {
     const document = await vscode.workspace.openTextDocument(entry.previewUri);
     await vscode.window.showTextDocument(document, { preview: true, viewColumn: vscode.ViewColumn.Beside });
+  }
+
+  /**
+   * Open the preview of the first rendered file next to the active editor (the visual editor's "Preview
+   * code" button), so the result is visible right away; the view lists the other files.
+   */
+  private async openFirst(): Promise<void> {
+    await this.running;
+    const entry = this.entries.find((e) => e.content !== undefined);
+    if (entry) {
+      await this.open(entry);
+      return;
+    }
+    const why =
+      this.error ??
+      (this.entries.length ? 'only external generators, which run on request' : 'nothing to generate');
+    void vscode.window.showWarningMessage(
+      `pinmapr: no code preview: ${why}. See the pinmapr Generated Files view in the Explorer.`,
+    );
   }
 
   async compare(entry: PreviewEntry): Promise<void> {

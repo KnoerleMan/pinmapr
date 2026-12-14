@@ -37,7 +37,8 @@ Open `sensorboard.pinmap.yaml`: readable YAML, one line per signal, comments sur
 
 Editor title button **pinmapr: Open Visual Editor** (split it next to the YAML to show both stay in sync).
 
-- Signal table: groups as cards; filter, sort, double-click a cell to edit (also the name: rename);
+- Signal table: groups as cards; filter, sort; click a row and edit it in the inspector on the right
+  (pin, function, pull, speed, output, init, note, name, group);
   the peripheral dropdown moves a group from `SPI1` to `SPI2` and re-routes its functions.
 - **Whole peripheral** (the highlight): type `spi2` in the search, pick *SPI2*. SCK/MISO/MOSI land on
   free pins next to each other, shown in purple in the package; change one pin, the rest adapt;

@@ -210,6 +210,8 @@ export type HostMessage =
   | { type: 'device'; device: DeviceView | null }
   | { type: 'state'; state: BoardState }
   | { type: 'editFailed'; message: string }
+  /** Whether the board document has unsaved changes. */
+  | { type: 'dirty'; dirty: boolean }
   | { type: 'focus'; signal?: string; pin?: string };
 
 // --- webview → host --------------------------------------------------------------------------------
@@ -233,6 +235,7 @@ export const WebviewMessage = Type.Union([
         Type.Literal('generate'),
         Type.Literal('showCodePreview'),
         Type.Literal('openText'),
+        Type.Literal('save'),
       ]),
     },
     { additionalProperties: false },

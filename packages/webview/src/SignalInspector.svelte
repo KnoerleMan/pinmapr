@@ -1,34 +1,89 @@
 <script lang="ts">
-  import type { BoardState, EditOperation, SignalView } from '@pinmapr/model';
-  import { diagnosticsOf, isLogicalName } from './logic';
+  import { untrack } from 'svelte';
+  import type { BoardState, DeviceView, EditOperation, SignalView } from '@pinmapr/model';
+  import { LEVEL_VALUES, OUTPUT_VALUES, PULL_VALUES, SPEED_VALUES } from '@pinmapr/model/values';
+  import { changed } from './events';
+  import {
+    BUILTIN_DEFAULTS,
+    diagnosticsOf,
+    editsProperty,
+    functionOptions,
+    isLogicalName,
+    pinChoices,
+    propertyEdits,
+    type EditableProperty,
+  } from './logic';
 
   interface Props {
     board: BoardState;
+    device: DeviceView | null;
     signal: SignalView;
     onedit: (ops: EditOperation[]) => void;
     onclose: () => void;
     onshowtext: (offset: number) => void;
-    /** The signal got a new id (moved to another group). */
+    /** The signal got a new id (renamed or moved to another group). */
     onselect: (id: string) => void;
   }
-  let { board, signal, onedit, onclose, onshowtext, onselect }: Props = $props();
+  let { board, device, signal, onedit, onclose, onshowtext, onselect }: Props = $props();
 
   /** Target group of a move; `NEW` asks for a name. */
   const NEW = '\u0000new';
-  let target = $state('');
-  let newGroup = $state('');
+  const ELECTRICAL = [
+    { property: 'pull', label: 'Pull', values: PULL_VALUES, hint: 'Internal pull resistor' },
+    { property: 'speed', label: 'Speed', values: SPEED_VALUES, hint: 'Output slew rate' },
+    { property: 'output', label: 'Output', values: OUTPUT_VALUES, hint: 'Output driver' },
+    {
+      property: 'init',
+      label: 'Init',
+      values: LEVEL_VALUES,
+      hint: 'Level the output is set to at initialization (required for outputs)',
+    },
+  ] as const;
 
   const diagnostics = $derived(diagnosticsOf(board, signal.id));
   const ignored = $derived(Object.entries(signal.ignore));
+  // Primitive deriveds: the fields below reset only when the value really changes, not on every state.
+  const id = $derived(signal.id);
+  const currentName = $derived(signal.name);
+  const currentNote = $derived(signal.note ?? '');
   let name = $state('');
+  let note = $state('');
+  let target = $state('');
+  let newGroup = $state('');
   /** Rule being ignored and the reason typed so far. */
   let ignoring = $state<{ rule: string; reason: string } | null>(null);
   $effect(() => {
-    name = signal.name;
-    ignoring = null;
-    target = signal.group;
-    newGroup = '';
+    name = currentName;
   });
+  $effect(() => {
+    note = currentNote;
+  });
+  $effect(() => {
+    void id;
+    untrack(() => {
+      ignoring = null;
+      target = signal.group;
+      newGroup = '';
+    });
+  });
+
+  function set(property: EditableProperty, v: string) {
+    const ops = propertyEdits(signal, property, v);
+    if (ops.length) onedit(ops);
+  }
+
+  const taken = $derived(
+    board.groups.find((g) => g.name === signal.group)?.signals.some((s) => s.name === name.trim()) ?? false,
+  );
+  const nameOk = $derived(isLogicalName(name.trim()) && (!taken || name.trim() === signal.name));
+
+  function rename() {
+    const to = name.trim();
+    if (to === signal.name || !nameOk) return;
+    onedit([{ op: 'renameSignal', group: signal.group, name: signal.name, to }]);
+    onselect(`${signal.group}.${to}`);
+  }
+
   const moveTo = $derived(target === NEW ? newGroup.trim() : target);
   const moveProblem = $derived.by(() => {
     if (target === NEW && !isLogicalName(moveTo)) return 'Letters, digits and _; start with a letter.';
@@ -42,17 +97,6 @@
     if (moveProblem || !moveTo || moveTo === signal.group) return;
     onedit([{ op: 'moveSignalToGroup', group: signal.group, name: signal.name, to: moveTo }]);
     onselect(`${moveTo}.${signal.name}`);
-  }
-  const value = (e: Event) => (e.target as HTMLInputElement).value;
-  const taken = $derived(
-    board.groups.find((g) => g.name === signal.group)?.signals.some((s) => s.name === name.trim()) ?? false,
-  );
-  const nameOk = $derived(isLogicalName(name.trim()) && (!taken || name.trim() === signal.name));
-
-  function rename() {
-    const to = name.trim();
-    if (to !== signal.name && nameOk)
-      onedit([{ op: 'renameSignal', group: signal.group, name: signal.name, to }]);
   }
 
   function ignore() {
@@ -68,6 +112,17 @@
     ]);
     ignoring = null;
   }
+
+  const value = (e: Event) => (e.target as HTMLInputElement).value;
+  /** Text fields apply on Enter or when they lose focus (both fire `change`); Escape restores. */
+  function textKeys(e: KeyboardEvent, restore: () => void) {
+    if (e.key === 'Enter') (e.currentTarget as HTMLElement).blur();
+    else if (e.key === 'Escape') {
+      e.stopPropagation();
+      restore();
+    }
+  }
+  const defaultOf = (p: 'pull' | 'speed' | 'output') => board.defaults[p] ?? BUILTIN_DEFAULTS[p];
 </script>
 
 <section class="card" aria-label="Signal {signal.id}">
@@ -86,64 +141,8 @@
       <span class="codicon codicon-close"></span>
     </button>
   </header>
-  <dl>
-    <dt>Pin</dt>
-    <dd class="mono">{signal.pin}</dd>
-    <dt>Function</dt>
-    <dd class="mono">{signal.function}{signal.af !== null ? ` · AF${signal.af}` : ''}</dd>
-    <dt>Mode</dt>
-    <dd>{signal.mode}</dd>
-  </dl>
-  <div class="field">
-    <span class="label">Name</span>
-    <div class="row">
-      <vscode-textfield
-        aria-label="Signal name"
-        value={name}
-        invalid={!nameOk || undefined}
-        oninput={(e: Event) => (name = value(e))}
-        onkeydown={(e: KeyboardEvent) => e.key === 'Enter' && rename()}
-      ></vscode-textfield>
-      <vscode-button secondary disabled={!nameOk || name.trim() === signal.name} onclick={rename}>
-        Rename
-      </vscode-button>
-    </div>
-    {#if !nameOk}<span class="hint error">
-        {taken ? 'Another signal of the group has this name.' : 'Letters, digits and _; start with a letter.'}
-      </span>{/if}
-  </div>
-
-  <div class="field">
-    <span class="label">Group</span>
-    <div class="row">
-      <vscode-single-select
-        aria-label="Move to group"
-        value={target}
-        onchange={(e: Event) => (target = value(e))}
-      >
-        {#each board.groups as g (g.name)}
-          <vscode-option value={g.name}>{g.name}{g.peripheral ? ` (${g.peripheral})` : ''}</vscode-option>
-        {/each}
-        <vscode-option value={NEW}>New group…</vscode-option>
-      </vscode-single-select>
-      <vscode-button secondary disabled={!!moveProblem || !moveTo || moveTo === signal.group} onclick={move}>
-        Move
-      </vscode-button>
-    </div>
-    {#if target === NEW}
-      <vscode-textfield
-        aria-label="New group name"
-        placeholder="Group name, e.g. imu_irq"
-        value={newGroup}
-        oninput={(e: Event) => (newGroup = value(e))}
-        onkeydown={(e: KeyboardEvent) => e.key === 'Enter' && move()}
-      ></vscode-textfield>
-    {/if}
-    {#if moveProblem && (target !== NEW || newGroup)}<span class="hint error">{moveProblem}</span>{/if}
-  </div>
 
   {#if diagnostics.length}
-    <h3>Problems</h3>
     <ul class="problems">
       {#each diagnostics as d (d.rule + d.message)}
         <li>
@@ -171,6 +170,135 @@
     </ul>
   {/if}
 
+  <div class="form">
+    <label for="signal-name">Name</label>
+    <div>
+      <vscode-textfield
+        id="signal-name"
+        aria-label="Signal name"
+        value={name}
+        invalid={!nameOk || undefined}
+        oninput={(e: Event) => (name = value(e))}
+        onkeydown={(e: KeyboardEvent) => textKeys(e, () => (name = currentName))}
+        {@attach changed(rename)}
+      ></vscode-textfield>
+      {#if !nameOk}<span class="hint error">
+          {taken
+            ? 'Another signal of the group has this name.'
+            : 'Letters, digits and _; start with a letter.'}
+        </span>{/if}
+    </div>
+
+    <label for="signal-group">Group</label>
+    <div>
+      <vscode-single-select
+        id="signal-group"
+        aria-label="Group"
+        value={target}
+        {@attach changed((v) => ((target = v), v !== NEW && move()))}
+      >
+        {#each board.groups as g (g.name)}
+          <vscode-option value={g.name}>{g.name}{g.peripheral ? ` (${g.peripheral})` : ''}</vscode-option>
+        {/each}
+        <vscode-option value={NEW}>New group…</vscode-option>
+      </vscode-single-select>
+      {#if target === NEW}
+        <div class="row">
+          <vscode-textfield
+            aria-label="New group name"
+            placeholder="Group name, e.g. imu_irq"
+            value={newGroup}
+            oninput={(e: Event) => (newGroup = value(e))}
+            onkeydown={(e: KeyboardEvent) => e.key === 'Enter' && move()}
+          ></vscode-textfield>
+          <vscode-button disabled={!!moveProblem} onclick={move}>Move</vscode-button>
+        </div>
+      {/if}
+      {#if moveProblem && (target !== NEW || newGroup)}<span class="hint error">{moveProblem}</span>{/if}
+    </div>
+
+    <label for="signal-pin">Pin</label>
+    {#if device}
+      <vscode-single-select
+        id="signal-pin"
+        combobox
+        aria-label="Pin"
+        value={signal.pin}
+        {@attach changed((v) => set('pin', v))}
+      >
+        {#each pinChoices(device, board, signal) as o (o.value)}
+          <vscode-option value={o.value}>{o.label}</vscode-option>
+        {/each}
+      </vscode-single-select>
+    {:else}
+      <span class="mono">{signal.pin}</span>
+    {/if}
+
+    <label for="signal-function">Function</label>
+    <div>
+      {#if device}
+        <vscode-single-select
+          id="signal-function"
+          combobox
+          aria-label="Function"
+          value={signal.function}
+          {@attach changed((v) => set('function', v))}
+        >
+          {#each functionOptions(device, signal) as f (f)}
+            <vscode-option value={f}>{f}</vscode-option>
+          {/each}
+        </vscode-single-select>
+      {:else}
+        <span class="mono">{signal.function}</span>
+      {/if}
+      <span class="hint muted">{signal.mode}{signal.af !== null ? ` · AF${signal.af}` : ''}</span>
+    </div>
+
+    {#each ELECTRICAL as p (p.property)}
+      {#if editsProperty(signal, p.property)}
+        <label for="signal-{p.property}" title={p.hint}>{p.label}</label>
+        <vscode-single-select
+          id="signal-{p.property}"
+          aria-label={p.label}
+          title={p.hint}
+          value={p.property === 'init'
+            ? (signal.init ?? '')
+            : signal.explicit.includes(p.property)
+              ? signal[p.property]
+              : ''}
+          {@attach changed((v) => set(p.property, v))}
+        >
+          {#if p.property !== 'init'}
+            <vscode-option value="" description="board default">
+              default ({defaultOf(p.property)})
+            </vscode-option>
+          {:else if signal.init === null}
+            <vscode-option value="">not set</vscode-option>
+          {/if}
+          {#each p.values as v (v)}
+            <vscode-option value={v}>{v}</vscode-option>
+          {/each}
+        </vscode-single-select>
+      {/if}
+    {/each}
+
+    <label for="signal-note">Note</label>
+    <vscode-textfield
+      id="signal-note"
+      aria-label="Note"
+      placeholder="Shown in reports and generated code"
+      value={note}
+      oninput={(e: Event) => (note = value(e))}
+      onkeydown={(e: KeyboardEvent) => textKeys(e, () => (note = currentNote))}
+      {@attach changed((v) => set('note', v))}
+    ></vscode-textfield>
+  </div>
+  <p class="hint muted applied">
+    <span class="codicon codicon-info"></span>
+    Changes go straight into the board file: lists apply on selection, text on Enter or when you leave the field.
+    Save with Ctrl+S, undo with Ctrl+Z.
+  </p>
+
   {#if ignored.length}
     <h3>Ignored rules</h3>
     <ul class="ignored">
@@ -194,7 +322,7 @@
 
 <style>
   .card {
-    border: 1px solid var(--vscode-editorGroup-border);
+    border: 1px solid var(--vscode-focusBorder);
     border-radius: 6px;
     padding: 8px 12px 12px;
     margin-bottom: 16px;
@@ -208,6 +336,8 @@
   h2 {
     font-size: 1.1em;
     margin: 4px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   h3 {
     font-size: 0.8em;
@@ -241,35 +371,41 @@
     background: none;
     text-decoration: underline;
   }
-  dl {
+  .form {
+    align-items: center;
     display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 2px 12px;
-    margin: 4px 0 8px;
+    gap: 6px 10px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin-top: 8px;
   }
-  dt {
+  .form label {
     color: var(--vscode-descriptionForeground);
   }
-  dd {
-    margin: 0;
+  .form vscode-textfield,
+  .form vscode-single-select {
+    width: 100%;
   }
   .mono {
     font-family: var(--vscode-editor-font-family, monospace);
   }
-  .field .label {
-    color: var(--vscode-descriptionForeground);
-    display: block;
-    margin-bottom: 2px;
-  }
   .row {
     display: flex;
     gap: 4px;
+    margin-top: 4px;
   }
   .row vscode-textfield {
     flex: 1;
   }
   .hint {
+    display: block;
     font-size: 0.9em;
+  }
+  .applied {
+    margin: 10px 0 0;
+  }
+  .applied .codicon {
+    font-size: 12px;
+    vertical-align: -2px;
   }
   ul {
     list-style: none;

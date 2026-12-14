@@ -330,15 +330,15 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
       .toBe('debug_uart.rx');
     const inspector = page.getByRole('region', { name: 'Signal debug_uart.rx' });
     const name = inspector.getByLabel('Signal name').locator('input');
+    await name.fill('tx');
+    expect(await inspector.getByText('Another signal of the group has this name.').count()).toBe(1);
+    // Enter applies the name (an invalid one is never sent).
     await name.fill('rxd');
-    await inspector.getByText('Rename').click();
+    await name.press('Enter');
     expect(await lastEdit(page)).toEqual({
       type: 'edit',
       operation: { op: 'renameSignal', group: 'debug_uart', name: 'rx', to: 'rxd' },
     });
-    await name.fill('tx');
-    expect(await inspector.getByText('Another signal of the group has this name.').count()).toBe(1);
-    await page.keyboard.press('Escape');
   });
 
   it('inspector: ignore a problem with a reason, and stop ignoring', async () => {
@@ -451,19 +451,26 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
     ]);
   });
 
-  /** Pick a value in a vscode-single-select (the dropdown list lives in its shadow DOM). */
+  /**
+   * Set a vscode-single-select's value and fire its `change` the way VSCode Elements do: without
+   * bubbling (a delegated `onchange` handler would never see it).
+   */
   const choose = (page: Page, label: string, v: string) =>
     page.getByLabel(label, { exact: true }).evaluate((el, v) => {
       (el as HTMLSelectElement).value = v;
-      el.dispatchEvent(new Event('change', { bubbles: true }));
+      el.dispatchEvent(new Event('change'));
     }, v);
+
+  /** Pick an option of a vscode-single-select with real clicks (the list lives in its shadow DOM). */
+  async function pick(select: ReturnType<Page['locator']>, option: string) {
+    await select.click();
+    await select.getByRole('option', { name: option, exact: true }).click();
+  }
 
   it('inspector moves a signal to another group and keeps it selected', async () => {
     const page = await open();
     await page.locator('tr.signal', { hasText: 'PE3' }).click();
-    const inspector = page.getByRole('region', { name: 'Signal ui.sensor_irq' });
-    await choose(page, 'Move to group', 'imu_spi');
-    await inspector.getByText('Move', { exact: true }).click();
+    await choose(page, 'Group', 'imu_spi');
     expect(await lastEdit(page)).toEqual({
       type: 'edit',
       operation: { op: 'moveSignalToGroup', group: 'ui', name: 'sensor_irq', to: 'imu_spi' },
@@ -484,5 +491,86 @@ describe.runIf(built && browserOk)('board editor webview in a browser', () => {
       type: 'edit',
       operation: { op: 'setDefault', property: 'output', value: null },
     });
+  });
+
+  it('inspector edits a signal with real clicks: lists apply on selection, text on Enter', async () => {
+    const page = await open();
+    await page.locator('tr.signal', { hasText: 'led_status' }).click();
+    const inspector = page.getByRole('region', { name: 'Signal ui.led_status' });
+    await pick(inspector.getByLabel('Pull', { exact: true }), 'up');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'setProperty', group: 'ui', name: 'led_status', property: 'pull', value: 'up' },
+    });
+    await pick(inspector.getByLabel('Init', { exact: true }), 'high');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: { op: 'setProperty', group: 'ui', name: 'led_status', property: 'init', value: 'high' },
+    });
+    const note = inspector.getByLabel('Note', { exact: true }).locator('input');
+    await note.fill('Green, active high');
+    await note.press('Enter');
+    expect(await lastEdit(page)).toEqual({
+      type: 'edit',
+      operation: {
+        op: 'setProperty',
+        group: 'ui',
+        name: 'led_status',
+        property: 'note',
+        value: 'Green, active high',
+      },
+    });
+    // Escape restores the field; nothing is sent.
+    const before = (await posted(page)).length;
+    await note.fill('typo');
+    await note.press('Escape');
+    await page.locator('tr.signal', { hasText: 'led_error' }).click();
+    expect((await posted(page)).length).toBe(before);
+  });
+
+  it('header: unsaved indicator with Save, code preview and underlined tabs', async () => {
+    const page = await open();
+    expect(await page.getByText('Unsaved').count()).toBe(0);
+    await page.evaluate(() =>
+      (window as unknown as { __send: (m: unknown) => void }).__send({ type: 'dirty', dirty: true }),
+    );
+    await page.getByText('Unsaved').waitFor();
+    await page.getByRole('button', { name: 'Save' }).click();
+    expect(await lastEdit(page)).toEqual({ type: 'command', command: 'save' });
+    await page.getByLabel('Show code preview').click();
+    expect(await lastEdit(page)).toEqual({ type: 'command', command: 'showCodePreview' });
+    // Arrow keys switch the tabs.
+    await page.getByRole('tab', { name: /Signals/ }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect
+      .poll(() => page.getByRole('tab', { name: /Package/ }).getAttribute('aria-selected'))
+      .toBe('true');
+  });
+
+  it('assigning one function of a peripheral offers to configure the rest, keeping the chosen pin', async () => {
+    const page = await open();
+    await page.getByRole('tab', { name: /Package/ }).click();
+    await page.locator('g.pin[data-pin="PB13"] rect').click();
+    const card = page.getByRole('region', { name: 'Pin PB13' });
+    await card.getByRole('button', { name: /^SPI2_SCK/ }).click();
+    await page.getByText('Configure all of SPI2…').click();
+    const assign = page.getByRole('region', { name: 'Assign SPI2' });
+    await assign.waitFor();
+    expect(
+      await assign.getByLabel('Pin for SPI2_SCK').evaluate((el) => (el as HTMLSelectElement).value),
+    ).toBe('PB13');
+    await assign.getByText('Assign 3 signals').click();
+    const m = (await lastEdit(page)) as { operations: Record<string, unknown>[] };
+    expect(m.operations.find((o) => o['function'] === 'SPI2_SCK')).toMatchObject({ pin: 'PB13' });
+
+    // A single assign is followed by the same offer.
+    await page.getByLabel('Function search').locator('input').fill('usart2 tx');
+    await page.getByRole('button', { name: 'USART2_TX' }).click();
+    await page.getByText('Assign', { exact: true }).first().click();
+    await page.getByText(/^Assign USART2_TX to /).click();
+    const offer = page.getByRole('region', { name: 'Complete USART2' });
+    expect(await offer.textContent()).toContain('RX');
+    await offer.getByText('Configure the rest of USART2…').click();
+    await page.getByRole('region', { name: 'Assign USART2' }).waitFor();
   });
 });

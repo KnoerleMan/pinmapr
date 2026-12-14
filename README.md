@@ -66,7 +66,7 @@ It brings its own copy of pinmapr; no CLI or Node.js is needed.
 - Problems, completion, hover and quick fixes in `*.pinmap.yaml` while you type.
 - A visual editor (*Open With… → pinmapr Board Editor*): signal table with group cards, signal search
   ("where can USART2_TX go?"), **whole-peripheral assign** ("SPI2" → SCK/MISO/MOSI on free pins next
-  to each other), an inspector with ignore-with-reason, and a zoomable package view with drag and
+  to each other), an inspector that edits every property of the selected signal, and a zoomable package view with drag and
   drop, find and "what can this pin do?". Every change is a minimal edit of the YAML text, so
   comments, undo and git diffs stay clean. The text editor stays the default.
 - Live preview of the generated files with a diff against the committed ones; **pinmapr: Generate**.

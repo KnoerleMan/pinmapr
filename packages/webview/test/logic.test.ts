@@ -8,10 +8,12 @@ import { layoutPackage } from '../src/package';
 import {
   filterSignals,
   functionOptions,
+  missingFunctions,
   peripheralOptions,
   peripheralFunctions,
   pinsOffering,
   pinStatus,
+  propertyEdits,
   proposePins,
   searchPeripherals,
   searchFunctions,
@@ -132,5 +134,41 @@ describe('whole-peripheral assign', () => {
     const fixed = proposePins(device, state, fns, position, { SPI2_SCK: 'PA9' });
     expect(fixed['SPI2_SCK']).toBe('PA9');
     expect(Object.values(fixed)).not.toContain(null);
+  });
+});
+
+describe('signal editing', () => {
+  const sig = (id: string) => all.find((s) => s.id === id)!;
+
+  it('property edits: only real changes; empty means "use the default"', () => {
+    const tx = sig('debug_uart.tx');
+    expect(propertyEdits(tx, 'pull', '')).toEqual([]);
+    expect(propertyEdits(tx, 'pull', 'up')).toEqual([
+      { op: 'setProperty', group: 'debug_uart', name: 'tx', property: 'pull', value: 'up' },
+    ]);
+    expect(propertyEdits(tx, 'pin', 'PA9')).toEqual([]);
+    expect(propertyEdits(tx, 'note', '  ')).toEqual([]);
+    const scl = sig('sensor_i2c.scl');
+    expect(propertyEdits(scl, 'output', 'open-drain')).toEqual([]);
+    expect(propertyEdits(scl, 'output', '')).toEqual([
+      { op: 'setProperty', group: 'sensor_i2c', name: 'scl', property: 'output', value: null },
+    ]);
+  });
+
+  it('switching a signal to GPIO_Output also sets the required init level', () => {
+    expect(propertyEdits(sig('ui.button'), 'function', 'GPIO_Output')).toEqual([
+      { op: 'setProperty', group: 'ui', name: 'button', property: 'function', value: 'GPIO_Output' },
+      { op: 'setProperty', group: 'ui', name: 'button', property: 'init', value: 'low' },
+    ]);
+  });
+
+  it('missing functions of a peripheral: essential ones not yet assigned', () => {
+    expect(missingFunctions(device, state, 'SPI2_SCK')).toEqual({
+      peripheral: 'SPI2',
+      functions: ['SPI2_MISO', 'SPI2_MOSI'],
+    });
+    // USART1 TX and RX are both on the board.
+    expect(missingFunctions(device, state, 'USART1_CTS')).toBeNull();
+    expect(missingFunctions(device, state, 'GPIO_Output')).toBeNull();
   });
 });

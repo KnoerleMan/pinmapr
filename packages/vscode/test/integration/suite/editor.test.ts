@@ -203,6 +203,26 @@ export function editorTests(): void {
           ? true
           : undefined,
       );
+
+      // "Save" in the header saves the board document.
+      await editor.receive(uri, {
+        type: 'edit',
+        operation: { op: 'setGroupNote', group: 'can', note: 'U9' },
+      });
+      await waitFor('dirty', () => (document.isDirty ? true : undefined));
+      await editor.receive(uri, { type: 'command', command: 'save' });
+      assert.equal(document.isDirty, false);
+      await vscode.commands.executeCommand('undo');
+      await waitFor('undone', () => (document.getText() === before ? true : undefined));
+      await document.save();
+
+      // "Preview code" opens the live preview of the first generated file, not only the view.
+      await editor.receive(uri, { type: 'command', command: 'showCodePreview' });
+      await waitFor('preview document', () =>
+        vscode.window.visibleTextEditors.some((e) => e.document.uri.scheme === 'pinmapr-preview')
+          ? true
+          : undefined,
+      );
     });
   });
 }

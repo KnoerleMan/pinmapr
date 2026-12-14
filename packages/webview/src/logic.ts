@@ -1,5 +1,5 @@
 // Pure view logic of the board editor (no DOM, no Svelte): unit-tested with Vitest.
-import type { BoardState, DevicePinView, DeviceView, SignalView } from '@pinmapr/model';
+import type { BoardState, DevicePinView, DeviceView, EditOperation, SignalView } from '@pinmapr/model';
 import { GPIO_FUNCTION_NAMES, TODO_VALUE } from '@pinmapr/model/values';
 
 export type PinStatus =
@@ -137,6 +137,9 @@ export const COLUMNS = [
 ] as const;
 export type Column = (typeof COLUMNS)[number];
 
+/** Built-in values of the electrical properties when neither the signal nor the board `defaults` set them. */
+export const BUILTIN_DEFAULTS = { pull: 'none', speed: 'low', output: 'push-pull' } as const;
+
 /** Whether an electrical property means anything for the signal's mode (as in the reports). */
 export function applies(s: SignalView, c: Column): boolean {
   if (c === 'pull') return s.mode !== 'analog' && s.mode !== 'system';
@@ -199,6 +202,69 @@ export function functionOptions(device: DeviceView, signal: SignalView): string[
   if (!list.includes(signal.function)) list.unshift(signal.function);
   if (!list.includes(TODO_VALUE)) list.push(TODO_VALUE);
   return list;
+}
+
+/** Pins to offer for a signal: those offering its function (free first), its current pin and TODO. */
+export function pinChoices(
+  device: DeviceView,
+  state: BoardState,
+  s: SignalView,
+): { value: string; label: string }[] {
+  const offering = s.function === TODO_VALUE ? [] : pinsOffering(device, state, s.function, s.id);
+  const list = offering.map((o) => ({
+    value: o.pin,
+    label: `${o.pin} · ${o.mux} · ${statusText(o.status)}`,
+  }));
+  if (!offering.some((o) => o.pin === s.pin)) list.unshift({ value: s.pin, label: `${s.pin} (current)` });
+  if (s.pin !== TODO_VALUE) list.push({ value: TODO_VALUE, label: 'TODO (open decision)' });
+  return list;
+}
+
+export type EditableProperty = 'pin' | 'function' | 'pull' | 'speed' | 'output' | 'init' | 'note';
+
+/**
+ * Operations that set a property of `s` to the value picked in an editor; none if nothing changes.
+ * For pull, speed and output `''` means "use the board default" (removes the explicit value).
+ */
+export function propertyEdits(s: SignalView, property: EditableProperty, value: string): EditOperation[] {
+  const at = { group: s.group, name: s.name };
+  if (property === 'pin') return value && value !== s.pin ? [{ op: 'moveSignal', ...at, pin: value }] : [];
+  if (property === 'note') {
+    const note = value.trim();
+    return note === (s.note ?? '') ? [] : [{ op: 'setProperty', ...at, property, value: note || null }];
+  }
+  if (property === 'function') {
+    if (!value || value === s.function) return [];
+    const ops: EditOperation[] = [{ op: 'setProperty', ...at, property, value }];
+    // Outputs need an initial level; start with the safe default the user can change.
+    if (value === 'GPIO_Output' && s.init === null)
+      ops.push({ op: 'setProperty', ...at, property: 'init', value: 'low' });
+    return ops;
+  }
+  const next = value === '' ? null : value;
+  const explicit = s.explicit.includes(property);
+  if (next === null ? !explicit : explicit && next === s[property]) return [];
+  return [{ op: 'setProperty', ...at, property, value: next }];
+}
+
+/** Whether the inspector offers an electrical property for the signal. */
+export function editsProperty(s: SignalView, property: 'pull' | 'speed' | 'output' | 'init'): boolean {
+  if (property === 'init') return s.function === 'GPIO_Output' || s.init !== null;
+  return applies(s, property) || s.explicit.includes(property);
+}
+
+/** Functions of the peripheral of `fn` that a complete setup still needs (essential, not assigned). */
+export function missingFunctions(
+  device: DeviceView,
+  state: BoardState,
+  fn: string,
+): { peripheral: string; functions: string[] } | null {
+  const peripheral = peripheralOf(device, fn);
+  if (!peripheral || !(peripheral in device.peripherals)) return null;
+  const functions = peripheralFunctions(device, state, peripheral)
+    .filter((f) => f.essential && !f.assigned && f.function !== fn)
+    .map((f) => f.function);
+  return functions.length ? { peripheral, functions } : null;
 }
 
 /** Peripheral instances a group may use: those of the type of the current peripheral, or all. */

@@ -10,6 +10,7 @@
     statusText,
   } from './logic';
   import { layoutPackage } from './package';
+  import { changed } from './events';
 
   interface Props {
     board: BoardState;
@@ -17,12 +18,14 @@
     peripheral: string;
     /** Group to assign into (default: the peripheral's group or a new one named after it). */
     group?: string | null;
+    /** Functions already placed on a pin by the user (selected and kept). */
+    pinned?: Record<string, string>;
     onedit: (ops: EditOperation[]) => void;
     onclose: () => void;
     /** Pins the plan would use, to highlight them in the package view. */
     onplan?: (pins: string[]) => void;
   }
-  let { board, device, peripheral, group = null, onedit, onclose, onplan }: Props = $props();
+  let { board, device, peripheral, group = null, pinned = {}, onedit, onclose, onplan }: Props = $props();
 
   const functions = $derived(peripheralFunctions(device, board, peripheral));
   const layout = $derived(layoutPackage(device));
@@ -39,16 +42,18 @@
 
   // A new peripheral (or group) starts over; board updates keep the user's choices.
   $effect(() => {
-    void [peripheral, group];
+    void [peripheral, group, pinned];
     untrack(reset);
   });
   function reset() {
     const fns = functions;
     groupName = group ?? groupNameFor(board, peripheral);
-    checked = Object.fromEntries(fns.map((f) => [f.function, f.essential && !f.assigned]));
+    checked = Object.fromEntries(
+      fns.map((f) => [f.function, (f.essential || f.function in pinned) && !f.assigned]),
+    );
     names = Object.fromEntries(fns.map((f) => [f.function, f.name]));
-    fixed = {};
-    showAll = !fns.some((f) => f.essential);
+    fixed = { ...pinned };
+    showAll = !fns.some((f) => f.essential || f.function in pinned);
   }
 
   const selected = $derived(
@@ -163,7 +168,7 @@
             class="pin"
             aria-label="Pin for {f.function}"
             value={proposal[f.function] ?? ''}
-            onchange={(e: Event) => (fixed = { ...fixed, [f.function]: value(e) })}
+            {@attach changed((v) => (fixed = { ...fixed, [f.function]: v }))}
           >
             {#if !proposal[f.function]}<vscode-option value="">no free pin</vscode-option>{/if}
             {#each options as o (o.pin)}

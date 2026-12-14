@@ -185,6 +185,7 @@
     const s = signalOn(pin);
     const lines = [`${pin} (${position})`, statusText(pinStatus(board, pin))];
     if (s) lines.push(`${s.function}${s.af !== null ? ` AF${s.af}` : ''}`);
+    if (s?.note) lines.push(`Note: ${s.note}`);
     if (s) lines.push('Drag to another pin to move the signal.');
     else if (candidates.has(pin)) lines.push('Possible pin for the selected signal: drag it here.');
     else lines.push('Click to see what this pin can do.');
