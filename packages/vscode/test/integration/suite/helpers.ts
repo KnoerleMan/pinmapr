@@ -53,3 +53,47 @@ export const positionOf = (document: vscode.TextDocument, marker: string): vscod
   assert.ok(i >= 0, `marker ${marker} not found`);
   return document.positionAt(i + marker.indexOf('|'));
 };
+
+/**
+ * Wait until the visual editor of `uri` has loaded. VS Code 1.100 sometimes never starts a webview
+ * whose origin's service worker is still held by another webview of the same extension ("Found
+ * unexpected service worker controller", seen in CI and under load). Closing every editor releases
+ * the old worker; the editor is then opened again.
+ */
+export async function waitForVisualEditor(uri: vscode.Uri): Promise<void> {
+  const { boardEditor } = await api();
+  const ready = () => boardEditor.isReady(uri) || undefined;
+  try {
+    await waitFor('webview ready', ready, 15_000);
+  } catch {
+    await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+    await vscode.commands.executeCommand('vscode.openWith', uri, 'pinmapr.boardEditor');
+    await waitFor('webview ready (after reopening)', ready, 30_000);
+  }
+}
+
+/** Run pinmapr: New Board and wait until the visual editor it opens has loaded. */
+export async function newBoardReady(input: {
+  folder: vscode.Uri;
+  part: string;
+  name: string;
+}): Promise<vscode.Uri | undefined> {
+  const uri = await vscode.commands.executeCommand<vscode.Uri | undefined>('pinmapr.newBoard', input);
+  if (uri) {
+    try {
+      await waitForVisualEditor(uri);
+    } catch (e) {
+      // Leave nothing behind that later tests would count as a board.
+      await closeAndDelete(uri);
+      throw e;
+    }
+  }
+  return uri;
+}
+
+/** Close every editor, then delete `uris` (ignoring missing files). */
+export async function closeAndDelete(...uris: (vscode.Uri | undefined)[]): Promise<void> {
+  await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+  for (const uri of uris)
+    if (uri) await vscode.workspace.fs.delete(uri, { recursive: true }).then(undefined, () => undefined);
+}

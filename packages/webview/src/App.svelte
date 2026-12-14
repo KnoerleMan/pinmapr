@@ -48,15 +48,7 @@
     else if (m.type === 'editFailed') failure = m.message;
     else if (m.type === 'focus' && m.signal) selectSignal(m.signal);
   });
-  // Say ready until the first state arrives: a webview opened while the host is busy (e.g. right
-  // after New Board) can lose the first message, which would leave the editor on "Loading".
-  const ready = () => post({ type: 'ready', protocol: PROTOCOL_VERSION });
-  ready();
-  let readyTries = 0;
-  const readyTimer = setInterval(() => {
-    if (board || ++readyTries > 30) clearInterval(readyTimer);
-    else ready();
-  }, 1000);
+  post({ type: 'ready', protocol: PROTOCOL_VERSION });
 
   function edit(operations: EditOperation[]) {
     if (operations.length === 1) post({ type: 'edit', operation: operations[0]! });

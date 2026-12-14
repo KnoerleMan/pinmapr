@@ -49,6 +49,8 @@ Editor title button **pinmapr: Open Visual Editor** (split it next to the YAML t
   *Find* `usart1 tx` shows every pin that can carry it.
 - **Generate** in the editor header writes the files.
 - Ctrl+Z undoes in either view; the YAML diff stays minimal.
+- If a visual editor ever stays empty, close all editors and open it again (a VS Code webview race,
+  see known gaps in `docs/progress.md`).
 
 Optional, from scratch: **pinmapr: New Board** in an empty folder (with a `.git` or `.pinmapr`
 folder) → STM32H743ZITx → `demo`. It opens the visual editor with starter peripherals and writes a

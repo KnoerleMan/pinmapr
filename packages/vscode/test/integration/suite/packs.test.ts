@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import * as vscode from 'vscode';
 import { zipSync } from 'fflate';
 import { parse, stringify } from 'yaml';
-import { api, boardUri, revertAll, workspaceDir } from './helpers';
+import { api, boardUri, newBoardReady, revertAll, workspaceDir } from './helpers';
 
 const config = () => vscode.workspace.getConfiguration('pinmapr');
 const set = (key: string, value: string | undefined) =>
@@ -153,7 +153,7 @@ export function packTests(): void {
       try {
         await set('dataPath', '');
         await set('dataRepo', repo);
-        uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
+        uri = await newBoardReady({
           folder,
           part: 'STM32H743AGIx',
           name: 'from-git',

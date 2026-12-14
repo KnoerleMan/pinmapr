@@ -1,6 +1,6 @@
 import * as assert from 'node:assert/strict';
 import * as vscode from 'vscode';
-import { api, revertAll, waitFor, workspaceDir } from './helpers';
+import { api, newBoardReady, revertAll, waitFor, workspaceDir } from './helpers';
 
 export function commandTests(): void {
   describe('commands', () => {
@@ -58,7 +58,7 @@ export function commandTests(): void {
 
     it('pinmapr: New Board vendors nothing new for a vendored device and writes a valid board', async () => {
       const folder = vscode.Uri.joinPath(workspaceDir(), 'sensorboard');
-      const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
+      const uri = await newBoardReady({
         folder,
         part: 'STM32H743ZITx',
         name: 'second',
@@ -76,7 +76,7 @@ export function commandTests(): void {
       const folder = vscode.Uri.joinPath(workspaceDir(), 'fresh');
       await vscode.workspace.fs.createDirectory(vscode.Uri.joinPath(folder, '.pinmapr'));
       try {
-        const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
+        const uri = await newBoardReady({
           folder,
           part: 'STM32H743ZITx',
           name: 'first',
@@ -97,7 +97,7 @@ export function commandTests(): void {
 
     it('pinmapr: New Board vendors a device from pinmapr.dataPath', async () => {
       const folder = vscode.Uri.joinPath(workspaceDir(), 'sensorboard');
-      const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
+      const uri = await newBoardReady({
         folder,
         part: 'STM32H743VITx',
         name: 'third',

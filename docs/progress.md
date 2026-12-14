@@ -111,9 +111,7 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - `pinmapr.dataRepo` defaults to `KnoerleMan/pinmapr`, so New Board finds devices without settings.
 - Newcomer pass: Get Started walkthrough; New Board opens the visual editor and writes a default
   `pinmapr.codegen.yaml`; Generate without a config offers to create one; no device data offers
-  *Choose Data Pack…*; column and default-value tooltips; the webview repeats `ready` until the
-  first state, and New Board loads the document before opening the editor (the editor could stay
-  on "Loading" right after New Board).
+  *Choose Data Pack…*; column and default-value tooltips.
 
 ## Known gaps
 
@@ -128,6 +126,11 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
 - Only STM32H743 parts are imported (ADR 0005).
 - The real Excel export and the old header are not available; M6 was built against synthetic samples (ADR 0009).
 - The Windows and arm64 executables were only cross-compiled locally; they are tested by the CI jobs, which have not run remotely yet. No code signing.
+- VS Code 1.100 sometimes never starts a webview while another webview of the same extension still
+  holds the origin's service worker (webview console: "Found unexpected service worker controller").
+  Seen in CI and reproducible under heavy CPU load when visual editors open and close in quick
+  succession; closing all editors and reopening fixes it. The integration tests do exactly that
+  (`waitForVisualEditor`); users who see an empty visual editor can do the same.
 - Inline dropdown editing in the signal table is covered by the logic unit tests but not clicked in the browser tests.
 - The GitHub and git pack sources are tested against a local HTTP server and a local git repository, not against the real GitHub repository or Azure Repos.
 

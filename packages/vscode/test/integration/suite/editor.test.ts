@@ -1,13 +1,22 @@
 import * as assert from 'node:assert/strict';
 import * as vscode from 'vscode';
 import type { EditOperation } from '@pinmapr/model';
-import { api, boardUri, revertAll, waitFor, workspaceDir } from './helpers';
+import {
+  api,
+  boardUri,
+  closeAndDelete,
+  newBoardReady,
+  revertAll,
+  waitFor,
+  waitForVisualEditor,
+  workspaceDir,
+} from './helpers';
 
 async function openVisual(uri: vscode.Uri) {
   const { boardEditor } = await api();
   await vscode.commands.executeCommand('pinmapr.openVisualEditor', uri);
   // `ready` comes from the real webview bundle: the page loaded and the protocol handshake worked.
-  await waitFor('webview ready', () => boardEditor.isReady(uri) || undefined, 30_000);
+  await waitForVisualEditor(uri);
   return boardEditor;
 }
 
@@ -101,51 +110,54 @@ export function editorTests(): void {
 
     it('creates the example board from scratch through the UI', async () => {
       const folder = vscode.Uri.joinPath(workspaceDir(), 'sensorboard');
-      const uri = await vscode.commands.executeCommand<vscode.Uri>('pinmapr.newBoard', {
+      const uri = await newBoardReady({
         folder,
         part: 'STM32H743ZITx',
         name: 'rebuilt',
       });
-      // New Board opened the visual editor already.
-      const editor = (await api()).boardEditor;
-      await waitFor('webview ready', () => editor.isReady(uri) || undefined, 30_000);
-      const reference = (
-        await (await api()).analyzer.analyze(await vscode.workspace.openTextDocument(boardUri()))
-      ).result;
-      const operations: EditOperation[] = [];
-      for (const [pin, reason] of Object.entries(reference.loaded.board!.reserved ?? {})) {
-        operations.push({ op: 'setReserved', pin, reason });
-      }
-      for (const s of reference.signals) {
-        const raw = s.raw;
-        const properties: Record<string, string> = {};
-        for (const k of ['pull', 'speed', 'output', 'init', 'note'] as const)
-          if (raw[k] !== undefined) properties[k] = String(raw[k]);
-        operations.push({
-          op: 'assignSignal',
-          group: s.group,
-          name: s.name,
-          pin: s.pinName,
-          function: s.function,
-          properties,
-        });
-      }
-      for (const [group, g] of Object.entries(reference.loaded.board!.groups)) {
-        if (g.peripheral) operations.push({ op: 'changePeripheral', group, peripheral: g.peripheral });
-      }
-      const document = await vscode.workspace.openTextDocument(uri);
-      await editor.receive(uri, { type: 'edits', operations });
-      await waitFor('edits applied', () => (document.getText().includes('sensor_irq') ? true : undefined));
+      try {
+        assert.ok(uri);
+        // New Board opened the visual editor already (newBoardReady waited for it).
+        const editor = (await api()).boardEditor;
+        const reference = (
+          await (await api()).analyzer.analyze(await vscode.workspace.openTextDocument(boardUri()))
+        ).result;
+        const operations: EditOperation[] = [];
+        for (const [pin, reason] of Object.entries(reference.loaded.board!.reserved ?? {})) {
+          operations.push({ op: 'setReserved', pin, reason });
+        }
+        for (const s of reference.signals) {
+          const raw = s.raw;
+          const properties: Record<string, string> = {};
+          for (const k of ['pull', 'speed', 'output', 'init', 'note'] as const)
+            if (raw[k] !== undefined) properties[k] = String(raw[k]);
+          operations.push({
+            op: 'assignSignal',
+            group: s.group,
+            name: s.name,
+            pin: s.pinName,
+            function: s.function,
+            properties,
+          });
+        }
+        for (const [group, g] of Object.entries(reference.loaded.board!.groups)) {
+          if (g.peripheral) operations.push({ op: 'changePeripheral', group, peripheral: g.peripheral });
+        }
+        const document = await vscode.workspace.openTextDocument(uri);
+        await editor.receive(uri, { type: 'edits', operations });
+        await waitFor('edits applied', () => (document.getText().includes('sensor_irq') ? true : undefined));
 
-      const rebuilt = (await (await api()).analyzer.analyze(document)).result;
-      assert.deepEqual(rebuilt.diagnostics, []);
-      const view = (r: typeof rebuilt) =>
-        r.signals
-          .map((s) => [s.id, s.pinName, s.function, s.pull, s.speed, s.output, s.init].join(' '))
-          .sort();
-      assert.deepEqual(view(rebuilt), view(reference));
-      await vscode.commands.executeCommand('workbench.action.files.save');
-      await vscode.workspace.fs.delete(uri);
+        const rebuilt = (await (await api()).analyzer.analyze(document)).result;
+        assert.deepEqual(rebuilt.diagnostics, []);
+        const view = (r: typeof rebuilt) =>
+          r.signals
+            .map((s) => [s.id, s.pinName, s.function, s.pull, s.speed, s.output, s.init].join(' '))
+            .sort();
+        assert.deepEqual(view(rebuilt), view(reference));
+        await vscode.commands.executeCommand('workbench.action.files.save');
+      } finally {
+        await closeAndDelete(uri);
+      }
     });
 
     it('applies a whole-peripheral assign and group edits in one undo step; header commands work', async () => {

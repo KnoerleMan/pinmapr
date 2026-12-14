@@ -163,10 +163,7 @@ export function activate(context: vscode.ExtensionContext): PinmaprApi {
         try {
           const uri = await newBoard(sources, input);
           // A new board is empty: the visual editor's start card is the quickest way in.
-          if (uri) {
-            await vscode.workspace.openTextDocument(uri);
-            await vscode.commands.executeCommand('vscode.openWith', uri, VIEW_TYPE);
-          }
+          if (uri) await vscode.commands.executeCommand('vscode.openWith', uri, VIEW_TYPE);
           return uri;
         } catch (e) {
           if (e instanceof NoDevicesError)
