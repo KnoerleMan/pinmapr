@@ -10,12 +10,15 @@
     },
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
-  "mounts": ["source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume"],
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume",
+    "source=pinmapr-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/home/node/.claude"
   },
   "remoteUser": "node",
-  "postCreateCommand": "sudo chown -R node:node /home/node/.claude && git submodule update --init --recursive && pip install --user -r examples/generators/python/requirements.txt && if [ -f package.json ]; then pnpm install && pnpm --filter @pinmapr/webview exec playwright install chromium-headless-shell; fi",
+  "postCreateCommand": "git config --global --add safe.directory '*' && sudo chown -R node:node /home/node/.claude ${containerWorkspaceFolder}/node_modules && git submodule update --init --recursive && pip install --user -r examples/generators/python/requirements.txt && if [ -f package.json ]; then pnpm install && pnpm --filter @pinmapr/webview exec playwright install chromium-headless-shell; fi",
   "customizations": {
     "vscode": {
       "extensions": [

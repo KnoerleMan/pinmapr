@@ -11,6 +11,12 @@ VS Code with the Dev Containers extension.
    initializes the git submodules and runs `pnpm install`.
 3. Everything else runs inside the container.
 
+Behind a TLS-inspecting proxy (corporate networks), the container build fails to download tools
+(for example the GitHub CLI feature with "certificate ... doesn't have a known issuer"). Put the
+proxy's root CA certificates into `.devcontainer/certs/` as described in
+[.devcontainer/certs/README.md](.devcontainer/certs/README.md) and rebuild. `node_modules` lives on a
+Docker volume, so installs do not touch the (slow, virus-scanned) Windows bind mount.
+
 Do not install tools on the host or into the global npm prefix. New tools go into the Dockerfile,
 a dev container feature or `devDependencies`.
 

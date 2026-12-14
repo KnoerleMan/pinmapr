@@ -14,5 +14,15 @@ RUN apt-get update \
         cmake \
     && rm -rf /var/lib/apt/lists/*
 
+# Optional extra root CAs (TLS-inspecting proxies), see certs/README.md. Without *.crt files nothing changes.
+# Node.js and pip use their own CA bundles, so point them at the system store.
+COPY certs/ /tmp/extra-certs/
+RUN find /tmp/extra-certs -name '*.crt' -exec cp {} /usr/local/share/ca-certificates/ \; \
+    && update-ca-certificates \
+    && rm -rf /tmp/extra-certs
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt \
+    PIP_CERT=/etc/ssl/certs/ca-certificates.crt \
+    REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+
 # pnpm comes from Corepack; the exact version is pinned by "packageManager" in package.json
 RUN corepack enable

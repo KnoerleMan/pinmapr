@@ -10,3 +10,4 @@ coverage/
 /tmp/
 .cache/
 dist-test/
+.devcontainer/certs/*.crt
