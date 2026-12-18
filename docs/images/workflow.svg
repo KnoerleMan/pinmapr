@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="How pinmapr works: the hardware developer edits one board file in VS Code, checked against vendor device data; code and reports are generated from it and CI checks every commit">
+<title>How pinmapr works: the hardware developer edits one board file in VS Code, checked against vendor device data; code and reports are generated from it and CI checks every commit</title>
+<rect width="1200" height="500" rx="12" fill="#f6f8fa"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8c959f"/></marker></defs>
+<rect x="30" y="40" width="300" height="170" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="52" y="70" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">INPUT</text>
+<text x="52" y="100" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">Device data</text>
+<text x="52" y="132" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">Pin and mux data from ST,</text>
+<text x="52" y="157" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">imported and reviewed,</text>
+<text x="52" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">copied into the project (sha256)</text>
+<rect x="30" y="270" width="300" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="52" y="300" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">HARDWARE DEVELOPER</text>
+<text x="52" y="330" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">VS Code extension</text>
+<text x="52" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">YAML text editor and</text>
+<text x="52" y="387" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">visual editor, both live,</text>
+<text x="52" y="412" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">problems and fixes as you type</text>
+<rect x="450" y="130" width="300" height="230" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.5"/>
+<text x="472" y="160" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#9ecbff">BOARD FILE</text>
+<text x="472" y="190" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff">board.pinmap.yaml</text>
+<text x="472" y="222" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8e2ee">One file per board, in git</text>
+<text x="472" y="247" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8e2ee">The single source of truth</text>
+<text x="472" y="272" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8e2ee">Reviewed as a normal diff</text>
+<text x="472" y="297" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8e2ee">Comments survive every edit</text>
+<rect x="870" y="40" width="300" height="170" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="892" y="70" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">FIRMWARE</text>
+<text x="892" y="100" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">Generated files</text>
+<text x="892" y="132" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">pins.hpp · pins.h · pinout.md</text>
+<text x="892" y="157" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">pin report (HTML, CSV)</text>
+<text x="892" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">committed, no dates in them</text>
+<rect x="870" y="270" width="300" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="892" y="300" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">EVERY COMMIT</text>
+<text x="892" y="330" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">CI pipeline</text>
+<text x="892" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">validate · pack verify</text>
+<text x="892" y="387" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">generate --check</text>
+<text x="892" y="412" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">no network, no runtime</text>
+<text x="892" y="437" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">GitHub Actions or Azure</text>
+<path d="M330 125 C389 125, 389 200, 448 200" fill="none" stroke="#8c959f" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="390" y="108" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-style="italic" fill="#57606a">checks against</text>
+<path d="M330 365 C389 365, 389 300, 448 300" fill="none" stroke="#8c959f" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="390" y="398" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-style="italic" fill="#57606a">edits</text>
+<path d="M750 200 C809 200, 809 125, 868 125" fill="none" stroke="#8c959f" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="810" y="108" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-style="italic" fill="#57606a">generates</text>
+<path d="M750 300 C809 300, 809 365, 868 365" fill="none" stroke="#8c959f" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="810" y="398" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-style="italic" fill="#57606a">checks</text>
+</svg>

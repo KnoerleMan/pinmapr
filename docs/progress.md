@@ -138,6 +138,23 @@ Status of the milestones in `docs/phase-1-backlog.md` and `docs/phase-2-backlog.
   signals of a group's peripheral as complete entries on free pins; pins under `reserved:`, rule ids
   under `ignore:`. Choosing a key with a value list opens the values right away.
 
+### Documentation round (2026-12-17)
+
+- README rewritten for hardware developers first (why, how it works, VS Code extension, board file),
+  then firmware and CI; documentation index by audience.
+- User guides in `docs/guide/`: `vscode-extension.md`, `board-file.md` (tutorial), `rules.md` (every
+  rule with severity, meaning and quick fix; project configuration; where the data comes from),
+  `ci.md` (CLI, generated code, pin report, pipelines).
+- New images: `docs/images/workflow.svg` (overview), `yaml-hover.svg`, `yaml-quickfix.svg`,
+  `yaml-init.svg` (text editor illustrations whose messages, quick fixes and hover content are taken
+  from the real CLI output and extension code) and `pin-report.png` (HTML report of the example
+  board).
+- `docs/guide/device-data.md` with `docs/images/device-data.svg`: where the device data comes from,
+  what the (optional) patches add, how data reaches a project, adding an STM32 part or family, and
+  what another vendor needs. Data commands listed in `CONTRIBUTING.md`.
+- `docs/presentation/pinmapr-hw.de.md`: Marp slide deck (German, at the owner's request) introducing
+  pinmapr to hardware developers, with speaker notes; uses the images in `docs/images/`.
+
 ## Known gaps
 
 - The dev container was rebuilt from scratch on 2026-12-14 (Windows host, Docker Desktop, behind a

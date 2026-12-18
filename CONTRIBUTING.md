@@ -36,6 +36,12 @@ a dev container feature or `devDependencies`.
 | `pnpm test:exe` | CLI suite against an executable (`PINMAPR_BIN`) |
 | `pnpm screenshots` | Re-take the editor screenshots in `docs/images/` |
 | `pnpm release:assets` | Collect release assets and `SHA256SUMS` in `dist/release/` |
+| `pnpm import:stm32` | Re-import the device data in `data/` from `sources/STM32_open_pin_data` |
+| `pnpm import:check` | Check that `data/` matches a fresh import (also part of `pnpm test`) |
+| `pnpm crosscheck:zephyr data/<pack>` | Compare a pack's AF numbers with Zephyr's `hal_stm32` (needs network) |
+
+Adding parts, a new STM32 family or another vendor is described in
+[docs/guide/device-data.md](docs/guide/device-data.md).
 
 The webview browser tests (part of `pnpm test`) run against the built webview, so run `pnpm build`
 first. F5 starts the extension in an Extension Development Host on `examples/`.

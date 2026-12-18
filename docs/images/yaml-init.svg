@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-label="An output without init: the problem is shown while typing and the quick fix adds init: low or init: high">
+<title>An output without init: the problem is shown while typing and the quick fix adds init: low or init: high</title>
+<rect width="1100" height="400" rx="8" fill="#1e1e1e"/>
+<path d="M0 8 a8 8 0 0 1 8 -8 h1084 a8 8 0 0 1 8 8 v28 h-1100 z" fill="#3c3c3c"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="18" r="6" fill="#febc2e"/>
+<circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="550" y="23" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#cccccc">sensorboard.pinmap.yaml — Visual Studio Code</text>
+<rect x="0" y="36" width="1100" height="30" fill="#2d2d2d"/>
+<rect x="0" y="36" width="250" height="30" fill="#1e1e1e"/>
+<rect x="0" y="36" width="250" height="2" fill="#0078d4"/>
+<text x="16" y="56" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#ffffff">sensorboard.pinmap.yaml</text>
+<text x="48" y="93" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">63</text>
+<text x="48" y="117" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">64</text>
+<text x="88.1" y="117" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="18.1" lengthAdjust="spacing" xml:space="preserve">ui</text>
+<text x="106.2" y="117" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="48" y="141" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">65</text>
+<text x="106.2" y="141" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="63.4" lengthAdjust="spacing" xml:space="preserve">signals</text>
+<text x="169.6" y="141" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="48" y="165" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">66</text>
+<text x="124.3" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="90.5" lengthAdjust="spacing" xml:space="preserve">led_status</text>
+<text x="214.8" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="232.9" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">{</text>
+<text x="251.0" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">pin</text>
+<text x="278.1" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="296.3" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">PE1</text>
+<text x="323.4" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="341.5" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="72.4" lengthAdjust="spacing" xml:space="preserve">function</text>
+<text x="413.9" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="432.0" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="99.6" lengthAdjust="spacing" xml:space="preserve">GPIO_Output</text>
+<text x="540.6" y="165" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">}</text>
+<text x="48" y="189" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">67</text>
+<text x="124.3" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="81.5" lengthAdjust="spacing" xml:space="preserve">led_error</text>
+<text x="205.8" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="223.9" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">{</text>
+<text x="242.0" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">pin</text>
+<text x="269.1" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="287.2" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">PE2</text>
+<text x="314.4" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="332.5" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="72.4" lengthAdjust="spacing" xml:space="preserve">function</text>
+<text x="404.9" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="423.0" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="99.6" lengthAdjust="spacing" xml:space="preserve">GPIO_Output</text>
+<text x="522.5" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="540.6" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="36.2" lengthAdjust="spacing" xml:space="preserve">init</text>
+<text x="576.8" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="594.9" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">low</text>
+<text x="631.1" y="189" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">}</text>
+<text x="48" y="213" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">68</text>
+<text x="124.3" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="54.3" lengthAdjust="spacing" xml:space="preserve">button</text>
+<text x="178.6" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="196.7" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">{</text>
+<text x="214.8" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">pin</text>
+<text x="242.0" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="260.1" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="36.2" lengthAdjust="spacing" xml:space="preserve">PC13</text>
+<text x="296.3" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="314.4" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="72.4" lengthAdjust="spacing" xml:space="preserve">function</text>
+<text x="386.8" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="404.9" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="90.5" lengthAdjust="spacing" xml:space="preserve">GPIO_Input</text>
+<text x="495.4" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="513.5" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="36.2" lengthAdjust="spacing" xml:space="preserve">pull</text>
+<text x="549.7" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="567.8" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="18.1" lengthAdjust="spacing" xml:space="preserve">up</text>
+<text x="594.9" y="213" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">}</text>
+<text x="48" y="237" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">69</text>
+<text x="124.3" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="90.5" lengthAdjust="spacing" xml:space="preserve">sensor_irq</text>
+<text x="214.8" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="232.9" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">{</text>
+<text x="251.0" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">pin</text>
+<text x="278.1" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="296.3" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="27.2" lengthAdjust="spacing" xml:space="preserve">PE3</text>
+<text x="323.4" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="341.5" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="72.4" lengthAdjust="spacing" xml:space="preserve">function</text>
+<text x="413.9" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="432.0" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="81.5" lengthAdjust="spacing" xml:space="preserve">GPIO_EXTI</text>
+<text x="513.5" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">,</text>
+<text x="531.5" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#569cd6" textLength="36.2" lengthAdjust="spacing" xml:space="preserve">pull</text>
+<text x="567.8" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">:</text>
+<text x="585.9" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#ce9178" textLength="18.1" lengthAdjust="spacing" xml:space="preserve">up</text>
+<text x="613.0" y="237" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d4d4d4" xml:space="preserve">}</text>
+<text x="48" y="261" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#858585">70</text>
+<path d="M124.3 169 L127.3 166.5 L130.3 169 L133.3 166.5 L136.3 169 L139.3 166.5 L142.3 169 L145.3 166.5 L148.3 169 L151.3 166.5 L154.3 169 L157.3 166.5 L160.3 169 L163.3 166.5 L166.3 169 L169.3 166.5 L172.3 169 L175.3 166.5 L178.3 169 L181.3 166.5 L184.3 169 L187.3 166.5 L190.3 169 L193.3 166.5 L196.3 169 L199.3 166.5 L202.3 169 L205.3 166.5 L208.3 169 L211.3 166.5 L214.3 169" fill="none" stroke="#f14c4c" stroke-width="1.3"/>
+<rect x="0" y="148" width="1100" height="24" fill="#ffffff" fill-opacity="0.04"/>
+<rect x="151.45" y="151" width="2" height="18" fill="#aeafad"/>
+<g transform="translate(8 151)"><circle cx="9" cy="7.5" r="6.5" fill="#ffcc00"/><rect x="6" y="13" width="6" height="4" rx="1" fill="#ffcc00"/><rect x="6.5" y="17.5" width="5" height="1.6" fill="#ffcc00"/></g>
+<rect x="0" y="268" width="1100" height="132" fill="#181818"/>
+<line x1="0" x2="1100" y1="268" y2="268" stroke="#2b2b2b"/>
+<text x="20" y="296" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#e7e7e7">PROBLEMS</text>
+<rect x="94" y="282" width="22" height="19" rx="9.5" fill="#616161"/>
+<text x="105" y="296" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff">1</text>
+<rect x="16" y="306" width="70" height="1.5" fill="#e7e7e7"/>
+<circle cx="44" cy="335" r="7" fill="none" stroke="#f14c4c" stroke-width="1.6"/>
+<path d="M41 332 l6 6 m0 -6 l-6 6" stroke="#f14c4c" stroke-width="1.6"/>
+<text x="62" y="340" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#cccccc">ui.led_status is an output and must declare init: low or init: high. <tspan fill="#9d9d9d">pinmapr(output-init-missing)  [Ln 66, Col 7]</tspan></text>
+<rect x="124.30000000000001" y="174" width="330" height="98" rx="5" fill="#252526" stroke="#454545"/>
+<text x="138.3" y="196" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#9d9d9d">Quick Fix</text>
+<rect x="129.3" y="206" width="320" height="28" rx="3" fill="#04395e"/>
+<text x="140.3" y="225" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#ffffff">Add init: low to ui.led_status</text>
+<text x="140.3" y="253" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#cccccc">Add init: high to ui.led_status</text>
+</svg>

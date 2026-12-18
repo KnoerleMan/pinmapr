@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Where the device data comes from: ST pin data and reviewed patches are imported into a data pack in the pinmapr repository; each project keeps its own copy of one device file, which the checks, the editor and the code generation use">
+<title>Where the device data comes from: ST pin data and reviewed patches are imported into a data pack in the pinmapr repository; each project keeps its own copy of one device file, which the checks, the editor and the code generation use</title>
+<rect width="1200" height="640" rx="12" fill="#f6f8fa"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8c959f"/></marker></defs>
+<text x="30" y="36" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#8c959f">IN THE PINMAPR REPOSITORY (MAINTAINERS)</text>
+<line x1="30" y1="46" x2="1170" y2="46" stroke="#d0d7de" stroke-width="1"/>
+<rect x="30" y="62" width="300" height="175" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="52" y="92" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">SOURCE</text>
+<text x="52" y="122" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#1f2328">STM32_open_pin_data</text>
+<text x="52" y="154" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">ST's pin and mux data (XML)</text>
+<text x="52" y="179" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">git submodule, BSD-3-Clause</text>
+<text x="52" y="204" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">pins, signals, AF numbers</text>
+<rect x="30" y="262" width="300" height="150" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="52" y="292" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">OPTIONAL</text>
+<text x="52" y="322" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">Reviewed patches</text>
+<text x="52" y="354" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">5 V tolerance, routing rules</text>
+<text x="52" y="379" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">each with datasheet + page</text>
+<rect x="450" y="62" width="300" height="200" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="472" y="92" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">IMPORTER</text>
+<text x="472" y="122" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#1f2328">pnpm import:stm32</text>
+<text x="472" y="154" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#57606a">import.yaml: parts, version</text>
+<text x="472" y="179" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">normalizes, applies patches</text>
+<text x="472" y="204" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">byte-identical on re-import</text>
+<text x="472" y="229" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">cross-checked against Zephyr</text>
+<rect x="870" y="62" width="300" height="200" rx="10" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.5"/>
+<text x="892" y="92" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#9ecbff">DATA PACK</text>
+<text x="892" y="122" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#ffffff">data/stm32h7/</text>
+<text x="892" y="154" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d8e2ee">devices/&lt;part&gt;.json</text>
+<text x="892" y="179" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#d8e2ee">pack.yaml (ST notice)</text>
+<text x="892" y="204" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8e2ee">one file per part number</text>
+<text x="892" y="229" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8e2ee">released as a zip</text>
+<line x1="330" y1="140" x2="448" y2="140" stroke="#8c959f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="389" y="130" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-style="italic" fill="#57606a">XML</text>
+<line x1="330" y1="337" x2="450" y2="245" stroke="#8c959f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="430" y="330" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-style="italic" fill="#57606a">applied on</text>
+<text x="430" y="348" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-style="italic" fill="#57606a">every import</text>
+<line x1="750" y1="162" x2="868" y2="162" stroke="#8c959f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="30" y="450" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#8c959f">IN YOUR PROJECT (HARDWARE AND FIRMWARE)</text>
+<line x1="30" y1="460" x2="1170" y2="460" stroke="#d0d7de" stroke-width="1"/>
+<rect x="870" y="476" width="300" height="140" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="892" y="506" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">VENDORED COPY</text>
+<text x="892" y="536" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#1f2328">.pinmapr/devices/</text>
+<text x="892" y="568" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">one device file, sha256 in</text>
+<text x="892" y="593" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">the board file; offline</text>
+<rect x="450" y="476" width="300" height="140" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="472" y="506" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">USED BY</text>
+<text x="472" y="536" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">Checks and editor</text>
+<text x="472" y="568" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">rules, hover, completion,</text>
+<text x="472" y="593" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">package view, AF in code</text>
+<rect x="30" y="476" width="300" height="140" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="52" y="506" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#0969da">BOARD FILE</text>
+<text x="52" y="536" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#1f2328">board.pinmap.yaml</text>
+<text x="52" y="568" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">device.part, device.pack,</text>
+<text x="52" y="593" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#57606a">device.integrity</text>
+<line x1="1020" y1="262" x2="1020" y2="474" stroke="#8c959f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1034" y="380" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-style="italic" fill="#57606a">New Board / pack add</text>
+<text x="1034" y="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-style="italic" fill="#57606a">Upgrade Pack</text>
+<line x1="868" y1="546" x2="752" y2="546" stroke="#8c959f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="332" y1="546" x2="448" y2="546" stroke="#8c959f" stroke-width="2.5" marker-end="url(#arrow)"/>
+</svg>
